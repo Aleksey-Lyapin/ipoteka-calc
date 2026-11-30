@@ -1187,6 +1187,7 @@
     // «Все программы»: мин. ПВ там считается от скидки (и цены) из калькулятора
     // «Калькулятор рассрочки» и «Добавим на ПВ»: переносим проект, номер квартиры, стоимость и отделку
     if (CONFIG.installmentUrl) $('ipc-nav').href = carryUrl(CONFIG.installmentUrl, inp.project, el.flat.value.trim(), inp.base, inp.finish);
+    if (CONFIG.addPvUrl) $('ipc-addpv-nav').href = carryUrl(CONFIG.addPvUrl, inp.project, el.flat.value.trim(), inp.base, inp.finish);
     if (CONFIG.programsUrl) $('ipc-all').href = CONFIG.programsUrl + '?project=' + encodeURIComponent(inp.project) +
       '&disc=' + p15(inp.disc * 100) + '&price=' + inp.base + '&finish=' + inp.finish + '&kids=' + encodeURIComponent(inp.kids);
     el.kids.disabled = !byKids(inp.type);
