@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ипотека «Добавим на ПВ»</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#002346">
+<style>
+  html, body { margin: 0; padding: 0; background: #F5F8FB; }
+  @media print { html, body { background: #FFFFFF; } }
+</style>
+</head>
+<body>
+<script>window.IPOTEKA_CALC_CONFIG = { calcUrl: './', title: 'Добавим на ПВ' };</script>
+
+<!-- ===== ВСТАВКА НА САЙТ: НАЧАЛО (скопируйте всё до метки «КОНЕЦ» в HTML-блок сайта) ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&display=swap">
+<style>
+/* Стиль BAZA Development (baza.bz): светлый фон, белые карточки 20px, тёмно-синий текст, красные акценты, «таблетки» */
+#ipoteka-calc {
+  --ipc-page: #F5F8FB;
+  --ipc-accent: #002346;
+  --ipc-accent-soft: #EDF6FF;
+  --ipc-red: #E20617;
+  --ipc-red-hover: #b50c20;
+  --ipc-red-soft: #fef3f3;
+  --ipc-text: #002346;
+  --ipc-muted: #5f7690;
+  --ipc-line: #D8E6F4;
+  --ipc-bg: #FFFFFF;
+  --ipc-bg-soft: #F5F8FB;
+  --ipc-ok: #4d7a00;
+  --ipc-ok-bg: rgba(135, 202, 0, 0.15);
+  --ipc-bad: #E20617;
+  --ipc-bad-bg: #fef3f3;
+  --ipc-warn: #E66400;
+  --ipc-field-bg: #FFFFFF;
+  --ipc-field-line: #D8E6F4;
+  --ipc-hover: #F5F8FB;
+  --ipc-sel: #EDF6FF;
+  --ipc-faint: #6C8DAF;
+  --ipc-on-accent: #FFFFFF;
+  --ipc-radius: 20px;
+  font-family: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ipc-text);
+  background: var(--ipc-page);
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+#ipoteka-calc *, #ipoteka-calc *::before, #ipoteka-calc *::after { box-sizing: border-box; }
+#ipoteka-calc [hidden] { display: none !important; }
+#ipoteka-calc .ipc-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+#ipoteka-calc .ipc-brand h2 { margin: 0; }
+#ipoteka-calc .ipc-logo { display: block; line-height: 0; flex-shrink: 0; }
+#ipoteka-calc .ipc-logo-svg { display: block; height: 52px; width: auto; }
+#ipoteka-calc .ipc-brand-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+#ipoteka-calc .ipc-nav { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 100px; background: var(--ipc-bg); color: var(--ipc-text); box-shadow: inset 0 0 0 1px var(--ipc-line); font-size: 15px; font-weight: 400; text-decoration: none; white-space: nowrap; transition: box-shadow .15s, color .15s; }
+#ipoteka-calc .ipc-nav:hover { box-shadow: inset 0 0 0 1px var(--ipc-red); color: var(--ipc-red); }
+#ipoteka-calc .ipc-nav:focus-visible { outline: 2px solid var(--ipc-red); outline-offset: 3px; }#ipoteka-calc .ipc-logo:focus-visible { outline: 2px solid var(--ipc-red); outline-offset: 3px; border-radius: 6px; }
+#ipoteka-calc h2 { font-size: 40px; line-height: 1.1; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+#ipoteka-calc h3 { font-size: 20px; line-height: 1.25; margin: 0 0 18px; font-weight: 700; letter-spacing: -0.01em; }
+#ipoteka-calc .ipc-sub { color: var(--ipc-muted); margin: 0 0 24px; max-width: 640px; font-size: 14px; }
+#ipoteka-calc .ipc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+#ipoteka-calc .ipc-card { border-radius: var(--ipc-radius); padding: 24px; background: var(--ipc-bg); }
+#ipoteka-calc .ipc-field { margin-bottom: 16px; }
+#ipoteka-calc .ipc-field:last-child { margin-bottom: 0; }
+#ipoteka-calc label { display: block; font-weight: 400; font-size: 13px; margin-bottom: 6px; color: var(--ipc-muted); }
+#ipoteka-calc .ipc-hint { display: block; color: var(--ipc-faint); font-size: 12px; margin-top: 6px; line-height: 1.35; }
+#ipoteka-calc .ipc-hint.ipc-hint-hl { color: var(--ipc-red); font-size: 13px; font-weight: 700; }
+#ipoteka-calc input, #ipoteka-calc select {
+  width: 100%; height: 48px; padding: 0 16px; font: inherit; font-size: 15px; color: var(--ipc-text);
+  border: 1px solid var(--ipc-field-line); border-radius: 12px; background: var(--ipc-field-bg); margin: 0;
+  transition: border-color .15s;
+}
+#ipoteka-calc select {
+  -webkit-appearance: none; appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23002346' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+#ipoteka-calc input::placeholder { color: var(--ipc-faint); }
+#ipoteka-calc .ipc-suffix { position: relative; }
+#ipoteka-calc .ipc-suffix input { padding-right: 40px; }
+#ipoteka-calc .ipc-suffix span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--ipc-muted); pointer-events: none; font-size: 15px; }
+#ipoteka-calc input:hover, #ipoteka-calc select:hover { border-color: var(--ipc-faint); }
+#ipoteka-calc input:focus, #ipoteka-calc select:focus { outline: none; border-color: var(--ipc-accent); box-shadow: 0 0 0 3px var(--ipc-accent-soft); }
+#ipoteka-calc select:disabled, #ipoteka-calc input:disabled { background-color: var(--ipc-bg-soft); color: var(--ipc-faint); cursor: default; border-color: var(--ipc-line); }
+#ipoteka-calc .ipc-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; margin-bottom: 16px; }
+#ipoteka-calc .ipc-row2 .ipc-field { margin-bottom: 0; }
+#ipoteka-calc .ipc-card > :last-child { margin-bottom: 0; }
+#ipoteka-calc .ipc-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+#ipoteka-calc .ipc-seg button {
+  font: inherit; font-size: 14px; border: 1px solid var(--ipc-field-line); background: var(--ipc-field-bg); color: var(--ipc-text);
+  padding: 0 18px; height: 44px; border-radius: 100px; cursor: pointer; line-height: 1.2; transition: border-color .15s, background .15s;
+}
+#ipoteka-calc .ipc-seg button:hover { border-color: var(--ipc-faint); }
+#ipoteka-calc .ipc-seg button[aria-pressed="true"] { background: var(--ipc-accent); border-color: var(--ipc-accent); color: var(--ipc-on-accent); font-weight: 400; }
+#ipoteka-calc .ipc-seg button:focus-visible, #ipoteka-calc .ipc-btn:focus-visible, #ipoteka-calc .ipc-link:focus-visible,
+#ipoteka-calc tbody tr:focus-visible { outline: 2px solid var(--ipc-red); outline-offset: 2px; }
+/* «Добавим на ПВ»: флажок, варианты, сравнение вариантов */
+#ipoteka-calc .ipc-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; color: var(--ipc-text); margin: 0 0 10px; }
+#ipoteka-calc .ipc-check input { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--ipc-red); cursor: pointer; flex-shrink: 0; }
+#ipoteka-calc .ipc-addpv { background: var(--ipc-bg-soft); border-radius: 16px; padding: 14px 16px; }
+#ipoteka-calc #ipc-addpv-l { font-size: 15px; font-weight: 700; color: var(--ipc-text); margin-bottom: 10px; }
+#ipoteka-calc .ipc-cmp, .ipc-report .ipc-cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; margin-top: 16px; }
+#ipoteka-calc .ipc-cmp > div { padding: 6px 0 6px 14px; border-bottom: 1px solid var(--ipc-line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+#ipoteka-calc .ipc-cmp > .ipc-c-k { text-align: left; padding-left: 0; color: var(--ipc-muted); white-space: normal; }
+#ipoteka-calc .ipc-cmp > .ipc-c-h { font-weight: 700; color: var(--ipc-text); white-space: normal; }
+#ipoteka-calc .ipc-cmp > .ipc-c-on { background: var(--ipc-sel); }
+.ipc-report .ipc-cmp { margin-top: 8px; }
+.ipc-report .ipc-cmp > div { padding: 4px 0 4px 12px; border-bottom: 1px solid #D8E6F4; text-align: right; white-space: nowrap; font-size: 12px; }
+.ipc-report .ipc-cmp > .ipc-c-k { text-align: left; padding-left: 0; color: #5f7690; white-space: normal; }
+.ipc-report .ipc-cmp > .ipc-c-h { font-weight: 700; color: #002346; }
+.ipc-report .ipc-cmp > .ipc-c-on { background: #EDF6FF; }
+#ipoteka-calc .ipc-cmp-t { font-weight: 700; font-size: 15px; margin-top: 18px; }
+.ipc-report .ipc-cmp-t { font-weight: 700; font-size: 13px; margin-top: 10px; }
+#ipoteka-calc .ipc-static { font-size: 14px; color: var(--ipc-muted); }
+#ipoteka-calc .ipc-static b { color: var(--ipc-text); font-size: 17px; font-weight: 700; }
+
+#ipoteka-calc .ipc-hero { background: var(--ipc-accent); color: #FFFFFF; border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+#ipoteka-calc .ipc-hero .ipc-static { color: rgba(255, 255, 255, 0.7); }
+#ipoteka-calc .ipc-prog { font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 10px; }
+#ipoteka-calc .ipc-pay { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 18px; }
+#ipoteka-calc .ipc-pay .ipc-k { color: rgba(255, 255, 255, 0.7); font-size: 13px; margin-bottom: 2px; }
+#ipoteka-calc .ipc-pay .ipc-v { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#ipoteka-calc .ipc-pay .ipc-v.ipc-sm { font-size: 22px; font-weight: 400; }
+#ipoteka-calc .ipc-badge { display: inline-block; font-size: 12px; font-weight: 400; padding: 4px 10px; border-radius: 100px; white-space: nowrap; }
+#ipoteka-calc .ipc-badge.ok { color: var(--ipc-ok); background: var(--ipc-ok-bg); }
+#ipoteka-calc .ipc-badge.bad { color: var(--ipc-bad); background: var(--ipc-bad-bg); }
+#ipoteka-calc .ipc-hero .ipc-badge.ok { color: #c8f06e; background: rgba(135, 202, 0, 0.2); }
+#ipoteka-calc .ipc-hero .ipc-badge.bad { color: #ffb3b9; background: rgba(226, 6, 23, 0.3); }
+#ipoteka-calc dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+#ipoteka-calc dt, #ipoteka-calc dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--ipc-line); }
+#ipoteka-calc dt { color: var(--ipc-muted); padding-right: 12px; font-size: 14px; }
+#ipoteka-calc dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; white-space: nowrap; }
+#ipoteka-calc dt.ipc-strong, #ipoteka-calc dd.ipc-strong { color: var(--ipc-text); font-weight: 700; }
+#ipoteka-calc .ipc-note { margin-top: 14px; font-size: 13px; color: var(--ipc-warn); }
+#ipoteka-calc .ipc-alert { background: var(--ipc-bad-bg); color: var(--ipc-bad); border-radius: 12px; padding: 12px 14px; font-weight: 400; margin-bottom: 14px; font-size: 14px; }
+#ipoteka-calc .ipc-alert:empty { display: none; }
+
+#ipoteka-calc .ipc-tablewrap { margin-top: 16px; background: var(--ipc-bg); border-radius: var(--ipc-radius); padding: 24px; }
+#ipoteka-calc .ipc-tablehead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+#ipoteka-calc .ipc-tablehead h3 { margin: 0; }
+/* Фильтры над перечнем программ */
+#ipoteka-calc .ipc-filters { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: end; margin-bottom: 16px; }
+#ipoteka-calc .ipc-filters label { font-size: 12px; margin-bottom: 4px; }
+#ipoteka-calc .ipc-filters input, #ipoteka-calc .ipc-filters select { height: 40px; font-size: 14px; border-radius: 10px; padding: 0 12px; }
+#ipoteka-calc .ipc-filters select { padding-right: 32px; background-position: right 12px center; }
+#ipoteka-calc .ipc-f-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* Значок-глаз: показать/скрыть «Переплату» и «Итого выплат банку» (в расчёте) и столбец «Переплата» (в таблице) */
+#ipoteka-calc .ipc-eye { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; flex: none;
+  border: 1px solid var(--ipc-line); border-radius: 50%; background: #FFFFFF; color: var(--ipc-muted); cursor: pointer; vertical-align: middle; }
+#ipoteka-calc .ipc-eye:hover, #ipoteka-calc .ipc-eye[aria-pressed="true"] { color: var(--ipc-accent); border-color: var(--ipc-accent); }
+#ipoteka-calc .ipc-eye svg { width: 17px; height: 17px; }
+#ipoteka-calc .ipc-eye-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+#ipoteka-calc .ipc-th-l { display: flex; align-items: center; gap: 10px; }
+.ipc-report .ipc-eye, .ipc-report .ipc-eye-row { display: none !important; }
+#ipoteka-calc .ipc-f-reset { grid-column: 1 / -1; margin-top: -4px; }#ipoteka-calc .ipc-link { font: inherit; font-size: 13px; color: var(--ipc-red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; border-bottom: 1px solid var(--ipc-red-soft); }
+#ipoteka-calc .ipc-link:hover { color: var(--ipc-red-hover); }
+#ipoteka-calc .ipc-scroll { overflow-x: auto; }
+#ipoteka-calc table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+#ipoteka-calc th { color: var(--ipc-faint); font-weight: 400; font-size: 12px; text-align: right; padding: 0 8px 10px; border-bottom: 1px solid var(--ipc-line); vertical-align: bottom; }
+#ipoteka-calc td { padding: 9px 8px; border-bottom: 1px solid var(--ipc-line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: top; }
+#ipoteka-calc th:first-child, #ipoteka-calc td:first-child,
+#ipoteka-calc th:nth-child(2), #ipoteka-calc td:nth-child(2), #ipoteka-calc th:nth-child(3), #ipoteka-calc td:nth-child(3) { text-align: left; }
+#ipoteka-calc td:first-child { color: var(--ipc-faint); }
+#ipoteka-calc td:nth-child(2) { white-space: normal; min-width: 180px; font-weight: 400; }
+#ipoteka-calc th:first-child, #ipoteka-calc td:first-child { padding-left: 4px; }
+#ipoteka-calc th:last-child, #ipoteka-calc td:last-child { padding-right: 0; }
+#ipoteka-calc tbody tr { cursor: pointer; transition: background .15s; }
+#ipoteka-calc tbody tr:hover td { background: var(--ipc-hover); }
+#ipoteka-calc tbody tr.ipc-sel td { background: var(--ipc-sel); }
+#ipoteka-calc tbody tr.ipc-sel td:first-child { box-shadow: inset 3px 0 0 var(--ipc-red); }
+#ipoteka-calc tbody tr.ipc-na td { color: var(--ipc-faint); }
+#ipoteka-calc tbody tr:last-child td { border-bottom: 0; }
+#ipoteka-calc tr.ipc-more-row td { display: table-cell; text-align: center !important; padding: 12px 8px; background: transparent !important; cursor: default; }
+#ipoteka-calc tr.ipc-more-row { cursor: default; }
+#ipoteka-calc .ipc-s2 { display: block; color: var(--ipc-faint); font-size: 12px; font-weight: 400; margin-top: 2px; }
+#ipoteka-calc .ipc-pvup { color: var(--ipc-warn); font-weight: 400; }
+
+#ipoteka-calc details { margin-top: 16px; font-size: 13px; color: var(--ipc-muted); background: var(--ipc-bg); border-radius: var(--ipc-radius); padding: 18px 24px; }
+#ipoteka-calc summary { cursor: pointer; color: var(--ipc-text); font-weight: 400; font-size: 14px; }
+#ipoteka-calc details ul { padding-left: 18px; margin: 12px 0 0; }
+#ipoteka-calc details li { margin-bottom: 6px; }
+#ipoteka-calc .ipc-foot { margin-top: 16px; font-size: 12px; color: var(--ipc-faint); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; }
+#ipoteka-calc .ipc-btn {
+  font: inherit; font-size: 14px; font-weight: 400; border: 0; background: var(--ipc-red); color: #FFFFFF;
+  border-radius: 100px; padding: 0 24px; height: 44px; cursor: pointer; transition: background .15s;
+}
+#ipoteka-calc .ipc-btn:hover { background: var(--ipc-red-hover); }
+#ipoteka-calc .ipc-btn:disabled { opacity: .6; cursor: progress; }
+#ipoteka-calc .ipc-btn-2 { background: var(--ipc-bg); color: var(--ipc-text); box-shadow: inset 0 0 0 1px var(--ipc-line); font-weight: 400; }
+#ipoteka-calc .ipc-btn-2:hover { background: var(--ipc-bg); box-shadow: inset 0 0 0 1px var(--ipc-faint); }
+#ipoteka-calc .ipc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+#ipoteka-calc .ipc-savemsg { font-size: 13px; color: var(--ipc-bad); max-width: 420px; }
+#ipoteka-calc .ipc-savemsg:empty { display: none; }
+/* Отчёт для PDF (лист A4 альбомный). Собирается отдельно от экрана, всегда в светлой теме */
+.ipc-report { font-family: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #002346; background: #F5F8FB; font-size: 13px; line-height: 1.4; padding: 18px; -webkit-font-smoothing: antialiased; }
+.ipc-report * { box-sizing: border-box; }
+.ipc-report.ipc-r-page { box-sizing: border-box; width: 1123px; min-height: 794px; padding: 28px 32px; }
+.ipc-report .ipc-r-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.ipc-report .ipc-r-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.ipc-report .ipc-r-meta { font-size: 13px; color: #5f7690; margin-top: 4px; }
+.ipc-report .ipc-r-logo { display: block; height: 44px; width: auto; }
+.ipc-report .ipc-r-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 12px; align-items: start; }
+.ipc-report .ipc-r-card { background: #FFFFFF; border-radius: 16px; padding: 16px 18px; }
+.ipc-report .ipc-r-h { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.ipc-report dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+.ipc-report dt, .ipc-report dd { margin: 0; padding: 5px 0; border-bottom: 1px solid #D8E6F4; }
+.ipc-report dt { color: #5f7690; padding-right: 10px; }
+.ipc-report dd { text-align: right; font-weight: 400; white-space: nowrap; font-variant-numeric: normal; }
+.ipc-report .ipc-strong { color: #002346; font-weight: 700; }
+.ipc-report .ipc-hero { background: #002346; color: #FFFFFF; border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; }
+.ipc-report .ipc-hero .ipc-static { color: rgba(255, 255, 255, 0.7); }
+.ipc-report .ipc-prog { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.ipc-report .ipc-pay { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 10px; }
+.ipc-report .ipc-pay .ipc-k { color: rgba(255, 255, 255, 0.7); font-size: 12px; }
+.ipc-report .ipc-pay .ipc-v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; line-height: 1.15; }
+.ipc-report .ipc-pay .ipc-v.ipc-sm { font-size: 18px; font-weight: 400; }
+.ipc-report .ipc-badge { display: inline-block; font-size: 11px; font-weight: 400; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+.ipc-report .ipc-badge.ok { color: #4d7a00; background: #eaf5d6; }
+.ipc-report .ipc-badge.bad { color: #E20617; background: #fef3f3; }
+.ipc-report .ipc-hero .ipc-badge.ok { color: #c8f06e; background: #24441f; }
+.ipc-report .ipc-hero .ipc-badge.bad { color: #ffb3b9; background: #5a1a2a; }
+.ipc-report .ipc-note { margin-top: 8px; font-size: 12px; color: #E66400; }
+.ipc-report table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.ipc-report th { color: #6C8DAF; font-weight: 400; font-size: 10.5px; text-align: right; padding: 0 5px 6px; border-bottom: 1px solid #D8E6F4; vertical-align: bottom; }
+.ipc-report td { padding: 7px 5px; border-bottom: 1px solid #D8E6F4; text-align: right; white-space: nowrap; vertical-align: top; font-variant-numeric: normal; }
+.ipc-report th:first-child, .ipc-report td:first-child, .ipc-report th:nth-child(2), .ipc-report td:nth-child(2), .ipc-report th:nth-child(3), .ipc-report td:nth-child(3) { text-align: left; }
+.ipc-report td:first-child { color: #6C8DAF; }
+.ipc-report td:nth-child(2) { white-space: normal; font-weight: 400; }
+.ipc-report .ipc-r-flt { font-weight: 400; font-size: 12px; color: #6C8DAF; }
+.ipc-report tr.ipc-sel td { background: #EDF6FF; }
+.ipc-report tr.ipc-sel td:first-child { box-shadow: inset 3px 0 0 #E20617; }
+.ipc-report tr.ipc-na td { color: #6C8DAF; }
+.ipc-report tr:last-child td { border-bottom: 0; }
+.ipc-report .ipc-s2 { display: block; color: #6C8DAF; font-size: 10.5px; font-weight: 400; margin-top: 1px; }
+.ipc-report .ipc-pvup { color: #E66400; font-weight: 400; }
+.ipc-report .ipc-r-table { margin-top: 12px; }
+.ipc-report .ipc-r-foot { margin-top: 10px; font-size: 10.5px; color: #6C8DAF; }
+
+@media (prefers-reduced-motion: reduce) { #ipoteka-calc * { transition: none !important; } }
+@media (max-width: 860px) {
+  #ipoteka-calc .ipc-grid { grid-template-columns: minmax(0, 1fr); }
+  #ipoteka-calc .ipc-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ipoteka-calc .ipc-f2 { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  #ipoteka-calc { padding: 16px; }
+  #ipoteka-calc .ipc-logo-svg { height: 38px; }
+  /* Телефон: заголовок и логотип в первой строке, кнопка «Калькулятор рассрочки» — второй строкой */
+  #ipoteka-calc .ipc-brand { flex-wrap: wrap; gap: 10px 12px; }
+  #ipoteka-calc .ipc-brand h2 { flex: 1 1 160px; }
+  #ipoteka-calc .ipc-brand-r { display: contents; }
+  #ipoteka-calc .ipc-logo { order: 2; }
+  #ipoteka-calc .ipc-nav { order: 3; height: 36px; padding: 0 14px; font-size: 13px; }
+  #ipoteka-calc h2 { font-size: 28px; }
+  #ipoteka-calc .ipc-card, #ipoteka-calc .ipc-tablewrap { padding: 18px; }
+  #ipoteka-calc .ipc-row2 { grid-template-columns: 1fr; }
+  #ipoteka-calc .ipc-pay .ipc-v { font-size: 30px; }
+  #ipoteka-calc .ipc-tablewrap { background: transparent; padding: 0; }
+  #ipoteka-calc .ipc-scroll { overflow: visible; }
+  #ipoteka-calc table, #ipoteka-calc tbody, #ipoteka-calc tr, #ipoteka-calc td { display: block; width: 100%; }
+  #ipoteka-calc thead { display: none; }
+  #ipoteka-calc tbody tr { background: var(--ipc-bg); border-radius: 16px; margin-bottom: 10px; padding: 8px 16px; }
+  #ipoteka-calc tbody tr:hover td, #ipoteka-calc tbody tr.ipc-sel td { background: transparent; }
+  #ipoteka-calc tbody tr.ipc-sel { box-shadow: inset 0 0 0 2px var(--ipc-red); }
+  #ipoteka-calc tbody tr.ipc-sel td:first-child { box-shadow: none; }
+  #ipoteka-calc td { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--ipc-line); white-space: normal; text-align: right; }
+  #ipoteka-calc td::before { content: attr(data-l); color: var(--ipc-muted); text-align: left; font-weight: 400; }
+  #ipoteka-calc td:first-child { display: none; }
+  #ipoteka-calc td:nth-child(2) { display: block; font-weight: 400; font-size: 15px; min-width: 0; }
+  #ipoteka-calc td:nth-child(2)::before { content: none; }
+  #ipoteka-calc tbody tr td:last-child { border-bottom: 0; }
+  #ipoteka-calc tr.ipc-more-row { background: transparent; padding: 0; }
+  #ipoteka-calc tr.ipc-more-row td { display: block !important; text-align: center; border: 0; }
+  #ipoteka-calc tr.ipc-more-row td::before { content: none; }
+}
+/* узкий экран: заголовок и логотип в первой строке, кнопки — под ними */
+@media (max-width: 960px) {
+  #ipoteka-calc .ipc-brand { flex-wrap: wrap; gap: 6px 12px; justify-content: flex-start; }
+  #ipoteka-calc .ipc-brand::after { content: ''; order: 2; flex-basis: 100%; }
+  #ipoteka-calc .ipc-brand h2 { flex: 1 1 0; min-width: 0; }
+  #ipoteka-calc .ipc-brand-r { display: contents; }
+  #ipoteka-calc .ipc-logo { order: 1; }
+  #ipoteka-calc .ipc-nav { order: 3; }
+}
+/* Печать: A4 альбомный. Лист 1 — исходные данные и расчёт выбранной программы, лист 2 — все программы */
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  #ipoteka-calc { background: #FFFFFF; padding: 0; max-width: none; font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #ipoteka-calc .ipc-actions, #ipoteka-calc .ipc-link, #ipoteka-calc details, #ipoteka-calc .ipc-sub, #ipoteka-calc .ipc-nav,
+  #ipoteka-calc .ipc-eye, #ipoteka-calc .ipc-eye-row,
+  #ipoteka-calc .ipc-hint, #ipoteka-calc #ipc-pickinfo, #ipoteka-calc .ipc-foot, #ipoteka-calc .ipc-filters { display: none !important; }
+  #ipoteka-calc .ipc-brand { margin-bottom: 10px; }
+  #ipoteka-calc h2 { font-size: 26px; }
+  #ipoteka-calc h3 { font-size: 15px; margin-bottom: 8px; }
+  #ipoteka-calc .ipc-logo-svg { height: 38px; }
+  #ipoteka-calc .ipc-brand-r { gap: 10px; }
+  #ipoteka-calc .ipc-nav { height: 36px; padding: 0 14px; font-size: 13px; }
+  #ipoteka-calc .ipc-grid { grid-template-columns: 5fr 6fr; gap: 10px; }
+  #ipoteka-calc .ipc-card { padding: 12px 16px; border: 1px solid var(--ipc-line); break-inside: avoid; page-break-inside: avoid; }
+  #ipoteka-calc label { font-size: 11px; margin-bottom: 2px; }
+  #ipoteka-calc input, #ipoteka-calc select { height: 30px; font-size: 12px; padding: 0 10px; border-radius: 8px; }
+  #ipoteka-calc select { background-position: right 10px center; }
+  #ipoteka-calc .ipc-row2 { gap: 8px; margin-bottom: 8px; }
+  #ipoteka-calc .ipc-field { margin-bottom: 8px; }
+  #ipoteka-calc .ipc-seg { gap: 6px; }
+  #ipoteka-calc .ipc-seg button { height: 28px; padding: 0 12px; font-size: 11.5px; }
+  #ipoteka-calc .ipc-hero { padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; }
+  #ipoteka-calc .ipc-prog { font-size: 15px; margin-bottom: 6px; }
+  #ipoteka-calc .ipc-pay { margin-top: 8px; gap: 4px 24px; }
+  #ipoteka-calc .ipc-pay .ipc-v { font-size: 24px; }
+  #ipoteka-calc .ipc-pay .ipc-v.ipc-sm { font-size: 17px; }
+  #ipoteka-calc dt, #ipoteka-calc dd { padding: 3px 0; font-size: 12px; }
+  #ipoteka-calc .ipc-note { margin-top: 6px; font-size: 11px; }
+  #ipoteka-calc .ipc-tablewrap { break-before: page; page-break-before: always; margin-top: 0; padding: 12px 16px; border: 1px solid var(--ipc-line); }
+  #ipoteka-calc .ipc-scroll { overflow: visible; }
+  #ipoteka-calc table { font-size: 11px; }
+  #ipoteka-calc th { padding: 0 5px 6px; font-size: 10px; }
+  #ipoteka-calc td { padding: 6px 5px; }
+  #ipoteka-calc td:nth-child(2) { min-width: 150px; }
+  #ipoteka-calc tbody tr { break-inside: avoid; page-break-inside: avoid; }
+  #ipoteka-calc tr.ipc-more-row { display: none !important; }
+  #ipoteka-calc .ipc-s2 { font-size: 10px; }
+  #ipoteka-calc .ipc-badge { font-size: 10.5px; padding: 3px 8px; }
+}
+</style>
+
+<div id="ipoteka-calc">
+  <div class="ipc-brand">
+    <h2>Ипотечный калькулятор</h2>
+    <div class="ipc-brand-r">
+      <a class="ipc-nav" id="ipc-calc" href="./" hidden>Ипотечный калькулятор</a>
+      <a class="ipc-nav" id="ipc-all" href="programmy.html">Все программы</a>
+      <a class="ipc-nav" id="ipc-nav" href="rassrochka.html">Калькулятор рассрочки</a>
+      <a class="ipc-logo" id="ipc-logo" href="https://baza.bz/" target="_blank" rel="noopener"><svg class="ipc-logo-svg" viewBox="0 0 1920 1410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BAZA Development"> <path fill="#E20617" d="M321.26 434.2c60.79-30.35 88.08-91.05 88.08-186.06v-32.99C409.33 72.63 348.55 2.69 207.13 2.69H1.19v923.72h214.62c136.46 0 207.17-76.54 207.17-219.05v-75.22c0-97.65-28.53-167.59-101.72-197.94zM137.66 134.65h65.75c48.38 0 69.47 29.04 69.47 95.01v51.46c0 73.89-31.02 97.65-81.88 97.65h-53.34v-244.13zm148.87 568.75c0 68.62-24.81 91.05-70.71 91.05h-78.16v-283.71h60.79c62.03 0 88.08 26.39 88.08 112.17v80.49zM607.94 2.69l-139.08 923.72h125.42l23.59-167.59h167.64l23.59 167.59h137.84L807.87 2.69h-199.92zm27.32 630.77l65.81-467.14 65.81 467.14h-131.63z"></path> <polygon fill="#E20617" points="993.59 134.65 1252.87 134.65 993.59 797.09 993.59 926.41 1393.05 926.41 1393.05 794.46 1133.78 794.46 1393.05 132.01 1393.05 2.69 993.59 2.69 993.59 134.65"></polygon> <path fill="#E20617" d="M1779.58 2.69h-200.15l-139.23 923.72h125.56l23.62-167.59h167.82l23.62 167.59h137.99L1779.58 2.69zm-172.8 630.77l65.89-467.14 65.88 467.14h-131.77zM2.11 1094.71h77.49c48.99 0 73.03 27.17 73.03 77.04v157.65c0 49.88-24.05 77.04-73.03 77.04H2.11v-311.73zm48.99 44.53v222.66h27.61c15.59 0 24.94-8.02 24.94-30.28v-162.1c0-22.27-9.35-30.28-24.94-30.28h-27.61zM232.79 1226.08h67.24v44.53h-67.24v91.29h84.61v44.53h-133.6v-311.73h133.6v44.53h-84.61v86.84zM421.6 1348.99l37.41-254.28h44.98l-48.1 311.73h-73.03l-48.1-311.73h49.43l37.41 254.28zM575.69 1226.08h67.24v44.53h-67.24v91.29h84.61v44.53h-133.6v-311.73h133.6v44.53h-84.61v86.84zM690.58 1094.71h48.99v267.2h80.6v44.53h-129.59v-311.73zM837.53 1169.52c0-49.88 26.27-78.38 74.37-78.38s74.37 28.5 74.37 78.38v162.1c0 49.88-26.27 78.38-74.37 78.38s-74.37-28.5-74.37-78.38v-162.1zm48.99 165.22c0 22.27 9.8 30.73 25.38 30.73s25.38-8.46 25.38-30.73v-168.33c0-22.27-9.8-30.73-25.38-30.73s-25.38 8.46-25.38 30.73v168.33zM1163.07 1171.75v40.52c0 49.88-24.05 77.04-73.03 77.04h-23.16v117.12h-48.99v-311.73h72.14c48.99 0 73.03 27.17 73.03 77.04zm-96.19-32.51v105.54h23.16c15.59 0 24.05-7.13 24.05-29.39v-46.76c0-22.27-8.46-29.39-24.05-29.39h-23.16zM1289.54 1316.04l33.4-221.33h68.14v311.73h-46.31v-223.55l-33.84 223.55h-46.31l-36.52-220.44v220.44h-42.75v-311.73h68.14l36.07 221.33zM1475.68 1226.08h67.24v44.53h-67.24v91.29h84.61v44.53h-133.6v-311.73h133.6v44.53h-84.61v86.84zM1634.22 1180.66v225.78h-44.09v-311.73h61.46l50.32 186.59v-186.59h43.64v311.73h-50.32l-61.01-225.78zM1766.48 1094.71h151.41v44.53h-51.21v267.2h-48.99v-267.2h-51.21v-44.53z"></path> </svg></a>
+    </div>
+  </div>
+  <p class="ipc-sub">Выберите проект и условия — калькулятор подберёт программу с наименьшим платежом и покажет все программы проекта. Опция «Добавим на ПВ»: половину первоначального взноса добавляет застройщик.</p>
+  <div class="ipc-grid">
+    <div class="ipc-card">
+      <h3>Исходные данные</h3>
+      <div class="ipc-row2">
+        <div class="ipc-field">
+          <label for="ipc-project">Проект</label>
+          <select id="ipc-project"></select>
+        </div>
+        <div class="ipc-field">
+          <label for="ipc-flat">Номер квартиры</label>
+          <input id="ipc-flat" type="text" autocomplete="off" placeholder="указать">
+        </div>
+      </div>
+      <div class="ipc-row2">
+        <div class="ipc-field">
+          <label for="ipc-price">Стоимость квартиры, ₽</label>
+          <input id="ipc-price" type="text" inputmode="numeric" autocomplete="off">
+          <span class="ipc-hint ipc-hint-hl">Цена со скидкой</span>
+        </div>
+        <div class="ipc-field">
+          <label for="ipc-finish">Отделка, ₽</label>
+          <input id="ipc-finish" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="ipc-hint">Добавляется к цене и входит в кредит</span>
+        </div>
+      </div>
+      <div class="ipc-row2">
+        <div class="ipc-field" id="ipc-disc-f">
+          <label for="ipc-disc">Скидка на квартиру</label>
+          <div class="ipc-suffix"><input id="ipc-disc" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span aria-hidden="true">%</span></div>
+        </div>
+        <div class="ipc-field" id="ipc-coupon-f" hidden>
+          <label for="ipc-coupon">Агентская скидка (купон)</label>
+          <select id="ipc-coupon"></select>
+          <span class="ipc-hint">Вычитается из итоговой цены</span>
+        </div>
+      </div>
+      <div class="ipc-field">
+        <label id="ipc-type-l">Тип ипотеки</label>
+        <div class="ipc-seg" id="ipc-type" role="group" aria-labelledby="ipc-type-l"></div>
+      </div>
+      <div class="ipc-field">
+        <label for="ipc-kids">Количество детей</label>
+        <select id="ipc-kids"></select>
+        <span class="ipc-hint" id="ipc-kids-hint">Для семейной и комбо-ипотеки: определяет ставку, льготный период и лимит кредита</span>
+      </div>
+      <div class="ipc-field" id="ipc-addpv-f">
+        <!-- Опция «Добавим на ПВ» включена всегда: флажок скрыт; вариант — список (по умолчанию «ПВ поровну») -->
+        <input type="checkbox" id="ipc-addpv" hidden>
+        <label for="ipc-addpv-v">Добавим на ПВ</label>
+        <select id="ipc-addpv-v" autocomplete="off">
+          <option value="1" selected>ПВ поровну</option>
+          <option value="2">ПВ клиента не растёт</option>
+        </select>
+        <span class="ipc-hint" id="ipc-addpv-hint"></span>
+      </div>
+      <div class="ipc-row2">
+        <div class="ipc-field">
+          <label for="ipc-pv">Первоначальный взнос, ₽</label>
+          <input id="ipc-pv" type="text" inputmode="numeric" autocomplete="off" placeholder="минимальный">
+          <span class="ipc-hint" id="ipc-pv-hint">Пусто — минимальный. Меньше минимума — увеличится автоматически</span>
+        </div>
+        <div class="ipc-field">
+          <label for="ipc-term">Срок, лет</label>
+          <input id="ipc-term" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="максимальный">
+          <span class="ipc-hint">Не больше максимального срока программы</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ipc-card" id="ipc-result">
+      <h3>Расчёт выбранной программы</h3>
+      <div class="ipc-alert" id="ipc-alert"></div>
+      <div id="ipc-detail"></div>
+    </div>
+  </div>
+
+  <div class="ipc-tablewrap">
+    <div class="ipc-tablehead">
+      <div class="ipc-th-l"><h3 id="ipc-table-title">Все программы проекта</h3><span id="ipc-eye-table"></span></div>
+      <span class="ipc-static" id="ipc-pickinfo"></span>
+    </div>
+    <div class="ipc-filters" id="ipc-filters">
+      <div class="ipc-f">
+        <label for="ipc-f-bank">Банк</label>
+        <select id="ipc-f-bank"><option value="">Все банки</option></select>
+      </div>
+      <div class="ipc-f">
+        <label for="ipc-f-rate">Ставка до, %</label>
+        <input id="ipc-f-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="любая">
+      </div>
+      <div class="ipc-f ipc-f2">
+        <label for="ipc-f-pmin">Итоговая цена, ₽</label>
+        <div class="ipc-f-pair">
+          <input id="ipc-f-pmin" type="text" inputmode="numeric" autocomplete="off" placeholder="от">
+          <input id="ipc-f-pmax" type="text" inputmode="numeric" autocomplete="off" placeholder="до" aria-label="Итоговая цена до, ₽">
+        </div>
+      </div>
+      <div class="ipc-f">
+        <label for="ipc-f-pv">ПВ до, ₽</label>
+        <input id="ipc-f-pv" type="text" inputmode="numeric" autocomplete="off" placeholder="любой">
+      </div>
+      <div class="ipc-f ipc-f2">
+        <label for="ipc-f-paymin">Платёж, ₽</label>
+        <div class="ipc-f-pair">
+          <input id="ipc-f-paymin" type="text" inputmode="numeric" autocomplete="off" placeholder="от">
+          <input id="ipc-f-paymax" type="text" inputmode="numeric" autocomplete="off" placeholder="до" aria-label="Платёж до, ₽">
+        </div>
+      </div>
+      <div class="ipc-f-reset" id="ipc-f-resetw" hidden><button type="button" class="ipc-link" id="ipc-f-reset">Сбросить фильтры</button></div>
+    </div>
+    <div class="ipc-scroll">
+      <table>
+        <thead id="ipc-thead"></thead>
+        <tbody id="ipc-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <details hidden>
+    <summary>Как считается</summary>
+    <ul id="ipc-notes"></ul>
+  </details>
+
+  <div class="ipc-foot">
+    <div class="ipc-actions">
+      <span class="ipc-savemsg" id="ipc-savemsg" role="status"></span>
+      <button type="button" class="ipc-btn ipc-btn-2" id="ipc-print">Распечатать расчёт</button>
+      <button type="button" class="ipc-btn" id="ipc-save">Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Общие правила и расчёт (calc-core.js) — вставляет build.ps1 -->
+<script>
+/* Общие правила и расчёт ипотечных калькуляторов BAZA (window.IpotekaCore).
+   Источник — этот файл в папке ipoteka-calculator. Он встраивается в ipoteka-calc (index.html, programmy.html)
+   и выкладывается как https://aleksey-lyapin.github.io/ipoteka-calc/calc-core.js — ipoteka-calc-ekb-msk и сайты calc_…
+   загружают его оттуда при открытии (встроенная копия — запасная). Любая правка здесь меняет расчёт на всех этих сайтах:
+   менять только с сохранением API (имена функций и полей ниже). */
+(function () {
+  'use strict';
+
+  /* ================== ПРАВИЛА ================== */
+  var RULES = {
+    // Своя скидка на квартиру у программы, по проектам (вместо скидки из поля): часть названия + льготная ставка (null — любая).
+    // Проекта нет в disc — обычная скидка
+    programDiscounts: [{
+      name: 'ипотека для всех на срок строительства (Совком)', r1: 0.044,
+      disc: { 'ДМД 1 оч.': 0.05, 'ДМД 2 оч.': 0.05, 'ДНК 1 оч.': 0.05, 'ДНК 2 оч.': 0.05, 'Алиса 1 оч.': 0.05 }   // 0 — без скидки (базовая цена)
+    }, {
+      // exact — название целиком (без «Субсид. семейная ипотека на весь срок (Сбер)»), любое количество детей
+      name: 'Семейная ипотека (Сбер)', exact: true,
+      disc: { 'ДМД 2 оч.': 0.12, 'Бестселлер': 0.04 }
+    }],
+    // Макс. скидка на квартиру для программ с субсидией застройщика, по проектам: введена скидка больше — в расчёт идёт эта
+    subsidyDiscountCap: { 'ДНК 2 оч.': 0.15 },
+    // Траншевая ипотека (листы без своих дат): второй транш — через secondMonths мес. после ДДУ (ДДУ — сегодня),
+    // третий — thirdDate (у проектов из thirdDateByProject — своя дата); первый транш с долей не больше firstMinShare — не меньше firstMin ₽
+    tranche: { secondMonths: 12, thirdDate: '2028-11-30', thirdDateByProject: { 'ДНК 2 оч.': '2029-11-30' }, firstMinShare: 0.01, firstMin: 100000 },
+    // Комбо-ипотека: средневзвешенная ставка на весь срок, но через years лет растёт на add (часть названия программы).
+    // Первые years лет платёж как раньше (семейная и базовая части), затем остаток долга — аннуитет по (средневзвешенная + add)
+    comboStepUp: [{ name: '(ВТБ)', years: 15, add: 0.04 }],
+    // Типы ипотеки, где все подходящие программы показываются сразу (без «Показать все программы»)
+    showAllTypes: ['IT ипотека', 'Семейная ипотека', 'Комбо-ипотека', 'Траншевая ипотека']
+  };
+
+  var FAMILY = 'Семейная ипотека', COMBO = 'Комбо-ипотека', TRANCHE = 'Траншевая ипотека', OK = 'Применяется';
+  // Типы, где условия зависят от количества детей
+  function byKids(type) { return type === FAMILY || type === COMBO; }
+  var KIDS_ORDER = ['один ребёнок', 'двое детей', 'трое детей', 'четверо детей', 'пятеро и больше'];
+
+  /* ================== РАЗБОР ЛИСТОВ ================== */
+  // Число из ячейки: число как есть; текст «15», «20,1%», «300 000» — разбирается; «–», «-», пусто — null
+  function numx(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    if (typeof v !== 'string') return null;
+    var s = v.replace(/[\s  ]/g, '').replace(',', '.'), isPct = s.indexOf('%') >= 0;
+    s = s.replace('%', '');
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+    return isPct ? parseFloat(s) / 100 : parseFloat(s);
+  }
+  // Латинские буквы, похожие на русские, внутри русских слов («Cемейная» с латинской C) — заменяем на русские,
+  // иначе сортировка по алфавиту ставит такие программы не на своё место
+  var HOMO = { A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х', a: 'а', c: 'с', e: 'е', o: 'о', p: 'р', x: 'х', y: 'у' };
+  function fixHomoglyphs(s) {
+    return s.replace(/[ABCEHKMOPTXaceopxy]/g, function (ch, i) {
+      var prev = s.charAt(i - 1), next = s.charAt(i + 1);
+      return /[а-яё]/i.test(prev) || /[а-яё]/i.test(next) ? HOMO[ch] : ch;
+    });
+  }
+  function projectsOf(v) { return String(v || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean); }
+  function nameOf(v) { return fixHomoglyphs(String(v).trim().replace(/\s{2,}/g, ' ')); }
+  function kidsOf(v) { var k = v == null ? '' : String(v).trim(); return /^[-–—]?$/.test(k) ? null : k; }
+  function rowOk(r) { return r && r[1] && r[2]; }
+
+  /* Лист «Программы» (и «Программы_Мск»), колонки A–O:
+     A проекты (через запятую) · B тип · C программа · D ставка льготная · E ставка основная · F льготный период, лет ·
+     G мин. срок · H макс. срок · I мин. ПВ · J макс. ПВ · K мин. кредит · L лимит кредита · M субсидия · N ограничения · O дети */
+  function parsePrograms(rows) {
+    return (rows || []).filter(rowOk).map(function (r) {
+      var r1 = numx(r[3]) || 0, r2 = numx(r[4]);
+      return {
+        projects: projectsOf(r[0]), type: String(r[1]).trim(), name: nameOf(r[2]),
+        r1: r1, r2: r2 == null ? r1 : r2, grace: numx(r[5]) || 0,
+        minTerm: numx(r[6]) || 0, term: numx(r[7]) || 30,
+        mpv: numx(r[8]) || 0, maxPv: numx(r[9]) == null ? 1 : numx(r[9]),
+        minLoan: numx(r[10]) || 0, lim: numx(r[11]) == null ? Infinity : numx(r[11]),
+        sub: numx(r[12]) || 0, restr: numx(r[13]), kids: kidsOf(r[14])
+      };
+    });
+  }
+  /* Листы «Комбо_…», колонки A–P: A проекты · B тип · C программа · D ставка (семейная) · E ставка (базовая) ·
+     F льготный период · G мин. срок · H макс. срок · I мин. ПВ · J макс. ПВ · K макс. семейная часть кредита ·
+     L мин. кредит (суммарно) · M лимит кредита (суммарно) · N субсидия (% от превышения над семейной частью) · O ограничения · P дети */
+  function parseCombo(rows) {
+    return (rows || []).filter(function (r) { return rowOk(r) && numx(r[3]) != null; }).map(function (r) {
+      var r1 = numx(r[3]) || 0, r2 = numx(r[4]);
+      return {
+        projects: projectsOf(r[0]), type: String(r[1]).trim(), name: nameOf(r[2]),
+        combo: true, r1: r1, r2: r2 == null ? r1 : r2, grace: 0,
+        minTerm: numx(r[6]) || 0, term: numx(r[7]) || 30,
+        mpv: numx(r[8]) || 0, maxPv: numx(r[9]) == null ? 1 : numx(r[9]),
+        famLim: numx(r[10]) == null ? Infinity : numx(r[10]),
+        minLoan: numx(r[11]) || 0, lim: numx(r[12]) == null ? Infinity : numx(r[12]),
+        sub: numx(r[13]) || 0, restr: numx(r[14]), kids: kidsOf(r[15])
+      };
+    });
+  }
+  /* Листы траншевой ипотеки: A проекты · B тип · C программа · D ставка льготная · E ставка основная ·
+     далее n столбцов с долями траншей от цены, затем: скидка программы · льготный период · мин. срок · макс. срок ·
+     мин. ПВ · макс. ПВ · мин. кредит · лимит кредита · субсидия · ограничения · дети («Траншевая_Сбер»: n = 3, A–S).
+     ts: { n, dates?, firstAmount? } — dates: 0 — сегодня (ДДУ), '+12' — через 12 мес., 'ГГГГ-ММ-ДД'; нет dates — RULES.tranche */
+  function parseTranche(rows, ts) {
+    var n = ts.n, c = 5 + n;
+    return (rows || []).filter(function (r) { return rowOk(r) && numx(r[3]) != null; }).map(function (r) {
+      var r1 = numx(r[3]) || 0, r2 = numx(r[4]);
+      return {
+        projects: projectsOf(r[0]), type: String(r[1]).trim(), name: nameOf(r[2]),
+        tranche: r.slice(5, c).map(function (v) { return numx(v) || 0; }), tdates: ts.dates, tfirst: ts.firstAmount,
+        disc: numx(r[c]) || 0, // скидка задана в программе — поле «Скидка на квартиру» не используется
+        r1: r1, r2: r2 == null ? r1 : r2, grace: numx(r[c + 1]) || 0,
+        minTerm: numx(r[c + 2]) || 0, term: numx(r[c + 3]) || 30,
+        mpv: numx(r[c + 4]) || 0, maxPv: numx(r[c + 5]) == null ? 1 : numx(r[c + 5]),
+        minLoan: numx(r[c + 6]) || 0, lim: numx(r[c + 7]) == null ? Infinity : numx(r[c + 7]),
+        sub: numx(r[c + 8]) || 0, restr: numx(r[c + 9]), kids: kidsOf(r[c + 10])
+      };
+    });
+  }
+  // Данные для compute: проекты (из «Справочников», только с программами), типы, количества детей, допуск и порог скидки
+  function finishData(programs, raw) {
+    var withPrograms = {};
+    programs.forEach(function (p) { p.projects.forEach(function (x) { withPrograms[x] = true; }); });
+    var projects = (raw.projects || []).map(function (p) { return String(p).trim(); }).filter(function (p) { return withPrograms[p]; });
+    Object.keys(withPrograms).forEach(function (x) { if (projects.indexOf(x) < 0) projects.push(x); });
+    var kidsList = [];
+    programs.forEach(function (p) { if (byKids(p.type) && p.kids && kidsList.indexOf(p.kids) < 0) kidsList.push(p.kids); });
+    kidsList.sort(function (a, b) {
+      var ia = KIDS_ORDER.indexOf(a), ib = KIDS_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    var types = (raw.types && raw.types.length ? raw.types : ['Семейная ипотека', 'IT ипотека', 'Ипотека для всех']).map(String);
+    // Типов с листов комбо и траншевой в «Справочниках» нет — добавляем в конец списка
+    programs.forEach(function (p) { if (types.indexOf(p.type) < 0) types.push(p.type); });
+    return {
+      programs: programs, projects: projects, types: types, kidsList: kidsList.length ? kidsList : KIDS_ORDER.slice(),
+      tolerance: typeof raw.tolerance === 'number' ? raw.tolerance : 0.002,
+      threshold: typeof raw.threshold === 'number' ? raw.threshold : 0.01
+    };
+  }
+
+  /* ================== РАСЧЁТ (повторяет формулы листа «Калькулятор») ================== */
+  function p15(x) { return +x.toPrecision(15); }
+  function round0(x) { return x < 0 ? -Math.round(p15(-x)) : Math.round(p15(x)); }
+  function round6(x) { return round0(x * 1e6) / 1e6; }
+  function roundup0(x) { return x < 0 ? -Math.ceil(p15(-x)) : Math.ceil(p15(x)); }
+  function PMT(r, n, loan) { return r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n)); }
+  function balance(r, n, pay, loan) { // = FV(r; n; pay; -loan)
+    if (r === 0) return loan - pay * n;
+    var f = Math.pow(1 + r, n);
+    return loan * f - pay * (f - 1) / r;
+  }
+  var nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  var nfp1 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+  function rub(v) { return nf0.format(Math.round(v)) + ' ₽'; }
+  function pct1(v) { return nfp1.format(v * 100) + '%'; }
+
+  /* Траншевая ипотека: кредит выдаётся частями. Суммы — доли цены из листа; последний транш — остаток кредита
+     (при ПВ больше минимального уменьшается он). Даты — из листа (p.tdates) или RULES.tranche: первый — сегодня (ДДУ),
+     второй — через secondMonths мес., третий — дата проекта. Платёж — аннуитет на выданную сумму до конца срока,
+     после каждого транша пересчитывается на остаток месяцев. */
+  function addMonths(d, n) {
+    var r = new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+    if (r.getDate() !== d.getDate()) r.setDate(0); // 31-е → последний день месяца
+    return r;
+  }
+  function monthsBetween(a, b) {
+    var m = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
+    return b.getDate() < a.getDate() ? m - 1 : m;
+  }
+  function trancheDate(spec, today) {
+    if (!spec) return today;
+    if (typeof spec === 'string' && spec.charAt(0) === '+') return addMonths(today, parseInt(spec.slice(1), 10));
+    var d = new Date(spec + 'T00:00:00');
+    return isNaN(d) || d < today ? today : d;
+  }
+  function trancheDates(p, project) {
+    if (p.tdates) return p.tdates;
+    var T = RULES.tranche;
+    return [0, '+' + T.secondMonths, (T.thirdDateByProject || {})[project] || T.thirdDate];
+  }
+  function trancheSchedule(p, price, loan, X, gm, r1, r2, project) {
+    var T = RULES.tranche, sh = p.tranche, n = sh.length, dates = trancheDates(p, project);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var amts = [], left = loan;
+    for (var i = 0; i < n; i++) {
+      var a;
+      if (i === n - 1) a = left; // последний транш — остаток кредита
+      else {
+        a = round0(price * sh[i]);
+        // 1%, но не меньше 100 000 ₽; если у листа задан firstAmount — ровно эта сумма (Бестселлер)
+        if (i === 0 && sh[0] <= T.firstMinShare + 1e-9) a = p.tfirst != null ? p.tfirst : Math.max(a, T.firstMin);
+        a = Math.min(a, left);
+      }
+      amts.push(a); left -= a;
+    }
+    var list = amts.map(function (a, i) {
+      var d = trancheDate(dates[i], today);
+      return { no: i + 1, d: d, amt: a, m: Math.min(Math.max(monthsBetween(today, d), 0), X - 1) };
+    }).sort(function (x, y) { return x.m - y.m || x.no - y.no; });
+    var bal = 0, pay = 0, tot = 0, j = 0;
+    for (var k = 0; k < X; k++) { // k — сколько месяцев прошло с выдачи первого транша
+      var added = [];
+      while (j < list.length && list[j].m <= k) { bal += list[j].amt; added.push(list[j]); j++; }
+      var r = (k < gm ? r1 : r2) / 12;
+      if (added.length || k === gm) {
+        pay = bal > 0 ? PMT(r, X - k, bal) : 0;
+        added.forEach(function (t) { t.pay = pay; });
+      }
+      bal = bal * (1 + r) - pay;
+      tot += pay;
+    }
+    return { list: list, tot: tot };
+  }
+
+  // Банк в названии программы — в скобках в конце: «Субсид. семейная ипотека на весь срок (ВТБ)»
+  var BANK_RE = /\s*\(([^()]+)\)\s*$/;
+  function bankOf(name) { var m = BANK_RE.exec(name); return m ? m[1].trim() : ''; }
+  function progOf(name) { var m = BANK_RE.exec(name); return m ? name.slice(0, m.index).trim() : name; }
+
+  // Своя скидка программы в проекте (RULES.programDiscounts, затем дополнительные правила страницы extra):
+  // совпадает часть названия (exact — всё название) и льготная ставка; нет правила — null
+  function progDiscount(p, project, extra) {
+    var rules = RULES.programDiscounts.concat(extra || []);
+    for (var i = 0; i < rules.length; i++) {
+      var m = rules[i], pn = p.name.toLowerCase(), mn = m.name.toLowerCase();
+      if ((m.exact ? pn === mn : pn.indexOf(mn) >= 0) && (m.r1 == null || Math.abs(p.r1 - m.r1) < 1e-9) && m.disc[project] != null)
+        return m.disc[project];
+    }
+    return null;
+  }
+
+  /* Накопление ПВ в период строительства (настройка страницы opt.pvSaving, общие RULES не трогает):
+     [{ name: часть названия, r1: льготная ставка, projects: { 'Проект': 'ГГГГ-ММ-ДД' — конец периода }, minPv: 0.05 }].
+     Клиент вносит minPv сразу, до ПВ программы (I) копит равными платежами по целым месяцам до даты; кредит — как при ПВ I.
+     Возвращает { minPv, end, n } или null (программа не та, проект не тот, дата прошла). */
+  function pvSavingRule(p, project, list) {
+    for (var i = 0; list && i < list.length; i++) {
+      var R = list[i], end = R.projects && R.projects[project];
+      if (!end || p.name.indexOf(R.name) < 0 || (R.r1 != null && Math.abs(p.r1 - R.r1) > 1e-9)) continue;
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var d = new Date(end + 'T00:00:00'), n = monthsBetween(today, d);
+      return n > 0 ? { minPv: R.minPv, end: d, n: n } : null;
+    }
+    return null;
+  }
+  // Правило повышения ставки комбо-ипотеки (RULES.comboStepUp) для программы или null
+  function comboStepUp(p) {
+    var list = RULES.comboStepUp || [];
+    for (var i = 0; i < list.length; i++) if (p.name.indexOf(list[i].name) >= 0) return list[i];
+    return null;
+  }
+  /* Расчёт всех программ проекта и типа. inp: { project, type, kids, base, finish, disc, coupon, pv, term, prog, flt }.
+     opt (настройки страницы): { subsidyNoDiscountProjects: [...] — проекты, где у программ с субсидией скидки нет (Бестселлер),
+     programDiscounts: [...] — дополнительные правила своей скидки программы } */
+  function compute(D, inp, opt) {
+    opt = opt || {};
+    var noDiscProjects = opt.subsidyNoDiscountProjects || [];
+    var fam = byKids(inp.type);
+    var base = inp.base, BT = inp.base + inp.finish;
+    var pvIn = inp.pv || 0;
+    // Программы проекта и типа; для семейной и комбо — ещё и по количеству детей
+    var list = D.programs.filter(function (p) {
+      return p.projects.indexOf(inp.project) >= 0 && p.type === inp.type && (!fam || p.kids === inp.kids);
+    });
+
+    var rows = list.map(function (p, i) {
+      var r1 = p.r1;
+      // Комбо: r1 — ставка семейной части, r2 — базовой части, льготного периода нет
+      var r2 = p.combo || p.grace !== 0 ? p.r2 : r1;
+      // Льготный период учитываем, только если ставка после него другая («на весь срок» — одна ставка)
+      var gn = p.combo || Math.abs(r2 - r1) < 1e-12 ? 0 : round0(p.grace * 12);
+      // Накопление ПВ (opt.pvSaving): льготная ставка — до даты из правила (целые месяцы), после — основная ставка
+      var ps = pvSavingRule(p, inp.project, opt.pvSaving);
+      if (ps) { r2 = p.r2; gn = ps.n; }
+      // Срок: введённый клиентом, но в рамках мин./макс. срока программы (G, H); пусто — максимальный
+      var maxTerm = p.term, minTerm = Math.min(p.minTerm, maxTerm);
+      var term = inp.term != null ? Math.min(Math.max(inp.term, 1, minTerm), maxTerm) : maxTerm;
+      var mpv = p.mpv;
+      var lim = p.lim;
+      var sub = p.sub;
+      // Комбо: субсидия — % не от всего кредита, а от превышения над семейной частью (кредит − семейная часть)
+      var subBase = function (L) { return p.combo ? Math.max(L - p.famLim, 0) : L; };
+      // шаг 1 — субсидия по базовой цене
+      var pv0 = Math.min(Math.max(pvIn, roundup0(BT * mpv), BT - lim), BT);
+      var sub0 = subBase(BT - pv0) * sub;
+      var subp = base > 0 ? sub0 / base : 0;
+      // шаг 2 — итоговая цена с порогом скидки
+      // программы из programDiscounts — своя скидка проекта; траншевая — скидка из листа; остальные — из поля (скидка проекта)
+      var pdOwn = progDiscount(p, inp.project, opt.programDiscounts);
+      var pdisc = pdOwn != null ? pdOwn : p.disc != null ? p.disc : inp.disc;
+      // программы с субсидией в проектах из RULES.subsidyDiscountCap — скидка не больше макс. (ДНК 2 оч.: 15%)
+      var cap = sub > 0 && pdOwn == null && p.disc == null ? (RULES.subsidyDiscountCap || {})[inp.project] : null;
+      var capped = cap != null && pdisc > cap + 1e-12;
+      if (capped) pdisc = cap;
+      // Субсидированная программа в проектах subsidyNoDiscountProjects (Бестселлер) — без скидки на квартиру
+      var noDisc = noDiscProjects.indexOf(inp.project) >= 0 && sub > 0;
+      var discIn = noDisc ? 0 : pdisc;
+      var praw = Math.min(round0(base * (1 - discIn) + sub0 + inp.finish), BT);
+      var price0 = round6(1 - praw / BT) < D.threshold ? BT : praw;
+      var disc = BT > 0 ? 1 - price0 / BT : 0; // скидка без купона
+      // Агентская скидка (купон, ₽) — вычитается в самом конце из итоговой цены
+      var coupon = Math.min(inp.coupon || 0, price0);
+      var price = price0 - coupon;
+      var mpvr = Math.max(roundup0(price * mpv), price - lim);
+      var pv = Math.min(Math.max(pvIn, mpvr), price);
+      var loan = price - pv;
+      // Накопление ПВ: кредит — как при ПВ программы (pvBank), клиент сразу вносит не меньше ps.minPv,
+      // разницу (pvSave) копит до ps.end равными платежами pvSavePay
+      var pvBank = null, pvSave = 0, pvSavePay = 0;
+      if (ps) {
+        pvBank = pv;
+        mpvr = Math.max(roundup0(price * ps.minPv), price - lim);
+        pv = Math.min(Math.max(pvIn, mpvr), price);
+        mpv = ps.minPv;
+        pvSave = Math.max(pvBank - pv, 0);
+        pvSavePay = pvSave / ps.n;
+      }
+      var subr = subBase(loan) * sub;
+      var pvShare = price > 0 ? pv / price : 0;
+      var status = loan <= 0 ? 'Кредит не нужен'
+        : (p.restr != null && base < p.restr) ? 'Не подходит для квартиры'
+        : pvShare > p.maxPv + 1e-12 ? 'ПВ больше максимального'          // J — макс. ПВ
+        : loan < p.minLoan ? 'Кредит меньше минимального'                 // K — мин. размер кредита
+        : sub === 0 ? OK
+        // Без скидки (Бестселлер): показываем, только если субсидия в ₽ (кредит × M) не больше скидки в ₽ (база × скидка)
+        : noDisc ? (subr <= base * pdisc + 0.5 ? OK : 'Не применяется')
+        : subp <= pdisc + D.tolerance + 1e-12 ? OK : 'Не применяется';
+      var X = term * 12;
+      var gm = Math.min(gn, X);
+      // Комбо: семейная часть — до лимита K по семейной ставке, остаток — по базовой; срок у частей общий
+      var famLoan = p.combo ? Math.min(Math.max(loan, 0), p.famLim) : 0;
+      var baseLoan = p.combo ? Math.max(loan - famLoan, 0) : 0;
+      var pf = p.combo && famLoan > 0 && X > 0 ? PMT(r1 / 12, X, famLoan) : 0;
+      var pb = p.combo && baseLoan > 0 && X > 0 ? PMT(r2 / 12, X, baseLoan) : 0;
+      var p1 = p.combo ? pf + pb : loan <= 0 || X <= 0 ? 0 : PMT(r1 / 12, X, loan);
+      var bal = gm === 0 || loan <= 0 ? 0 : balance(r1 / 12, gm, p1, loan);
+      var p2 = gm === 0 ? p1 : (X - gm <= 0 ? 0 : PMT(r2 / 12, X - gm, bal));
+      var tot = gm === 0 ? p1 * X : p1 * gm + p2 * (X - gm);
+      // средневзвешенная ставка комбо — по суммам семейной и базовой частей
+      var wr = famLoan + baseLoan > 0 ? (famLoan * r1 + baseLoan * r2) / (famLoan + baseLoan) : r1, wr2 = null;
+      // Комбо с повышением ставки (RULES.comboStepUp, ВТБ): после stepUp.years лет — остаток обеих частей по ставке wr + add
+      var su = p.combo ? comboStepUp(p) : null;
+      if (su && loan > 0 && X > round0(su.years * 12)) {
+        gm = round0(su.years * 12);
+        bal = balance(r1 / 12, gm, pf, famLoan) + balance(r2 / 12, gm, pb, baseLoan);
+        wr2 = wr + su.add;
+        p2 = PMT(wr2 / 12, X - gm, bal);
+        tot = p1 * gm + p2 * (X - gm);
+      }
+      var tr = p.tranche && loan > 0 && X > 0 ? trancheSchedule(p, price, loan, X, gm, r1, r2, inp.project) : null;
+      if (tr) { // траншевая: p1 — платёж после первого транша, p2 — после выдачи всего кредита
+        var paid = tr.list.filter(function (t) { return t.amt > 0; });
+        p1 = paid[0].pay; p2 = paid[paid.length - 1].pay; tot = tr.tot;
+      }
+      // Накопление ПВ: в платёж периода строительства входит и платёж на накопление ПВ (p1m — только ипотека)
+      var p1m = p1;
+      if (ps && pvSave > 0) p1 += pvSavePay;
+      var over = Math.max(tot - loan, 0);
+      var note = status === 'Не применяется' ? 'Субсидия больше скидки'
+        : status === 'ПВ больше максимального' ? 'Программа для ПВ до ' + pct1(p.maxPv) + ', в расчёте ' + pct1(pvShare)
+        : status === 'Кредит меньше минимального' ? 'Программа для кредита от ' + rub(p.minLoan)
+        : ps && pvSave > 0 ? 'Сразу — ПВ ' + pct1(pv / price) + ', остальное до ' + pct1(pvBank / price) + ' (' + rub(pvSave) +
+            ') копится до ' + ps.end.toLocaleDateString('ru-RU') + ' — ' + rub(pvSavePay) + ' в месяц, ' + ps.n + ' мес.'
+        : pv > pvIn + 0.5 ? (pvIn === 0 ? 'Взят минимальный ПВ' : 'ПВ увеличен до минимума')
+        : (inp.term != null && inp.term > term) ? 'Срок снижен до максимального'
+        : (inp.term != null && inp.term < term) ? 'Срок увеличен до минимального' : '';
+      if (noDisc && inp.disc > 0 && status === OK) note = 'Скидка на квартиру по этой программе не действует' + (note ? '. ' + note : '');
+      else if (pdOwn != null && Math.abs(pdOwn - inp.disc) > 1e-9 && status === OK)
+        note = (pdOwn ? 'Скидка на квартиру по этой программе — ' + pct1(pdOwn) : 'Скидка на квартиру по этой программе не действует') + (note ? '. ' + note : '');
+      if (capped && status === OK) note = 'По программе с субсидией скидка на квартиру — не больше ' + pct1(cap) + (note ? '. ' + note : '');
+      return {
+        n: i + 1, name: fam ? p.name + ' — ' + inp.kids : p.name,
+        // Для таблицы: банк — из скобок в конце названия «… (Абсолют)», название — без скобок (банк не указан — «—»)
+        bank: bankOf(p.name), title: fam ? progOf(p.name) + ' — ' + inp.kids : progOf(p.name), r1: r1, r2: r2, gm: gm, term: term, mpv: mpv, lim: lim, maxPv: p.maxPv,
+        sub: sub, subp: subp, status: status, price: price, disc: disc, coupon: coupon, mpvr: mpvr, pv: pv, loan: loan, subr: subr,
+        p1: p1, p2: p2, bal: bal, tot: tot, over: over, note: note, pvUp: pvIn > 0 && pv > pvIn + 0.5,
+        combo: !!p.combo, famLoan: famLoan, baseLoan: baseLoan, pf: pf, pb: pb,
+        tranches: tr ? tr.list.filter(function (t) { return t.amt > 0; }) : null,
+        // wr — средневзвешенная ставка комбо; wr2 — она же после повышения (comboStepUp; иначе null), действует с месяца gm + 1
+        wr: wr, wr2: wr2,
+        // накопление ПВ (opt.pvSaving): pvBank — ПВ для банка, pvSave — сколько копить, pvSavePay — в месяц, до pvSaveEnd; p1m — платёж только по ипотеке
+        pvBank: pvBank, pvSave: pvSave, pvSavePay: pvSavePay, pvSaveEnd: ps ? ps.end : null, pvSaveN: ps ? ps.n : 0, p1m: p1m,
+        pdisc: discIn // скидка, с которой посчитана программа (своя / из листа / из поля с учётом ограничения)
+      };
+    });
+
+    // Основной список: ПВ не больше чем на 10% выше указанного (или минимального, если ПВ не указан)
+    // ПВ не указан: доля ПВ для отбора и автоподбора — банковская (у накопления ПВ — ПВ программы, а не 5%),
+    // иначе программа с накоплением стала бы «минимальной» и вытеснила остальные. ПВ указан — сравнение с введённым ПВ
+    var pvOf = function (r) { return r.pvBank != null ? r.pvBank : r.pv; };
+    var shareOf = function (r) { return r.price > 0 ? pvOf(r) / r.price : 1; };
+    var minShareAll = Infinity;
+    rows.forEach(function (r) { if (r.status === OK && shareOf(r) < minShareAll) minShareAll = shareOf(r); });
+    // Дальше 20% — программа убирается совсем (кроме типов из RULES.showAllTypes)
+    var showAllType = RULES.showAllTypes.indexOf(inp.type) >= 0;
+    rows.forEach(function (r) {
+      r.inMain = pvIn > 0 ? r.pv <= pvIn * 1.1 + 0.5 : shareOf(r) <= minShareAll * 1.1 + 1e-9;
+      r.excluded = !showAllType && (pvIn > 0 ? r.pv > pvIn * 1.2 + 0.5 : shareOf(r) > minShareAll * 1.2 + 1e-9);
+    });
+    var fits = function (r) { return r.status === OK && !r.excluded; };
+    // Фильтры над перечнем (банк, ставка, цена, ПВ, платёж): автоподбор и список — только среди подходящих под них
+    var usable = function (r) { return fits(r) && (!inp.flt || inp.flt(r)); };
+
+    // выбор программы для подробного расчёта; выбранная вручную, но ставшая неподходящей — сбрасывается на автоподбор
+    var sel = 0, progReset = false;
+    var prog = inp.prog;
+    if (prog != null && (!rows[prog - 1] || !usable(rows[prog - 1]))) { prog = null; progReset = true; }
+    if (prog != null) {
+      sel = prog;
+    } else {
+      var best = function (pred) {
+        var b = 0, m = Infinity;
+        rows.forEach(function (r) { if (pred(r) && r.p1 < m) { m = r.p1; b = r.n; } });
+        return b;
+      };
+      // ПВ указан — сначала программы без доплаты к нему. ПВ пустой — сравниваем платежи только среди программ
+      // с наименьшим ПВ (иначе выигрывают программы, где ПВ поднят до 50% и платёж ниже за счёт взноса)
+      var share = shareOf;
+      var minShare = Infinity;
+      rows.forEach(function (r) { if (usable(r) && share(r) < minShare) minShare = share(r); });
+      sel = (pvIn > 0 ? best(function (r) { return usable(r) && r.pv <= pvIn + 0.5; })
+                      : best(function (r) { return usable(r) && share(r) <= minShare + 0.005; })) ||
+            best(usable) || 0;
+    }
+    var alerts = [];
+    if (!rows.some(usable))
+      alerts.push(rows.some(fits) ? 'По выбранным фильтрам программ нет — измените или сбросьте фильтры'
+        : 'При выбранных условиях нет подходящих программ — измените ПВ, срок, скидку или тип ипотеки');
+    return { rows: rows, sel: sel, alerts: alerts, progReset: progReset, fits: fits, usable: usable };
+  }
+
+  window.IpotekaCore = {
+    version: '2026-11-18',
+    RULES: RULES, FAMILY: FAMILY, COMBO: COMBO, TRANCHE: TRANCHE, OK: OK, KIDS_ORDER: KIDS_ORDER, byKids: byKids,
+    numx: numx, fixHomoglyphs: fixHomoglyphs, parsePrograms: parsePrograms, parseCombo: parseCombo, parseTranche: parseTranche, finishData: finishData,
+    p15: p15, round0: round0, round6: round6, roundup0: roundup0, PMT: PMT, balance: balance,
+    addMonths: addMonths, monthsBetween: monthsBetween, trancheDate: trancheDate, trancheDates: trancheDates, trancheSchedule: trancheSchedule,
+    bankOf: bankOf, progOf: progOf, progDiscount: progDiscount, comboStepUp: comboStepUp, pvSavingRule: pvSavingRule, compute: compute
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================== НАСТРОЙКИ ================== */
+  var CONFIG = Object.assign({
+    // ID Google Таблицы с программами. Таблица должна быть доступна «всем, у кого есть ссылка» (просмотр).
+    sheetId: '13obtdqMiDQv0a_7CC7b0LsY2UZJA_xFZd6JtBN3uDRk',
+    // true — при открытии страницы подтягивать актуальные программы из таблицы (если не удалось — встроенная копия ниже)
+    liveData: true,
+    // true — показывать внутренние данные: субсидию застройщика банку (₽ и %). Для публичного сайта — false.
+    showInternal: false,
+    // true — логотип BAZA справа от заголовка. При вставке прямо на baza.bz, где логотип уже есть в шапке сайта, поставьте false
+    showLogo: true,
+    // Правила расчёта (своя скидка программы, макс. скидка с субсидией, даты траншей, «показывать все программы») —
+    // в calc-core.js (RULES), общие с ipoteka-calc-ekb-msk и calc_…
+    // Адрес калькулятора рассрочки (кнопка «Рассрочка» в шапке). Пусто — кнопка скрыта
+    installmentUrl: '',
+    // Кнопка «Ипотечный калькулятор» (страница встроена в ipoteka-calc как dobavim-pv.html) и заголовок страницы; пусто — как на отдельном сайте
+    calcUrl: '',
+    title: '',
+    // Страница «Все программы» (кнопка в шапке; в адрес передаются проект, скидка, цена). Пусто — кнопка скрыта
+    programsUrl: '',
+    // «Добавим на ПВ»: мин. ПВ программы pv (20,1%). Половину ПВ от цены квартиры со скидкой (P) добавляет застройщик, половину — клиент;
+    // итоговая стоимость = P + ПВ застройщика (без скидки), кредит — при ПВ pv от итоговой стоимости.
+    // Вариант 1 — итоговый ПВ поровну (ПВ клиента = ПВ застройщика = P × h / (1 − h), h = pv/2);
+    // вариант 2 — итоговая стоимость как в варианте 1, ПВ клиента не растёт (P × h), застройщик добавляет остальное до pv итоговой стоимости.
+    // on — флажок включён при открытии, variant — вариант по умолчанию
+    // step — округление ПВ клиента до сотен рублей (разница — в ПВ застройщика)
+    addPv: { pv: 0.201, on: true, variant: 1, step: 100 },
+    // Стоимость в поле — уже цена с максимальной скидкой: скидки на квартиру нет (поле скрыто), свои скидки программ не применяются
+    noDiscount: true,
+    // Программы, которых нет на этом сайте (часть названия, льготная ставка, тип)
+    excludePrograms: [{ name: '(Совком)', r1: 0.044, type: 'Ипотека для всех' }],
+    // Проекты на этом сайте (остальные убраны)
+    projectsOnly: ['ДМД 2 оч.', 'Алиса 1 оч.'],
+    // Агентская скидка (купон) по проектам: варианты списка, ₽ (по умолчанию — «нет»). Вычитается из итоговой цены в конце
+    // На этом сайте купона нет (по просьбе пользователя)
+    coupons: {},
+    // Накопление ПВ в период строительства — только на этом сайте (ekb-msk и calc_… не затрагивает): Совком 4,4% —
+    // сразу ПВ 5%, остаток до мин. ПВ программы (20,1%) — равными платежами по целым месяцам до даты проекта (вместе с платежом по ипотеке);
+    // льготная ставка — до этой даты, потом основная. Кредит — как при ПВ 20,1%
+    pvSaving: [{ name: 'Ипотека для всех на срок строительства с накоплением на ПВ (Совком)', r1: 0.044, minPv: 0.05,
+      projects: { 'ДМД 2 оч.': '2028-11-30', 'Алиса 1 оч.': '2028-11-30' } }],
+    // Совком 4,4% в этих проектах — две программы: с накоплением ПВ (pvSaving) и без накопления (как раньше); своя скидка — у обеих
+    pvSavingSplit: { name: 'Ипотека для всех на срок строительства (Совком)', r1: 0.044, projects: ['ДМД 2 оч.', 'Алиса 1 оч.'],
+      save: 'Ипотека для всех на срок строительства с накоплением на ПВ (Совком)', no: 'Ипотека для всех на срок строительства без накопления на ПВ (Совком)' },
+    // Значения по умолчанию
+    defaults: { project: 'ДМД 2 оч.', price: 10000000, discount: 0.14, type: 'Семейная ипотека', kids: 'один ребёнок', term: 30 }
+  }, window.IPOTEKA_CALC_CONFIG || {});
+
+  /* Встроенная копия данных таблицы (на случай, если таблица недоступна). Снята: 30.11.2026 */
+  var SNAPSHOT = {"projects":["ДМД 1 оч.","ДМД 2 оч.","ДНК 1 оч.","ДНК 2 оч.","Алиса 1 оч."],"types":["Семейная ипотека","IT ипотека","Ипотека для всех"],"discounts":[0.0,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.055,0.06,0.065,0.07,0.075,0.08,0.085,0.09,0.095,0.1,0.105,0.11,0.115,0.12,0.125,0.13,0.135,0.14,0.145,0.15,0.155,0.16,0.165,0.17,0.175,0.18,0.185,0.19,0.195,0.2],"tolerance":0.002,"threshold":0.01,"programs":[["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (ДОМ.РФ)",0.188,0.188,"-",5.0,30.0,0.201,0.499999999999999,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (ДОМ.РФ)",0.178,0.178,"-",5.0,30.0,0.5,1.0,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Абсолют)",0.181,0.181,"-",5.0,20.0,0.201,1.0,300000.0,50000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Сбер)",0.192,0.192,"–",5.0,30.0,0.201,1.0,300000.0,30000000,null,"Все лоты","-"],["ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (Сбер)",0.197,0.197,"–",5.0,30.0,0.3,1.0,300000.0,30000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (Альфа)",0.1909,0.1909,"–",5.0,30.0,0.201,1.0,300000.0,35000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (Альфа)",0.1869,0.1869,"–",5.0,30.0,0.501,1.0,300000.0,10000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (Альфа)",0.1769,0.1769,"–",5.0,30.0,0.501,1.0,10000001,35000000,null,"Все лоты","-"],["ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Сбер)",0.075,0.075,"–",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.161,"Все лоты","один ребёнок"],["ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Сбер)",0.055,0.055,"–",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.161,"Все лоты","двое детей"],["ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Сбер)",0.035,0.035,"–",5.0,30.0,0.201,1.0,300000.0,10000000,0.161,"Все лоты","трое детей"],["ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Сбер)",0.015,0.015,"–",5.0,30.0,0.201,1.0,300000.0,10000000,0.161,"Все лоты","четверо детей"],["ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Сбер)",0.006,0.006,"–",5.0,30.0,0.201,1.0,300000.0,10000000,0.095,"Все лоты","пятеро и больше"],["ДМД 2 оч.","Семейная ипотека","Семейная ипотека (Сбер)",0.1,0.1,"–",5.0,30.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 2 оч.","Семейная ипотека","Семейная ипотека (Сбер)",0.08,0.08,"–",5.0,30.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 2 оч.","Семейная ипотека","Семейная ипотека (Сбер)",0.06,0.06,"–",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДМД 2 оч.","Семейная ипотека","Семейная ипотека (Сбер)",0.04,0.04,"–",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДМД 2 оч.","Семейная ипотека","Семейная ипотека (Сбер)",0.02,0.02,"–",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.056,0.056,"-",21.0,30.0,0.201,1.0,300000.0,6000000.0,0.245,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.04,0.04,"-",21.0,30.0,0.201,1.0,300000.0,8000000.0,0.23,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.04,0.04,"-",21.0,30.0,0.201,1.0,300000.0,10000000,0.145,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.0045,0.0045,"-",21.0,30.0,0.201,1.0,300000.0,10000000,0.23,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.0035,0.0035,"-",21.0,30.0,0.201,1.0,300000.0,10000000,0.145,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.041,0.041,"-",16.0,20.0,0.201,1.0,300000.0,6000000.0,0.255,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.04,0.04,"-",16.0,20.0,0.201,1.0,300000.0,8000000.0,0.19,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.04,0.04,"-",16.0,20.0,0.201,1.0,300000.0,10000000,0.115,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.0045,0.0045,"-",16.0,20.0,0.201,1.0,300000.0,10000000,0.19,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Совком)",0.0035,0.0035,"-",16.0,20.0,0.201,1.0,300000.0,10000000,0.11,"Все лоты","пятеро и больше"],["ДМД 2 оч., ДНК 2 оч.","IT ипотека","Субсид. IT ипотека на весь срок (Сбер)",0.035,0.035,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,0.161,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","IT ипотека","Субсид. IT ипотека на весь срок (ДОМ.РФ)",0.05,0.05,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,0.073,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","IT ипотека","Стандартная IT ипотека",0.06,0.06,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","IT ипотека","Субсид. IT ипотека на весь срок (Совком)",0.04,0.04,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,0.118,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","IT ипотека","Субсид. IT ипотека на весь срок (Металлинвест)",0.035,0.035,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,0.161,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","IT ипотека","Субсид. IT ипотека на весь срок (Альфа)",0.035,0.035,"-",5.0,30.0,0.201,1.0,300000.0,9000000.0,0.1608,"Все лоты","-"],["ДМД 2 оч., Алиса 1 оч.","Ипотека для всех","Ипотека для всех на срок строительства (Совком)",0.044,0.1849,"2,0",5.0,30.0,0.201,1.0,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1499,0.1499,"-",21.0,30.0,0.201,0.299999999999999,300000.0,7999999.0,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1399,0.1399,"-",21.0,30.0,0.201,0.299999999999999,300000.0,7999999.0,0.135,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.201,0.299999999999999,300000.0,7999999.0,0.175,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1449,0.1449,"-",21.0,30.0,0.3,0.499999999999999,300000.0,7999999.0,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.3,0.499999999999999,300000.0,7999999.0,0.16,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1399,0.1399,"-",21.0,30.0,0.5,1.0,300000.0,7999999.0,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.5,1.0,300000.0,7999999.0,0.145,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1449,0.1449,"-",21.0,30.0,0.201,0.299999999999999,8000000.0,100000000,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1349,0.1349,"-",21.0,30.0,0.201,0.299999999999999,8000000.0,100000000,0.135,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.201,0.299999999999999,8000000.0,100000000,0.16,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1399,0.1399,"-",21.0,30.0,0.3,0.499999999999999,8000000.0,100000000,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.3,0.499999999999999,8000000.0,100000000,0.145,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1349,0.1349,"-",21.0,30.0,0.5,1.0,8000000.0,100000000,0.105,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",21.0,30.0,0.5,1.0,8000000.0,100000000,0.135,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",5.0,15.0,0.201,0.299999999999999,300000.0,100000000,0.1,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",5.0,15.0,0.3,0.499999999999999,300000.0,100000000,0.1,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1249,0.1249,"-",5.0,15.0,0.5,1.0,300000.0,100000000,0.1,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1299,0.1299,"-",16.0,20.0,0.201,0.299999999999999,300000.0,100000000,0.1299,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1299,0.1299,"-",16.0,20.0,0.3,0.499999999999999,300000.0,100000000,0.1299,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Совком)",0.1299,0.1299,"-",16.0,20.0,0.5,1.0,300000.0,100000000,0.1299,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Уралсиб)",0.1869,0.1869,"-",5.0,30.0,0.201,0.3,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Уралсиб)",0.1849,0.1849,"-",5.0,30.0,0.3001,0.5,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Уралсиб)",0.1829,0.1829,"-",5.0,30.0,0.5001,1.0,300000.0,100000000,null,"Все лоты","-"],["ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (ПСБ)",0.1799,0.1799,"-",5.0,30.0,0.201,1.0,300000.0,25000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (ВТБ)",0.194,0.194,"-",5.0,30.0,0.201,0.500999999999999,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (ВТБ)",0.184,0.184,"-",5.0,30.0,0.501,1.0,300000.0,100000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (ДОМ.РФ)",0.162,0.162,"-",5.0,30.0,0.201,1.0,300000.0,100000000,0.0297,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (ВТБ)",0.144,0.144,"-",5.0,30.0,0.201,1.0,300000.0,100000000,0.1182,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (ВТБ)",0.1,0.1,"-",5.0,30.0,0.201,1.0,300000.0,100000000,0.2441,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (ВТБ)",0.124,0.124,"-",5.0,30.0,0.201,1.0,300000.0,100000000,0.1787,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.077,0.077,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.1401,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.06,0.06,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.2241,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.07,0.07,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.0869,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.06,0.06,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.1345,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.055,0.055,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.0682,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.035,0.035,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.0719,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ВТБ)",0.015,0.015,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.0737,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.085,0.085,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.0698,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.075,0.075,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.112,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.065,0.065,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.089,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.055,0.055,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.1474,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.045,0.045,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.089,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.035,0.035,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.1474,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.025,0.025,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.183,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (ДОМ.РФ)",0.01,0.01,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.1163,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Альфа)",0.07,0.07,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.1589,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Альфа)",0.06,0.06,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.1257,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Альфа)",0.04,0.04,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.1287,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Альфа)",0.02,0.02,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.1327,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Субсид. семейная ипотека на весь срок (Альфа)",0.0001,0.0001,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.1353,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (МКБ)",0.179,0.179,"-",5.0,30.0,0.201,1.0,300000.0,30000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (МКБ)",0.119,0.119,"-",5.0,15.0,0.201,1.0,300000.0,30000000,0.155,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (МКБ)",0.155,0.155,"-",5.0,30.0,0.201,1.0,300000.0,30000000,0.085,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (МКБ)",0.1399,0.1399,"-",5.0,30.0,0.201,1.0,300000.0,30000000,0.14,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (МКБ)",0.1299,0.1299,"-",5.0,30.0,0.201,1.0,300000.0,30000000,0.19,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (МКБ)",0.1239,0.1239,"-",5.0,15.0,0.201,1.0,300000.0,30000000,0.139,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (АТБ)",0.1744,0.1744,"-",5.0,30.0,0.201,1.0,300000.0,30000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Стандартная ипотека (ПСБ)",0.1799,0.1799,"-",5.0,30.0,0.201,1.0,300000.0,25000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Стандартная ипотека (Металлинвест)",0.175,0.175,"-",5.0,30.0,0.201,1.0,300000.0,25000000,null,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Металлинвест)",0.133,0.133,"-",5.0,30.0,0.201,1.0,300000.0,15000000,0.132,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Альфа)",0.1289,0.1289,"-",5.0,15.0,0.201,1.0,300000.0,30000000,0.1114,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Альфа)",0.1289,0.1289,"-",16.0,20.0,0.201,1.0,300000.0,30000000,0.136,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Ипотека для всех","Субсид. ипотека для всех на весь срок (Альфа)",0.1289,0.1289,"-",21.0,30.0,0.201,1.0,300000.0,30000000,0.1556,"Все лоты","-"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Семейная ипотека (Абсолют)",0.0975,0.0975,"-",5.0,15.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Семейная ипотека (Абсолют)",0.0775,0.0775,"-",5.0,15.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Семейная ипотека (Абсолют)",0.0575,0.0575,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Семейная ипотека (Абсолют)",0.0375,0.0375,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Семейная ипотека (Абсолют)",0.0175,0.0175,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека 6% (ВТБ, Альфа, ДОМ.РФ, Россия)",0.06,0.1,"15",5.0,30.0,0.5,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека 6% (ВТБ, Альфа, ДОМ.РФ, Россия)",0.06,0.1,"15",5.0,30.0,0.5,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ВТБ)",0.1,0.14,"15",5.0,30.0,0.4,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ВТБ)",0.08,0.12,"15",5.0,30.0,0.4,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ВТБ)",0.06,0.1,"15",5.0,30.0,0.4,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ВТБ)",0.04,0.08,"15",5.0,30.0,0.4,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ВТБ)",0.02,0.06,"15",5.0,30.0,0.4,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.1,0.1,"-",5.0,15.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.08,0.08,"-",5.0,15.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.06,0.06,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.04,0.04,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.02,0.02,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.1,0.1,"-",5.0,15.0,0.3,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.08,0.08,"-",5.0,15.0,0.3,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.06,0.06,"-",5.0,15.0,0.3,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.04,0.04,"-",5.0,15.0,0.3,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Сбер)",0.02,0.02,"-",5.0,15.0,0.3,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Альфа)",0.1,0.14,"15",5.0,30.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Альфа)",0.08,0.12,"15",5.0,30.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Альфа)",0.06,0.1,"15",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Альфа)",0.04,0.08,"15",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (Альфа)",0.02,0.06,"15",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (МКБ)",0.1,0.1,"-",5.0,15.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (МКБ)",0.08,0.08,"-",5.0,15.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (МКБ)",0.06,0.06,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (МКБ)",0.04,0.04,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (МКБ)",0.02,0.02,"-",5.0,15.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0999,0.0999,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,null,"Все лоты","один ребёнок"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0799,0.0799,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,null,"Все лоты","двое детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0599,0.0599,"-",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","трое детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0399,0.0399,"-",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","четверо детей"],["ДНК 1 оч., Алиса 1 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0199,0.0199,"-",5.0,30.0,0.201,1.0,300000.0,10000000,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.1,0.1,"-",5.0,15.0,0.201,0.5,300000.0,3196898.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.08,0.08,"-",5.0,15.0,0.201,0.5,300000.0,3596383.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.201,0.5,300000.0,4074899.0,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.04,0.04,"-",5.0,15.0,0.201,0.5,300000.0,4651480.0,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.02,0.02,"-",5.0,15.0,0.201,0.5,300000.0,5350000.0,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.5001,0.9,300000.0,4074899.0,null,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.5001,0.9,300000.0,4074899.0,null,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.5001,0.9,300000.0,4074899.0,null,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.5001,0.9,300000.0,4074899.0,null,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Семейная ипотека","Cемейная военная ипотека (ПСБ)",0.06,0.06,"-",5.0,15.0,0.5001,0.9,300000.0,4074899.0,null,"Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0999,0.0999,"-",5.0,30.0,0.201,1.0,300000.0,6000000.0,0.027,"Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0799,0.0799,"-",5.0,30.0,0.201,1.0,300000.0,8000000.0,0.027,"Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0599,0.0599,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.027,"Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0399,0.0399,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.027,"Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 2 оч.","Семейная ипотека","Cемейная ипотека (ДОМ.РФ)",0.0199,0.0199,"-",5.0,30.0,0.201,1.0,300000.0,10000000,0.027,"Все лоты","пятеро и больше"]],"combo":[["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (Уралсиб)",0.1,0.226,"-",5.0,15.0,0.2001,1.0,6000000.0,6500000.0,15000000,"–","Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (Уралсиб)",0.08,0.226,"-",5.0,15.0,0.2001,1.0,8000000.0,8500000.0,15000000,"–","Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (Уралсиб)",0.06,0.226,"-",5.0,15.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (Уралсиб)",0.04,0.226,"-",5.0,15.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (Уралсиб)",0.02,0.226,"-",5.0,15.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека (Совком)",0.0999,0.24,"-",5.0,30.0,0.2001,0.5,6000000.0,6300000.0,15000000,"–","Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека (Совком)",0.0799,0.24,"-",5.0,30.0,0.2001,0.5,8000000.0,8300000.0,15000000,"–","Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека (Совком)",0.0599,0.24,"-",5.0,30.0,0.2001,0.5,10000000,10300000,15000000,"–","Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека (Совком)",0.0399,0.24,"-",5.0,30.0,0.2001,0.5,10000000,10300000,15000000,"–","Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека (Совком)",0.0199,0.24,"-",5.0,30.0,0.2001,0.5,10000000,10300000,15000000,"–","Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0999,0.0999,"-",20.0,30.0,0.2001,1.0,6000000.0,7000000.0,7999999.0,"52%","Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0999,0.0999,"-",20.0,30.0,0.2001,1.0,6000000.0,8000000.0,15000000,"40,00%","Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0799,0.0799,"-",20.0,30.0,0.2001,1.0,8000000.0,9000000.0,9999999.0,"82,00%","Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0799,0.0799,"-",20.0,30.0,0.2001,1.0,8000000.0,10000000,15000000,"60%","Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0599,0.0599,"-",20.0,30.0,0.2001,1.0,10000000,11000000,11999999,"100,00%","Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0599,0.0599,"-",20.0,30.0,0.2001,1.0,10000000,12000000,15000000,"75%","Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0399,0.0399,"-",20.0,30.0,0.2001,1.0,10000000,11000000,11999999,"111%","Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0399,0.0399,"-",20.0,30.0,0.2001,1.0,10000000,12000000,15000000,"84,00%","Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0199,0.0199,"-",20.0,30.0,0.2001,1.0,10000000,11000000,11999999,"135%","Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч.","Комбо-ипотека","Комбо-ипотека субсидированная (Совком)",0.0199,0.0199,"-",20.0,30.0,0.2001,1.0,10000000,12000000,15000000,"100,00%","Все лоты","пятеро и больше"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (ВТБ)",0.1,0.194,"-",5.0,30.0,0.2001,1.0,6000000.0,6500000.0,15000000,"–","Все лоты","один ребёнок"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (ВТБ)",0.08,0.194,"-",5.0,30.0,0.2001,1.0,8000000.0,8500000.0,15000000,"–","Все лоты","двое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (ВТБ)",0.06,0.194,"-",5.0,30.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","трое детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (ВТБ)",0.04,0.194,"-",5.0,30.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","четверо детей"],["ДМД 1 оч., ДМД 2 оч., ДНК 1 оч., Алиса 1 оч., ДНК 2 оч.","Комбо-ипотека","Комбо-ипотека (ВТБ)",0.02,0.194,"-",5.0,30.0,0.2001,1.0,10000000,10500000,15000000,"–","Все лоты","пятеро и больше"]],"tranche":[["Алиса 1 оч.","Траншевая ипотека","Траншевая ипотека 20%/10%/50% (Сбер)",0.197,0.197,0.2,0.1,0.499,0.12,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["Алиса 1 оч.","Траншевая ипотека","Траншевая ипотека 10%/20%/50% (Сбер)",0.197,0.197,0.1,0.2,0.49899999999999994,0.08,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["Алиса 1 оч.","Траншевая ипотека","Траншевая ипотека 1%/10%/69% (Сбер)",0.197,0.197,0.01,0.1,0.689,0.05,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДМД 2 оч.","Траншевая ипотека","Траншевая ипотека 20%/10%/50% (Сбер)",0.192,0.192,0.2,0.1,0.499,0.09,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДМД 2 оч.","Траншевая ипотека","Траншевая ипотека 10%/20%/50% (Сбер)",0.192,0.192,0.1,0.2,0.49899999999999994,0.06,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДМД 2 оч.","Траншевая ипотека","Траншевая ипотека 1%/10%/69% (Сбер)",0.192,0.192,0.01,0.1,0.689,0.03,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДНК 2 оч.","Траншевая ипотека","Траншевая ипотека 20%/20%/40% (Сбер)",0.192,0.192,0.2,0.2,0.39899999999999997,0.14,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДНК 2 оч.","Траншевая ипотека","Траншевая ипотека 10%/20%/50% (Сбер)",0.192,0.192,0.1,0.2,0.49899999999999994,0.1,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"],["ДНК 2 оч.","Траншевая ипотека","Траншевая ипотека 1%/20%/59% (Сбер)",0.192,0.192,0.01,0.2,0.589,0.07,"-",5.0,30.0,0.201,1.0,300000.0,50000000,"–","Все лоты","-"]]};
+  var SNAPDATE = '30.11.2026';
+
+  /* Правила и расчёт — общий модуль calc-core.js (window.IpotekaCore, встроен выше): он же считает ipoteka-calc-ekb-msk и calc_… */
+  var core = window.IpotekaCore;
+  var FAMILY = core.FAMILY, COMBO = core.COMBO, TRANCHE = core.TRANCHE, OK = core.OK, RULES = core.RULES;
+  var byKids = core.byKids, p15 = core.p15;
+  var collator = typeof Intl !== 'undefined' && Intl.Collator ? new Intl.Collator('ru', { sensitivity: 'base', numeric: true }) : null;
+  // По названию; одинаковые названия — сначала с меньшим ежемесячным платежом
+  function byName(a, b) { return (collator ? collator.compare(a.name, b.name) : (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) || (a.p1 || 0) - (b.p1 || 0) || a.n - b.n; }
+
+  /* ================== ДАННЫЕ ==================
+     Листы «Программы» (A–O), «Комбо_Екб» (A–P), «Траншевая_Сбер» (A–S, 3 транша) — разбор в calc-core.js */
+  // Совком 4,4% (CONFIG.pvSavingSplit) в проектах из списка — две программы: «с накоплением на ПВ» (CONFIG.pvSaving)
+  // и «без накопления на ПВ» (расчёт как раньше). В других проектах программа остаётся как в таблице
+  // Целых месяцев от сегодня до даты 'ГГГГ-ММ-ДД' (как у накопления ПВ)
+  function monthsTo(e) {
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var d = new Date(e + 'T00:00:00');
+    return (d.getFullYear() - t.getFullYear()) * 12 + d.getMonth() - t.getMonth() - (d.getDate() < t.getDate() ? 1 : 0);
+  }
+  // Дата конца периода строительства проекта — из CONFIG.pvSaving (правило «с накоплением»)
+  function pvSavingEnd(project) {
+    var R = (CONFIG.pvSaving || [])[0];
+    return R && R.projects ? R.projects[project] || null : R && R.end || null;
+  }
+  function splitPvSaving(programs) {
+    var S = CONFIG.pvSavingSplit, out = [];
+    if (!S) return programs;
+    programs.forEach(function (p) {
+      var on = S.projects.filter(function (x) { return p.projects.indexOf(x) >= 0; });
+      if (p.combo || p.tranche || !on.length || p.name !== S.name || (S.r1 != null && Math.abs(p.r1 - S.r1) > 1e-9)) { out.push(p); return; }
+      var rest = p.projects.filter(function (x) { return on.indexOf(x) < 0; });
+      if (rest.length) out.push(Object.assign({}, p, { projects: rest }));
+      out.push(Object.assign({}, p, { projects: on, name: S.save }));
+      // «без накопления»: льготный период — до той же даты, что у «с накоплением» (целые месяцы от сегодня), а не столбец F;
+      // проекты с разными датами — отдельными копиями. Дата прошла — льготный период из таблицы
+      var byEnd = {};
+      on.forEach(function (x) { var e = pvSavingEnd(x) || ''; (byEnd[e] = byEnd[e] || []).push(x); });
+      Object.keys(byEnd).forEach(function (e) {
+        var m = e ? monthsTo(e) : 0;
+        out.push(Object.assign({}, p, { projects: byEnd[e], name: S.no, n: (p.n || 0) + 0.5 }, m > 0 ? { grace: m / 12, graceEnd: new Date(e + 'T00:00:00') } : {}));
+      });
+    });
+    return out;
+  }
+  // Своя скидка программы (RULES.programDiscounts) — и для двух новых названий Совкома
+  function splitDiscounts() {
+    var S = CONFIG.pvSavingSplit, out = [];
+    if (S) core.RULES.programDiscounts.forEach(function (m) {
+      if (!m.exact && S.name.toLowerCase().indexOf(m.name.toLowerCase()) >= 0)
+        [S.save, S.no].forEach(function (n) { out.push(Object.assign({}, m, { name: n })); });
+    });
+    return out;
+  }
+  // На этом сайте — только программы без субсидии застройщика (M = 0), без траншевой ипотеки
+  // и без программ из CONFIG.excludePrograms (Ипотека для всех 4,4% Совком)
+  function excluded(p) {
+    return (CONFIG.excludePrograms || []).some(function (x) {
+      return p.name.toLowerCase().indexOf(x.name.toLowerCase()) >= 0 && (x.r1 == null || Math.abs(p.r1 - x.r1) < 1e-9) && (!x.type || p.type === x.type);
+    });
+  }
+  function normalize(raw) {
+    var programs = core.parsePrograms(raw.programs).concat(core.parseCombo(raw.combo))
+      .filter(function (p) { return !p.sub && !p.tranche && p.type !== TRANCHE && !excluded(p); })
+      // Проекты сайта — только CONFIG.projectsOnly (ДМД 2 оч., Алиса 1 оч.)
+      .map(function (p) { return CONFIG.projectsOnly ? Object.assign({}, p, { projects: p.projects.filter(function (x) { return CONFIG.projectsOnly.indexOf(x) >= 0; }) }) : p; })
+      .filter(function (p) { return p.projects.length; });
+    var d = core.finishData(splitPvSaving(programs), raw);
+    d.types = d.types.filter(function (t) { return t !== TRANCHE && programs.some(function (p) { return p.type === t; }); });
+    return d;
+  }
+  function gviz(sheet, range, signal) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + CONFIG.sheetId + '/gviz/tq?tqx=out:json&headers=0&sheet=' +
+      encodeURIComponent(sheet) + '&range=' + range;
+    return fetch(url, { cache: 'no-store', signal: signal }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      if (j.status !== 'ok') throw new Error('gviz ' + j.status);
+      return j.table.rows.map(function (row) { return (row.c || []).map(function (c) { return c ? c.v : null; }); });
+    });
+  }
+
+  function loadLive() {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    var s = ctrl ? ctrl.signal : undefined;
+    return Promise.all([
+      gviz('Программы', 'A5:O400', s),
+      gviz('Справочники', 'A4:F44', s),
+      // Комбо-ипотека — отдельный лист; если он недоступен, остальные программы всё равно грузим
+      gviz('Комбо_Екб', 'A5:P100', s).catch(function () { return null; }),
+      gviz('Траншевая_Сбер', 'A5:S100', s).catch(function () { return null; })
+    ]).then(function (res) {
+      clearTimeout(timer);
+      var lst = res[1];
+      var col = function (i) { return lst.map(function (r) { return r[i]; }).filter(function (v) { return v !== null && v !== ''; }); };
+      var d = normalize({
+        programs: res[0], combo: res[2] || SNAPSHOT.combo, tranche: res[3] || SNAPSHOT.tranche,projects: col(0), types: col(1),
+        tolerance: lst[0] && lst[0][5], threshold: lst[2] && lst[2][5]
+      });
+      if (!d.programs.length) throw new Error('пустые данные');
+      return d;
+    });
+  }
+
+  /* ================== РАСЧЁТ — calc-core.js ================== */
+  // CONFIG.noDiscount: свои скидки программ (RULES.programDiscounts) не применяются — в поле уже цена с макс. скидкой
+  function coreCompute(D, inp, opt) {
+    if (!CONFIG.noDiscount) return core.compute(D, inp, opt);
+    var saved = core.RULES.programDiscounts;
+    core.RULES.programDiscounts = [];
+    try { return core.compute(D, Object.assign({}, inp, { disc: 0 }), Object.assign({}, opt, { programDiscounts: [] })); }
+    finally { core.RULES.programDiscounts = saved; }
+  }
+  function computeStd(D, inp) { return coreCompute(D, inp, { pvSaving: CONFIG.pvSaving, programDiscounts: splitDiscounts() }); }
+  function compute(D, inp) { return inp.addPv ? computeAddPv(D, inp, inp.addPv) : computeStd(D, inp); }
+
+  /* ================== «ДОБАВИМ НА ПВ» ==================
+     P — цена квартиры со скидкой по программе (как в обычном расчёте при ПВ 20,1%: скидка, своя скидка программы,
+     субсидия застройщика — всё как у ipoteka-calc). T = 20,1%, h = T/2.
+     Вариант 1: ПВ застройщика = ПВ клиента = ⌈P × h / (1 − h)⌉, итоговая стоимость P' = P + ПВ застройщика, итоговый ПВ = 2 × ПВ застройщика ≥ T × P'.
+     Вариант 2: итоговая стоимость и итоговый ПВ — как в варианте 1; ПВ клиента = ⌈P × h⌉ (как без увеличения цены), ПВ застройщика = итоговый ПВ − ПВ клиента.
+     Кредит и платёж — расчётом calc-core по цене P' и ПВ = итоговый ПВ (лимит кредита поднимает ПВ — цена не меняется, разница делится по правилу варианта: в.1 поровну, в.2 — на застройщика).
+     Участвуют программы с мин. ПВ ≤ 20,1% и макс. ПВ ≥ 20,1%; «с накоплением на ПВ» — не участвует. */
+  // ПВ клиента — до сотен рублей по правилам округления (CONFIG.addPv.step; 2 312 400 ₽). Итоговый ПВ и итоговая стоимость
+  // не округляются — разница округления уходит в ПВ застройщика (он = итоговый ПВ − ПВ клиента)
+  function round100(x) { var s = CONFIG.addPv.step || 1; return core.round0(x / s) * s; }
+  function addPvSplit(P, variant) {
+    // Итоговая стоимость в обоих вариантах одна: P' = P + половина итогового ПВ (half = ⌈P × h / (1 − h)⌉), итоговый ПВ = 2 × half ≥ 20,1% × P'.
+    // Вариант 1 — ПВ поровну (клиент ≈ половина, до сотен); вариант 2 — ПВ клиента P × h (не растёт), застройщик добавляет остальное
+    var T = CONFIG.addPv.pv, h = T / 2;
+    var half = core.roundup0(P * h / (1 - h)), tot = 2 * half, cl0 = round100(P * h);
+    var cl = variant === 2 ? cl0 : round100(half);
+    return { dev: tot - cl, cl: cl, tot: tot, price: P + half, cl0: cl0 };
+  }
+  var PV_NOTE = /^(Взят минимальный ПВ|ПВ увеличен до минимума)$/;
+  function computeAddPv(D, inp, variant) {
+    var T = CONFIG.addPv.pv, BT = inp.base + inp.finish;
+    // шаг 1 — обычный расчёт при ПВ 20,1%: цена со скидкой P и применимость программы (субсидия ≤ скидки, ограничения)
+    var A = coreCompute(D, Object.assign({}, inp, { pv: core.roundup0(BT * T), prog: null, flt: null }), { programDiscounts: splitDiscounts() });
+    var fam = byKids(inp.type);
+    var list = D.programs.filter(function (p) { return p.projects.indexOf(inp.project) >= 0 && p.type === inp.type && (!fam || p.kids === inp.kids); });
+    var saveName = CONFIG.pvSaving && CONFIG.pvSaving[0] ? CONFIG.pvSaving[0].name : null;
+    var rows = A.rows.map(function (a, i) {
+      var p = list[i];
+      var why = a.status !== OK ? a.status
+        : p.mpv > T + 1e-9 ? 'Мин. ПВ программы больше ' + pct1(T)
+        : p.maxPv < T - 1e-9 ? 'Макс. ПВ программы меньше ' + pct1(T)
+        : saveName && p.name === saveName ? 'Программа с накоплением на ПВ' : null;
+      if (why) return Object.assign({}, a, { status: why, addPv: null, inMain: false, excluded: true });
+      var s = addPvSplit(a.price, variant);
+      // шаг 2 — кредит и платёж по цене P' (скидка и субсидия уже в P; своя скидка программы второй раз не применяется)
+      var one = Object.assign({}, p, { sub: 0, disc: null, projects: [inp.project] });
+      var calc = function (pv) {
+        var saved = core.RULES.programDiscounts;
+        core.RULES.programDiscounts = [];
+        try {
+          return core.compute({ programs: [one], threshold: D.threshold, tolerance: D.tolerance },
+            { project: inp.project, type: inp.type, kids: inp.kids, base: s.price, finish: 0, disc: 0, coupon: 0, pv: pv, term: inp.term, prog: null, flt: null }, {}).rows[0];
+        } finally { core.RULES.programDiscounts = saved; }
+      };
+      var b = calc(s.tot);
+      // Лимит кредита поднял ПВ: итоговая стоимость не меняется, разница делится по правилу варианта —
+      // вариант 1: ПВ клиента и застройщика равны (итоговый ПВ — до чётной суммы, +1 ₽); вариант 2: ПВ клиента не растёт, разницу добавляет застройщик
+      var up = b.pv > s.tot + 0.5;
+      // Семейная ипотека, вариант 2: если уже при цене со скидкой P ПВ больше 20,1% из-за лимита кредита (P − лимит > 20,1% × P),
+      // ПВ клиента = (P − сумма кредита) / 2, остальное — застройщик
+      var famLim = variant === 2 && inp.type === FAMILY && a.price - p.lim > core.roundup0(a.price * T);
+      var cl = variant === 2 ? (famLim ? Math.min(round100((a.price - b.loan) / 2), b.pv) : Math.min(s.cl0, b.pv)) : Math.min(round100(b.pv / 2), b.pv), dev = b.pv - cl;
+      var notes = [];
+      if (a.note && !PV_NOTE.test(a.note)) notes.push(a.note);
+      if (b.note && !PV_NOTE.test(b.note) && notes.indexOf(b.note) < 0) notes.push(b.note);
+      // при famLim подписи нет (по просьбе пользователя)
+      if (up && !famLim) notes.push('ПВ увеличен из-за лимита кредита — ' + (variant === 2 ? 'разницу добавляет застройщик' : 'разница поровну у клиента и застройщика'));
+      return Object.assign({}, b, {
+        n: a.n, name: a.name, bank: a.bank, title: a.title, sub: a.sub, subp: a.subp, subr: b.loan * a.sub,
+        disc: a.disc, coupon: a.coupon, pdisc: a.pdisc, note: notes.join('. '),
+        addPv: { variant: variant, P: a.price, dev: dev, cl: cl, cl0: s.cl0, tot: b.pv, devShare: b.pv > 0 ? dev / b.pv : 0 },
+        pvUp: up
+      });
+    });
+    // Как в calc-core: лимит кредита поднимает ПВ — такие программы под ссылкой «Показать все» (> ×1,1 от наименьшей доли ПВ)
+    // или убраны (> ×1,2, кроме RULES.showAllTypes); автоподбор — минимальный платёж среди программ с наименьшей долей ПВ
+    var shareOf = function (r) { return r.price > 0 ? r.pv / r.price : 1; };
+    var minAll = Infinity, showAllType = RULES.showAllTypes.indexOf(inp.type) >= 0;
+    rows.forEach(function (r) { if (r.addPv && r.status === OK && shareOf(r) < minAll) minAll = shareOf(r); });
+    rows.forEach(function (r) {
+      if (!r.addPv) return;
+      r.inMain = shareOf(r) <= minAll * 1.1 + 1e-9;
+      r.excluded = !showAllType && shareOf(r) > minAll * 1.2 + 1e-9;
+    });
+    var fits = function (r) { return r.status === OK && !r.excluded; };
+    var usable = function (r) { return fits(r) && (!inp.flt || inp.flt(r)); };
+    var sel = 0, progReset = false, prog = inp.prog;
+    if (prog != null && (!rows[prog - 1] || !usable(rows[prog - 1]))) { prog = null; progReset = true; }
+    if (prog != null) sel = prog;
+    else {
+      var minU = Infinity;
+      rows.forEach(function (r) { if (usable(r) && shareOf(r) < minU) minU = shareOf(r); });
+      var best = function (pred) { var b = 0, m = Infinity; rows.forEach(function (r) { if (pred(r) && r.p1 < m) { m = r.p1; b = r.n; } }); return b; };
+      sel = best(function (r) { return usable(r) && shareOf(r) <= minU + 0.005; }) || best(usable);
+    }
+    var alerts = [];
+    if (!rows.some(usable))
+      alerts.push(rows.some(fits) ? 'По выбранным фильтрам программ нет — измените или сбросьте фильтры'
+        : A.rows.some(function (a) { return a.status === OK; })
+          ? 'По «Добавим на ПВ» нет подходящих программ — нужна программа с мин. ПВ не выше ' + pct1(T) + '. Измените тип ипотеки или снимите флажок'
+          : 'При выбранных условиях нет подходящих программ — измените стоимость, срок, скидку или тип ипотеки');
+    return { rows: rows, sel: sel, alerts: alerts, progReset: progReset, fits: fits, usable: usable };
+  }
+  /* ================== ФОРМАТИРОВАНИЕ ================== */
+  var nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  var nfp = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  var nfp1 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+  function rub(v) { return nf0.format(Math.round(v)) + ' ₽'; }
+  function pct(v) { return nfp.format(p15(v * 100)) + '%'; }
+  function pct1(v) { return nfp1.format(v * 100) + '%'; }
+  function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
+  function years(y) { return nfp1.format(y) + ' ' + (Number.isInteger(y) ? plural(y, 'год', 'года', 'лет') : 'года'); }
+  function period(m) { if (!m) return 'нет'; return m % 12 === 0 ? years(m / 12) : m + ' мес.'; }
+  function dateRu(d) { return d.toLocaleDateString('ru-RU'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Скидка вводится вручную в процентах: «14», «7,5», «7.5». Разделитель — запятая, до 2 знаков, не больше 100
+  function cleanDisc(s) {
+    var t = String(s).replace(/\./g, ',').replace(/[^\d,]/g, '');
+    var i = t.indexOf(',');
+    if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/,/g, '').slice(0, 2);
+    if (i === 0) t = '0' + t;
+    if (parseFloat(t.replace(',', '.')) > 100) t = '100';
+    return t;
+  }
+  function parseDisc(s) {
+    var v = parseFloat(String(s).replace(',', '.'));
+    return isFinite(v) ? Math.min(Math.max(v, 0), 100) / 100 : 0;
+  }
+  function parseMoney(s) { var d = String(s).replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : null; }
+  function badge(st) { return '<span class="ipc-badge ' + (st === OK ? 'ok' : 'bad') + '">' + esc(st) + '</span>'; }
+
+  /* ================== ИНТЕРФЕЙС ================== */
+  var root = document.getElementById('ipoteka-calc');
+  if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    project: $('ipc-project'), flat: $('ipc-flat'), price: $('ipc-price'), finish: $('ipc-finish'), disc: $('ipc-disc'), coupon: $('ipc-coupon'),
+    type: $('ipc-type'), kids: $('ipc-kids'), pv: $('ipc-pv'), term: $('ipc-term'),
+    alert: $('ipc-alert'), detail: $('ipc-detail'), thead: $('ipc-thead'), tbody: $('ipc-tbody'), title: $('ipc-table-title'),
+    pickinfo: $('ipc-pickinfo'), notes: $('ipc-notes'), save: $('ipc-save'), savemsg: $('ipc-savemsg'),
+    fBank: $('ipc-f-bank'), fRate: $('ipc-f-rate'), fPmin: $('ipc-f-pmin'), fPmax: $('ipc-f-pmax'), fPv: $('ipc-f-pv'),
+    fPaymin: $('ipc-f-paymin'), fPaymax: $('ipc-f-paymax'),
+    addPv: $('ipc-addpv'), addPvV: $('ipc-addpv-v'), addPvHint: $('ipc-addpv-hint'), pvHint: $('ipc-pv-hint')
+  };
+  el.addPv.checked = true; // опция «Добавим на ПВ» всегда включена
+  var ADDPV_NAMES = { 1: 'ПВ поровну', 2: 'ПВ клиента не растёт' };
+  if (!CONFIG.showLogo) $('ipc-logo').hidden = true;
+  if (CONFIG.installmentUrl) $('ipc-nav').href = CONFIG.installmentUrl; else $('ipc-nav').hidden = true;
+  if (!CONFIG.programsUrl) $('ipc-all').hidden = true;
+  if (CONFIG.calcUrl) { $('ipc-calc').href = CONFIG.calcUrl; $('ipc-calc').hidden = false; }
+  if (CONFIG.title) { var h2 = root.querySelector('h2'); if (h2) h2.textContent = CONFIG.title; }
+  var D = null;
+  var state = { type: CONFIG.defaults.type, prog: null, showAll: false, pdfRows: '',
+    // «Переплата» и «Итого выплат банку» в расчёте (overD) и столбец «Переплата» в таблице (overT) — скрыты, открываются значком-глазом
+    overD: false, overT: false,
+    // «Добавим на ПВ»: выбранный вариант (1 — ПВ поровну, 2 — ПВ клиента не растёт)
+    addPvV: CONFIG.addPv.variant === 2 ? 2 : 1 };
+
+  function fillSelect(sel, items, value, label) {
+    sel.innerHTML = items.map(function (it) {
+      var v = String(it);
+      return '<option value="' + esc(v) + '"' + (it === value ? ' selected' : '') + '>' + esc(label ? label(it) : v) + '</option>';
+    }).join('');
+  }
+
+  function setupControls(keep) {
+    var project = keep ? el.project.value : CONFIG.defaults.project;
+    if (D.projects.indexOf(project) < 0) project = D.projects[0];
+    fillSelect(el.project, D.projects, project);
+
+    if (!keep) el.disc.value = CONFIG.defaults.discount ? nfp.format(p15(CONFIG.defaults.discount * 100)) : '';
+
+    var kids = keep ? el.kids.value : CONFIG.defaults.kids;
+    var names = D.kidsList;
+    if (names.indexOf(kids) < 0) kids = names[0];
+    fillSelect(el.kids, names, kids);
+
+    if (D.types.indexOf(state.type) < 0) state.type = D.types[0];
+    el.type.innerHTML = D.types.map(function (t) {
+      return '<button type="button" data-type="' + esc(t) + '" aria-pressed="' + (t === state.type) + '">' + esc(t) + '</button>';
+    }).join('');
+
+    if (!keep) {
+      el.price.value = CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
+      el.term.value = CONFIG.defaults.term || '';
+    }
+  }
+
+  function readInputs() {
+    var term = parseFloat(String(el.term.value).replace(',', '.'));
+    return {
+      project: el.project.value, type: state.type, kids: el.kids.value,
+      base: parseMoney(el.price.value) || 0, finish: parseMoney(el.finish.value) || 0,
+      disc: parseDisc(el.disc.value), coupon: couponsOf(el.project.value) ? +el.coupon.value || 0 : 0, pv: el.addPv.checked ? null : parseMoney(el.pv.value),
+      term: isFinite(term) && term > 0 ? term : null, prog: state.prog, flt: filterFn(),
+      addPv: el.addPv.checked ? state.addPvV : 0
+    };
+  }
+
+  // Фильтры перечня программ. Пустое поле — без ограничения. Ставка — первая (у комбо — средневзвешенная), платёж — первый
+  function readFilters() {
+    var rate = parseFloat(String(el.fRate.value).replace(',', '.'));
+    return {
+      bank: el.fBank.value, rate: isFinite(rate) ? rate / 100 : null,
+      pmin: parseMoney(el.fPmin.value), pmax: parseMoney(el.fPmax.value), pv: parseMoney(el.fPv.value),
+      paymin: parseMoney(el.fPaymin.value), paymax: parseMoney(el.fPaymax.value)
+    };
+  }
+  function filterFn() {
+    var F = readFilters();
+    var active = F.bank || F.rate != null || F.pmin != null || F.pmax != null || F.pv != null || F.paymin != null || F.paymax != null;
+    $('ipc-f-resetw').hidden = !active;
+    if (!active) return null;
+    return function (r) {
+      var rate = r.combo ? r.wr : r.r1, pay = Math.round(r.p1);
+      return (!F.bank || r.bank === F.bank) &&
+        (F.rate == null || rate <= F.rate + 1e-9) &&
+        (F.pmin == null || r.price >= F.pmin) && (F.pmax == null || r.price <= F.pmax) &&
+        (F.pv == null || (r.addPv ? r.addPv.cl : r.pv) <= F.pv + 0.5) &&
+        (F.paymin == null || pay >= F.paymin) && (F.paymax == null || pay <= F.paymax);
+    };
+  }
+  // Список банков — из программ, подходящих под условия (без учёта фильтров); выбранный банк, которого нет, — сбрасывается
+  function fillBanks(res) {
+    var banks = [];
+    res.rows.forEach(function (r) { if (res.fits(r) && r.bank && banks.indexOf(r.bank) < 0) banks.push(r.bank); });
+    banks.sort(function (a, b) { return collator ? collator.compare(a, b) : (a < b ? -1 : 1); });
+    var cur = el.fBank.value, keepCur = !cur || banks.indexOf(cur) >= 0;
+    el.fBank.innerHTML = '<option value="">Все банки</option>' + banks.map(function (b) {
+      return '<option value="' + esc(b) + '"' + (b === cur ? ' selected' : '') + '>' + esc(b) + '</option>';
+    }).join('');
+    return keepCur;
+  }
+
+  // Агентская скидка (купон): список — только у проектов из CONFIG.coupons; при смене проекта — снова «нет»
+  function couponsOf(project) { return (CONFIG.coupons || {})[project] || null; }
+  function syncCoupon() {
+    var project = el.project.value;
+    if (state.couponProject === project) return;
+    state.couponProject = project;
+    var list = couponsOf(project);
+    $('ipc-coupon-f').hidden = !list;
+    el.coupon.innerHTML = '<option value="0">нет</option>' + (list || []).map(function (c) {
+      return '<option value="' + c[0] + '">' + nf0.format(c[0]) + ' руб. (' + esc(c[1]) + ')</option>';
+    }).join('');
+  }
+  // Подпись скидки: «скидка 14%» или «скидка 14%+купон на 50 000 руб.»
+  function discLabel(r) { if (CONFIG.noDiscount) return r.coupon ? 'купон на ' + nf0.format(r.coupon) + ' руб.' : ''; return'скидка ' + pct1(r.disc) + (r.coupon ? '+купон на ' + nf0.format(r.coupon) + ' руб.' : ''); }
+
+  function render() {
+    syncCoupon();
+    var inp = readInputs();
+    // «Все программы»: мин. ПВ там считается от скидки (и цены) из калькулятора
+    if (CONFIG.programsUrl) $('ipc-all').href = CONFIG.programsUrl + '?project=' + encodeURIComponent(inp.project) +
+      '&disc=' + p15(inp.disc * 100) + '&price=' + inp.base + '&finish=' + inp.finish + '&kids=' + encodeURIComponent(inp.kids);
+    el.kids.disabled = !byKids(inp.type);
+    // Траншевая: скидка берётся из листа по каждой программе — поле «Скидка на квартиру» скрываем
+    var noDiscF = CONFIG.noDiscount || inp.type === TRANCHE;
+    $('ipc-disc-f').hidden = noDiscF;
+    el.disc.closest('.ipc-row2').style.display = noDiscF && !couponsOf(inp.project) ? 'none' : '';
+    el.title.textContent = 'Все программы: ' + inp.project + ', ' + inp.type.toLowerCase() + (inp.addPv ? ' · «Добавим на ПВ»: ' + ADDPV_NAMES[inp.addPv] : '');
+    syncAddPv(inp);
+
+    if (!inp.base) {
+      el.alert.textContent = '';
+      el.detail.innerHTML = '<p class="ipc-static">Укажите стоимость квартиры.</p>';
+      el.tbody.innerHTML = ''; el.thead.innerHTML = ''; el.pickinfo.textContent = '';
+      postHeight();
+      return;
+    }
+    var res = compute(D, inp);
+    if (!fillBanks(res)) { render(); return; } // выбранного банка нет в новом проекте/типе — фильтр по банку снят
+    if (res.progReset) state.prog = null;
+    el.alert.innerHTML = res.alerts.map(esc).join('<br>');
+    renderDetail(inp, res);
+    renderTable(res);
+    el.pickinfo.innerHTML = state.prog != null
+      ? 'Программа выбрана вручную · <button type="button" class="ipc-link" id="ipc-auto">вернуть автоподбор</button>'
+      : 'Нажмите на строку, чтобы посмотреть расчёт по программе';
+    postHeight();
+  }
+
+  // «Добавим на ПВ»: варианты видны при включённом флажке; поле ПВ в этом режиме не используется
+  function syncAddPv(inp) {
+    var on = !!inp.addPv, T = CONFIG.addPv.pv, h = T / 2;
+    el.addPvV.hidden = !on;
+    el.addPvV.value = String(state.addPvV);
+    el.addPvHint.textContent = !on ? 'Застройщик добавит половину первоначального взноса ' + pct1(T)
+      : inp.addPv === 2
+        ? 'Итоговая стоимость — как при «ПВ поровну». ПВ клиента — ' + pct(h) + ' цены квартиры со скидкой, как без увеличения цены. Застройщик добавляет остальное до ' + pct1(T) + ' итоговой стоимости — больше половины ПВ' +
+          (inp.type === FAMILY ? '. Если ПВ больше ' + pct1(T) + ' из-за лимита кредита — ПВ клиента = (цена со скидкой − кредит) / 2' : '')
+        : 'Итоговый ПВ ' + pct1(T) + ' — поровну: половину добавляет застройщик, половину вносит клиент. Итоговая стоимость = цена со скидкой + ПВ застройщика, поэтому ПВ клиента немного больше ' + pct(h) + ' цены со скидкой';
+    el.pv.disabled = on;
+    el.pv.placeholder = on ? 'по «Добавим на ПВ»' : 'минимальный';
+    el.pvHint.textContent = on ? 'ПВ клиента считается по «Добавим на ПВ»' : 'Пусто — минимальный. Меньше минимума — увеличится автоматически';
+  }
+
+  function renderDetail(inp, res) {
+    if (!res.sel) {
+      el.detail.innerHTML = '<p class="ipc-static">' + (res.rows.some(res.fits) ? 'Нет программ по выбранным фильтрам.' : 'Для выбранного проекта и типа ипотеки программ нет.') + '</p>';
+      return;
+    }
+    var r = res.rows[res.sel - 1];
+    var grace = r.gm > 0;
+    // Накопление ПВ (CONFIG.pvSaving): платёж до даты = ипотека + накопление ПВ
+    var save = r.pvSavePay > 0, endRu = save ? dateRu(r.pvSaveEnd) : '';
+    var dl = [];
+    var add = function (k, v, strong) { dl.push('<dt' + (strong ? ' class="ipc-strong"' : '') + '>' + k + '</dt><dd' + (strong ? ' class="ipc-strong"' : '') + '>' + v + '</dd>'); };
+    // Комбо с повышением ставки (ВТБ): r.gm — месяцев до повышения, r.wr2 — ставка после
+    var step = r.combo && r.wr2 != null;
+    if (r.combo) add('Средневзвешенная ставка' + (step ? ', первые ' + period(r.gm) : ''), pct(r.wr));
+    else add('Ставка' + (grace ? ' в льготный период' : ''), pct(r.r1));
+    if (step) add('Ставка с ' + (r.gm / 12 + 1) + '-го года', pct(r.wr2));
+    // «без накопления на ПВ» — льготный период до той же даты, что у «с накоплением»
+    var graceEnd = !save && CONFIG.pvSavingSplit && r.name === CONFIG.pvSavingSplit.no ? pvSavingEnd(inp.project) : null;
+    if (graceEnd) graceEnd = new Date(graceEnd + 'T00:00:00').toLocaleDateString('ru-RU');
+    if (!step && grace) { add('Ставка после льготного периода', pct(r.r2)); add('Льготный период', save ? period(r.gm) + ', до ' + endRu : graceEnd ? period(r.gm) + ', до ' + graceEnd : period(r.gm)); }
+    add('Срок ипотеки', years(r.term));
+    var ap = r.addPv;
+    if (ap) {
+      add('Цена квартиры со скидкой', rub(ap.P));
+      if (!CONFIG.noDiscount || r.coupon) add(CONFIG.noDiscount ? 'Агентская скидка (купон)' : 'Скидка', (r.coupon ? discLabel(r).replace(/^скидка /, '') : pct1(r.disc)) + ' · ' + rub(inp.base + inp.finish - ap.P));
+      add('ПВ от застройщика («Добавим на ПВ»)', rub(ap.dev));
+      add('Итоговая стоимость квартиры', rub(r.price), true);
+      add('ПВ клиента', rub(ap.cl) + ' · ' + pct1(r.price ? ap.cl / r.price : 0), true);
+      if (ap.cl !== ap.cl0 && !r.pvUp) add('ПВ клиента без увеличения цены', rub(ap.cl0) + ' · ' + (ap.cl > ap.cl0 ? '+' : '−') + rub(Math.abs(ap.cl - ap.cl0)));
+      add('Итоговый ПВ (клиент + застройщик)', rub(ap.tot) + ' · ' + pct1(r.price ? ap.tot / r.price : 0));
+    } else {
+      add('Итоговая цена квартиры', rub(r.price), true);
+      if (!CONFIG.noDiscount || r.coupon) add(CONFIG.noDiscount ? 'Агентская скидка (купон)' : 'Итоговая скидка',(r.coupon ? discLabel(r).replace(/^скидка /, '') : pct1(r.disc)) + ' · ' + rub(inp.base + inp.finish - r.price));
+      add('Минимальный ПВ', rub(r.mpvr));
+      add('Первоначальный взнос в расчёте', rub(r.pv) + ' · ' + pct1(r.price ? r.pv / r.price : 0), true);
+    }
+    add('Сумма кредита', rub(r.loan), true);
+    // «Добавим на ПВ»: под суммой кредита — доля застройщика в ПВ и платёж (вместо блока сравнения вариантов)
+    if (ap) {
+      add('Доля застройщика в ПВ', pct1(ap.devShare));
+      if (grace) {
+        add(step ? 'Платёж первые ' + period(r.gm) : 'Платёж в льготный период', rub(r.p1), true);
+        add(step ? 'Платёж с ' + (r.gm / 12 + 1) + '-го года' : 'Платёж после льготного периода', rub(r.p2));
+      } else add('Ежемесячный платёж', rub(r.p1), true);
+    }
+    if (r.combo) {
+      add('Семейная часть кредита', rub(r.famLoan));
+      add('Базовая часть кредита', rub(r.baseLoan));
+      add('Платёж по семейной части', rub(r.pf));
+      add('Платёж по базовой части', rub(r.pb));
+    }
+    if (save) {
+      add('ПВ к накоплению до ' + pct1(r.pvBank / r.price), rub(r.pvSave) + ' · до ' + endRu);
+      add('Платёж по ипотеке до ' + endRu, rub(r.p1m));
+      add('Платёж на накопление ПВ', rub(r.pvSavePay) + ' · ' + r.pvSaveN + ' мес.');
+    }
+    if (r.tranches) r.tranches.forEach(function (t) {
+      add(t.no + '-й транш · ' + dateRu(t.d), rub(t.amt) + ' · ' + pct1(r.price ? t.amt / r.price : 0));
+    });
+    if (state.overD) { add('Переплата (проценты)', rub(r.over)); add('Итого выплат банку', rub(r.tot), true); }
+    if (CONFIG.showInternal) add('Субсидия застройщика банку', rub(r.subr) + ' · ' + pct(r.sub));
+
+    var flat = el.flat.value.trim();
+    var head = '<div class="ipc-hero">' +
+      '<div class="ipc-prog">' + esc(r.name) + '</div>' +
+      (flat ? '<div class="ipc-static" style="margin-bottom:10px">кв. ' + esc(flat) + '</div>' : '') +
+      '<div class="ipc-pay">' + (r.tranches
+        // траншевая: платёж после каждого транша
+        ? r.tranches.map(function (t, i) {
+            return '<div><div class="ipc-k">Платёж после ' + t.no + '-го транша</div><div class="ipc-v' + (i ? ' ipc-sm' : '') + '">' + rub(t.pay) + '</div></div>';
+          }).join('')
+        : '<div><div class="ipc-k">' + (step ? 'Платёж первые ' + period(r.gm) : save ? 'Платёж до ' + endRu + ' (с накоплением ПВ)' : grace ? 'Платёж в льготный период' : 'Ежемесячный платёж') + '</div><div class="ipc-v">' + rub(r.p1) + '</div></div>' +
+          (grace ? '<div><div class="ipc-k">' + (step ? 'Платёж с ' + (r.gm / 12 + 1) + '-го года' : save ? 'Платёж после ' + endRu : 'Платёж после льготного периода') + '</div><div class="ipc-v ipc-sm">' + rub(r.p2) + '</div></div>' : '')) +
+      '</div></div>';
+    el.detail.innerHTML = head + '<dl>' + dl.join('') + '</dl>' + (r.note ? '<div class="ipc-note">' + esc(r.note) + '</div>' : '') +
+      '<div class="ipc-eye-row">' + eyeBtn('detail', state.overD, 'переплату и итого выплат банку') + '</div>';
+  }
+
+  // Значок-глаз: открытый — показать скрытое, перечёркнутый — скрыть
+  function eyeBtn(id, shown, what) {
+    return '<button type="button" class="ipc-eye" data-eye="' + id + '" aria-pressed="' + shown + '" title="' + (shown ? 'Скрыть ' : 'Показать ') + what + '" aria-label="' +
+      (shown ? 'Скрыть ' : 'Показать ') + what + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>' + (shown ? '<path d="M3 3l18 18"/>' : '') + '</svg></button>';
+  }
+  function renderTable(res) {
+    var cols = [
+      ['№', function (r) { return r.pos; }],
+      ['Программа', function (r) { return esc(r.title); }],
+      ['Банк', function (r) { return r.bank ? esc(r.bank) : '—'; }],
+      ['Ставка', function (r) {
+        if (r.combo) return pct(r.wr) + '<span class="ipc-s2">средневзвешенная</span>' +
+          (r.wr2 != null ? '<span class="ipc-s2">с ' + (r.gm / 12 + 1) + '-го года ' + pct(r.wr2) + '</span>' : '');
+        return pct(r.r1) + (r.gm ? '<span class="ipc-s2">далее ' + pct(r.r2) + '</span>' : '');
+      }],
+      ['Льготный период', function (r) { return period(r.gm); }],
+      ['Срок', function (r) { return years(r.term); }],
+      ['Итоговая цена', function (r) {
+        return rub(r.price) + (r.addPv ? '<span class="ipc-s2">со скидкой ' + rub(r.addPv.P) + '</span><span class="ipc-s2">+ ПВ застройщика</span>'
+          : '<span class="ipc-s2">' + discLabel(r) + '</span>');
+      }],
+      ['ПВ', function (r) {
+        if (r.addPv) return '<span' + (r.pvUp ? ' class="ipc-pvup"' : '') + '>' + rub(r.addPv.cl) + '</span><span class="ipc-s2">клиент</span>' +
+          '<span class="ipc-s2">+' + rub(r.addPv.dev) + ' застройщик</span><span class="ipc-s2">итого ' + pct1(r.price ? r.pv / r.price : 0) + '</span>';
+        return '<span' + (r.pvUp ? ' class="ipc-pvup"' : '') + '>' + rub(r.pv) + '</span><span class="ipc-s2">' +
+          (r.maxPv < 1 ? pct1(r.mpv) + '–' + pct1(r.maxPv) : 'мин. ' + pct1(r.mpv)) + '</span>' +
+          (r.pvSavePay > 0 ? '<span class="ipc-s2">+' + rub(r.pvSavePay) + '/мес до ' + pct1(r.pvBank / r.price) + '</span>' : '');
+      }],
+      ['Кредит', function (r) {
+        return rub(r.loan) + (r.combo ? '<span class="ipc-s2">семейная ' + rub(r.famLoan) + '</span>'
+          : r.tranches ? '<span class="ipc-s2">' + r.tranches.length + ' ' + plural(r.tranches.length, 'транш', 'транша', 'траншей') + '</span>' : '');
+      }],
+      ['Платёж', function (r) {
+        if (r.tranches) return '<b>' + rub(r.p1) + '</b>' + r.tranches.slice(1).map(function (t) { return '<span class="ipc-s2">далее ' + rub(t.pay) + '</span>'; }).join('');
+        return '<b>' + rub(r.p1) + '</b>' + (r.gm ? '<span class="ipc-s2">далее ' + rub(r.p2) + '</span>' : '');
+      }],
+      ['Переплата', function (r) { return rub(r.over); }]
+    ];
+    // Столбец «Переплата» — только если открыт значком-глазом у заголовка таблицы
+    if (!state.overT) cols = cols.filter(function (c) { return c[0] !== 'Переплата'; });
+    $('ipc-eye-table').innerHTML = eyeBtn('table', state.overT, 'столбец «Переплата»');
+    // В комбо и траншевой ипотеке льготного периода нет — колонку не показываем
+    if (state.type === COMBO || state.type === TRANCHE) cols = cols.filter(function (c) { return c[0] !== 'Льготный период'; });
+    if (CONFIG.showInternal) cols.push(['Субсидия банку', function (r) { return rub(r.subr) + '<span class="ipc-s2">' + pct(r.sub) + ' кредита</span>'; }]);
+
+    el.thead.innerHTML = '<tr>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr>';
+    // Неподходящие программы не показываются совсем.
+    // В основном списке — программы, где ПВ не больше чем на 10% выше указанного клиентом
+    // (если ПВ не указан — выше минимального: наименьшей доли ПВ среди подходящих программ). Остальные — под ссылкой.
+    // Сортировка по названию программы (по алфавиту); одинаковые названия — в порядке листа
+    // Программ с одинаковым названием — не больше 2 в основном списке: с наименьшим ежемесячным платежом
+    var groups = {}, keep = {};
+    res.rows.forEach(function (r) { if (res.usable(r) && r.inMain) (groups[r.name] = groups[r.name] || []).push(r); });
+    Object.keys(groups).forEach(function (k) {
+      groups[k].slice().sort(function (a, b) { return a.p1 - b.p1 || a.n - b.n; }).slice(0, 2).forEach(function (r) { keep[r.n] = true; });
+    });
+    // Для типов из RULES.showAllTypes (IT ипотека) — все подходящие программы сразу, без скрытия
+    if (RULES.showAllTypes.indexOf(state.type) >= 0) res.rows.forEach(function (r) { if (res.usable(r)) keep[r.n] = true; });
+    var main = res.rows.filter(function (r) { return res.usable(r) && (keep[r.n] || r.n === res.sel); }).sort(byName);
+    var extra = res.rows.filter(function (r) { return res.usable(r) && !keep[r.n] && r.n !== res.sel; }).sort(byName);
+    // Развёрнутый список — единый, по алфавиту; ссылка «Скрыть» — в конце
+    var shown = state.showAll ? main.concat(extra).sort(byName) : main;
+    // № — порядковый номер строки в списке (номер строки листа остаётся внутренним, в data-n)
+    shown.forEach(function (r, i) { r.pos = i + 1; });
+    var rowHtml = function (r) {
+      return '<tr data-n="' + r.n + '" class="' + (r.n === res.sel ? 'ipc-sel' : '') + '" tabindex="0">' +
+        cols.map(function (c) { return '<td data-l="' + c[0] + '"><span>' + c[1](r) + '</span></td>'; }).join('') + '</tr>';
+    };
+    var more = extra.length ? '<tr class="ipc-more-row"><td colspan="' + cols.length + '"><button type="button" class="ipc-link" id="ipc-more">' +
+      (state.showAll ? 'Скрыть программы с бо́льшим ПВ' : 'Показать все программы (ещё ' + extra.length + ')') + '</button></td></tr>' : '';
+    var empty = !shown.length && res.rows.some(res.fits)
+      ? '<tr class="ipc-more-row"><td colspan="' + cols.length + '"><span class="ipc-static">По выбранным фильтрам программ нет</span></td></tr>' : '';
+    el.tbody.innerHTML = shown.map(rowHtml).join('') + more + empty;
+    // В PDF — то же, что видно на экране
+    state.pdfRows = shown.map(rowHtml);
+  }
+
+  function renderNotes() {
+    var n = [
+      'Тип «Ипотека для всех» объединяет стандартные и субсидированные стандартные программы.',
+      'Семейная ипотека: ставки, льготный период, срок и лимит кредита зависят от количества детей. Хотя бы одному ребёнку на момент заключения договора должно быть меньше 7 лет. Новые условия действуют для договоров с 1 октября 2026 года, программа продлена до конца 2030 года.',
+      'Комбо-ипотека: часть кредита до лимита семейной части — по ставке семейной ипотеки, остаток — по базовой ставке; срок у частей общий, платёж — сумма двух аннуитетов.',
+      'Траншевая ипотека: кредит выдаётся тремя траншами — при заключении ДДУ, через год и в ноябре 2028 года (ДНК 2 оч. — 30 ноября 2029 года). Платёж начисляется на выданную сумму и пересчитывается после каждого транша.',
+      'Первоначальный взнос — не меньше минимального: большее из «мин. ПВ %» и «цена − лимит кредита».',
+      'Платёж аннуитетный. В льготный период — по льготной ставке на весь срок, после — пересчёт на остаток долга по основной ставке.'
+    ];
+    if (CONFIG.showInternal) n.splice(2, 0,
+      'Субсидия банку оплачивается из скидки клиента: итоговая цена = цена со скидкой + субсидия + отделка, но не выше базовой цены + отделка. Если итоговая скидка меньше ' + pct1(D.threshold) + ', клиент платит базовую цену.',
+      'Субсидированная программа применяется, если субсидия в % от базовой цены не превышает скидку + ' + pct(D.tolerance) + '. Программы без субсидии применяются всегда.');
+    n.push('Расчёт ориентировочный: итоговые условия, страхование и комиссии определяет банк.');
+    el.notes.innerHTML = n.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  }
+
+  function postHeight() {
+    if (window.parent === window) return;
+    try { window.parent.postMessage({ ipotekaCalcHeight: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch (e) {}
+  }
+
+  function moneyInput(input) {
+    input.addEventListener('input', function () {
+      var v = parseMoney(input.value);
+      var pos = input.value.length - input.selectionStart;
+      input.value = v == null ? '' : nf0.format(v);
+      try { var p = Math.max(0, input.value.length - pos); input.setSelectionRange(p, p); } catch (e) {}
+      render();
+    });
+  }
+
+  /* ---------- Сохранение в PDF ----------
+     Каждая страница отчёта рисуется отдельно (html2canvas) и кладётся на свой лист A4 (jsPDF).
+     Библиотеки подгружаются только по нажатию кнопки. От прокрутки и ширины экрана результат не зависит. */
+  var PDF_LIBS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+  ];
+  var libsLoading = null;
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = res; s.onerror = function () { rej(new Error('load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadPdfLibs() {
+    if (window.html2canvas && window.jspdf) return Promise.resolve();
+    if (!libsLoading) libsLoading = Promise.all(PDF_LIBS.map(loadScript)).then(function () {
+      if (!window.html2canvas || !window.jspdf) throw new Error('libs');
+    }).catch(function (e) { libsLoading = null; throw e; });
+    return libsLoading;
+  }
+
+  var PAGE_W = 1123, PAGE_H = 794; // A4 альбомный при 96 dpi
+
+  function renderPage(page) {
+    // Страница временно кладётся в левый верхний угол окна под содержимым сайта — посетитель её не видит
+    var host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:0;top:0;z-index:-2147483647;pointer-events:none;width:' + PAGE_W + 'px;';
+    host.appendChild(page);
+    document.body.appendChild(host);
+    var done = function () { if (host.parentNode) host.parentNode.removeChild(host); };
+    return window.html2canvas(page, {
+      scale: 2, backgroundColor: '#F5F8FB', useCORS: true, logging: false,
+      scrollX: 0, scrollY: 0, x: 0, y: 0, width: PAGE_W, height: Math.max(PAGE_H, page.offsetHeight),
+      windowWidth: PAGE_W + 200, windowHeight: Math.max(PAGE_H, page.offsetHeight) + 200
+    }).then(function (c) { done(); return c; }, function (e) { done(); throw e; });
+  }
+
+  function createPdf() {
+    return Promise.all([loadPdfLibs(), logoPng()]).then(function (r) {
+      var rep = buildReport(r[1]);
+      var canvases = [];
+      return rep.pages.reduce(function (p, page) {
+        return p.then(function () { return renderPage(page).then(function (c) { canvases.push(c); }); });
+      }, Promise.resolve()).then(function () {
+        var pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        var W = 297, H = 210;
+        canvases.forEach(function (c, i) {
+          if (i) pdf.addPage();
+          pdf.setFillColor(245, 248, 251); pdf.rect(0, 0, W, H, 'F');
+          var k = Math.min(W / c.width, H / c.height), w = c.width * k, h = c.height * k;
+          pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', (W - w) / 2, 0, w, h);
+        });
+        return { pdf: pdf, file: rep.file };
+      });
+    });
+  }
+
+  // Логотип для PDF переводим в PNG: html2canvas неверно рисует SVG (получается красный прямоугольник)
+  var logoPngCache = null;
+  function logoPng() {
+    if (logoPngCache) return Promise.resolve(logoPngCache);
+    var svg = root.querySelector('.ipc-logo-svg');
+    if (!svg) return Promise.resolve('');
+    var c = svg.cloneNode(true);
+    c.setAttribute('width', '1920'); c.setAttribute('height', '1410');
+    var src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var cv = document.createElement('canvas');
+          cv.width = 480; cv.height = 352;
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          logoPngCache = cv.toDataURL('image/png');
+        } catch (e) { logoPngCache = ''; }
+        res(logoPngCache);
+      };
+      img.onerror = function () { res(''); };
+      img.src = src;
+    });
+  }
+  function logoImg(png) { return png ? '<img class="ipc-r-logo" src="' + png + '" width="60" height="44" alt="BAZA Development">' : ''; }
+
+  // Отчёт: страница 1 — исходные данные и расчёт выбранной программы, страница 2 — все программы
+  function buildReport(png) {
+    var inp = readInputs(), now = new Date();
+    var ds = now.toLocaleDateString('ru-RU') + ', ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    var flat = el.flat.value.trim();
+    var rows = [];
+    var add = function (k, v, strong) { rows.push('<dt' + (strong ? ' class="ipc-strong"' : '') + '>' + k + '</dt><dd' + (strong ? ' class="ipc-strong"' : '') + '>' + v + '</dd>'); };
+    add('Проект', esc(inp.project));
+    if (flat) add('Номер квартиры', esc(flat));
+    add(CONFIG.noDiscount ? 'Цена квартиры со скидкой' : 'Стоимость квартиры', rub(inp.base), true);
+    if (inp.finish) add('Отделка', rub(inp.finish));
+    if (inp.type !== TRANCHE && !CONFIG.noDiscount) add('Скидка на квартиру', pct(inp.disc)); // у траншевой скидка своя у каждой программы
+    if (inp.coupon) add('Агентская скидка (купон)', nf0.format(inp.coupon) + ' руб.');
+    add('Тип ипотеки', esc(inp.type));
+    if (byKids(inp.type)) add('Количество детей', esc(inp.kids));
+    if (inp.addPv) add('Добавим на ПВ', ADDPV_NAMES[inp.addPv]);
+    else add('Первоначальный взнос', inp.pv ? rub(inp.pv) : 'минимальный');
+    add('Срок', inp.term ? years(inp.term) : 'максимальный');
+
+    var page = function (html) {
+      var d = document.createElement('div');
+      d.className = 'ipc-report ipc-r-page';
+      d.innerHTML = html;
+      return d;
+    };
+    var head = '<div class="ipc-r-head"><div><div class="ipc-r-title">Расчёт ипотеки</div>' +
+      '<div class="ipc-r-meta">' + esc(inp.project) + (flat ? ' · кв. ' + esc(flat) : '') + ' · ' + ds + '</div></div>' + logoImg(png) + '</div>';
+    var p1 = page(head +
+      '<div class="ipc-r-grid">' +
+        '<div class="ipc-r-card"><div class="ipc-r-h">Исходные данные</div><dl>' + rows.join('') + '</dl></div>' +
+        '<div class="ipc-r-card"><div class="ipc-r-h">Расчёт выбранной программы</div>' + el.detail.innerHTML + '</div>' +
+      '</div>');
+    // Таблица программ — на следующих листах, по 14 строк на лист, чтобы шрифт оставался читаемым
+    var rowsAll = state.pdfRows || [], PER = 14, tables = [];
+    for (var k = 0; k < Math.max(rowsAll.length, 1); k += PER) tables.push(rowsAll.slice(k, k + PER));
+    // Включённые фильтры — подписью к заголовку таблицы
+    var F = readFilters(), fl = [];
+    if (F.bank) fl.push('банк ' + F.bank);
+    if (F.rate != null) fl.push('ставка до ' + pct(F.rate));
+    if (F.pmin != null || F.pmax != null) fl.push('цена' + (F.pmin != null ? ' от ' + rub(F.pmin) : '') + (F.pmax != null ? ' до ' + rub(F.pmax) : ''));
+    if (F.pv != null) fl.push('ПВ до ' + rub(F.pv));
+    if (F.paymin != null || F.paymax != null) fl.push('платёж' + (F.paymin != null ? ' от ' + rub(F.paymin) : '') + (F.paymax != null ? ' до ' + rub(F.paymax) : ''));
+    var title = esc(el.title.textContent) + (fl.length ? '<span class="ipc-r-flt"> · фильтры: ' + esc(fl.join(', ')) + '</span>' : '');
+    var tablePages = tables.map(function (chunk, idx) {
+      var last = idx === tables.length - 1;
+      return page(
+        '<div class="ipc-r-card"><div class="ipc-r-h">' + title + (idx ? ' (продолжение)' : '') + '</div>' +
+          '<table><thead>' + el.thead.innerHTML + '</thead><tbody>' + chunk.join('') + '</tbody></table></div>' +
+        (last ? '<div class="ipc-r-foot">Расчёт ориентировочный: итоговые условия, страхование и комиссии определяет банк.</div>' : ''));
+    });
+    var file = ('Расчёт ипотеки ' + inp.project + (flat ? ' кв ' + flat : '') + ' ' + now.toLocaleDateString('ru-RU'))
+      .replace(/[\\/:*?"<>|]+/g, '-') + '.pdf';
+    return { pages: [p1].concat(tablePages), file: file };
+  }
+
+  function savePdf() {
+    if (!readInputs().base) return;
+    var btn = el.save, label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Готовлю PDF…'; el.savemsg.textContent = '';
+    createPdf().then(function (r) {
+      r.pdf.save(r.file);
+    }).catch(function () {
+      el.savemsg.textContent = 'Не удалось сохранить PDF. Нажмите «Распечатать расчёт» и выберите «Сохранить как PDF».';
+    }).then(function () {
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
+
+  function bind() {
+    [el.price, el.finish, el.pv, el.fPmin, el.fPmax, el.fPv, el.fPaymin, el.fPaymax].forEach(moneyInput);
+    el.fRate.addEventListener('input', function () {
+      var v = cleanDisc(el.fRate.value);
+      if (v !== el.fRate.value) el.fRate.value = v;
+      render();
+    });
+    el.fBank.addEventListener('change', render);
+    el.coupon.addEventListener('change', render);
+    el.addPv.addEventListener('change', function () { state.prog = null; render(); });
+    el.addPvV.addEventListener('change', function () { state.addPvV = +el.addPvV.value === 2 ? 2 : 1; render(); });
+    $('ipc-f-reset').addEventListener('click', function () {
+      [el.fBank, el.fRate, el.fPmin, el.fPmax, el.fPv, el.fPaymin, el.fPaymax].forEach(function (x) { x.value = ''; });
+      render();
+    });
+    el.disc.addEventListener('input', function () {
+      var v = cleanDisc(el.disc.value);
+      if (v !== el.disc.value) el.disc.value = v;
+      render();
+    });
+    [el.project, el.kids].forEach(function (s) { s.addEventListener('change', function () { if (s === el.project) state.prog = null; render(); }); });
+    el.term.addEventListener('input', render);
+    el.flat.addEventListener('input', render);
+    el.type.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-type]'); if (!b) return;
+      state.type = b.getAttribute('data-type'); state.prog = null;
+      Array.prototype.forEach.call(el.type.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+    var pick = function (e) { var tr = e.target.closest('tr[data-n]'); if (!tr) return; state.prog = +tr.getAttribute('data-n'); render(); };
+    el.tbody.addEventListener('click', pick);
+    el.tbody.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+    root.addEventListener('click', function (e) { if (e.target.id === 'ipc-auto') { state.prog = null; render(); }
+      if (e.target.id === 'ipc-more') { state.showAll = !state.showAll; render(); }
+      var eye = e.target.closest && e.target.closest('[data-eye]');
+      if (eye) { if (eye.dataset.eye === 'detail') state.overD = !state.overD; else state.overT = !state.overT; render(); } });
+    $('ipc-print').addEventListener('click', function () { window.print(); });
+    el.save.addEventListener('click', savePdf);
+    window.addEventListener('resize', postHeight);
+  }
+
+  function useData(data, source) {
+    var first = !D;
+    D = data;
+    setupControls(!first);
+    renderNotes();
+    window.IpotekaCalc.source = source; // служебная отметка, на странице не показывается
+    render();
+  }
+
+  window.IpotekaCalc = { compute: compute, normalize: normalize, data: function () { return D; }, createPdf: createPdf };
+
+  useData(normalize(SNAPSHOT), 'копия от ' + SNAPDATE);
+  bind();
+  if (CONFIG.liveData && window.fetch) {
+    loadLive().then(function (d) {
+      useData(d, 'таблица, ' + new Date().toLocaleString('ru-RU'));
+    }).catch(function () { /* остаёмся на встроенной копии */ });
+  }
+})();
+</script>
+<!-- ===== ВСТАВКА НА САЙТ: КОНЕЦ ===== -->
+
+</body>
+</html>
