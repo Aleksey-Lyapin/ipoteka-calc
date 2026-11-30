@@ -1346,10 +1346,11 @@
   function render() {
     syncCoupon();
     var inp = readInputs();
-    // «Ипотечный калькулятор» и «Калькулятор рассрочки» (вкладка ipoteka-calc): переносим проект, номер квартиры, стоимость и отделку
+    // «Ипотечный калькулятор» и «Калькулятор рассрочки» (вкладка ipoteka-calc): переносим проект, номер квартиры и отделку;
+    // стоимость не переносим (здесь цена со скидкой, там — без скидки), 30.11.2026
     var fl = el.flat.value.trim();
-    if (CONFIG.calcUrl) $('ipc-calc').href = carryUrl(CONFIG.calcUrl, inp.project, fl, inp.base, inp.finish);
-    if (CONFIG.installmentUrl) $('ipc-nav').href = carryUrl(CONFIG.installmentUrl, inp.project, fl, inp.base, inp.finish);
+    if (CONFIG.calcUrl) $('ipc-calc').href = carryUrl(CONFIG.calcUrl, inp.project, fl, 0, inp.finish);
+    if (CONFIG.installmentUrl) $('ipc-nav').href = carryUrl(CONFIG.installmentUrl, inp.project, fl, 0, inp.finish);
     // «Все программы»: мин. ПВ там считается от скидки (и цены) из калькулятора
     if (CONFIG.programsUrl) $('ipc-all').href = CONFIG.programsUrl + '?project=' + encodeURIComponent(inp.project) +
       '&disc=' + p15(inp.disc * 100) + '&price=' + inp.base + '&finish=' + inp.finish + '&kids=' + encodeURIComponent(inp.kids);
