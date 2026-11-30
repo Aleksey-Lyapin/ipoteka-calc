@@ -1072,6 +1072,17 @@
   if (CONFIG.installmentUrl) $('ipc-nav').href = CONFIG.installmentUrl; else $('ipc-nav').hidden = true;
   if (!CONFIG.programsUrl) $('ipc-all').hidden = true;
   if (!CONFIG.addPvUrl) $('ipc-addpv-nav').hidden = true;
+  // Параметры адреса (?project=&flat=&price=&finish=) — из калькулятора рассрочки / в него: проект, номер квартиры, стоимость, отделка
+  var QS = {};
+  String(location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+    var i = kv.indexOf('='); if (i > 0) try { QS[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
+  });
+  function qMoney(v) { var d = String(v || '').replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : null; }
+  // Ссылка на другой калькулятор с текущими проектом, номером квартиры, стоимостью и отделкой
+  function carryUrl(url, project, flat, base, finish) {
+    return url + '?project=' + encodeURIComponent(project) + (flat ? '&flat=' + encodeURIComponent(flat) : '') +
+      (base ? '&price=' + base : '') + (finish ? '&finish=' + finish : '');
+  }
   var D = null;
   var state = { type: CONFIG.defaults.type, prog: null, showAll: false, pdfRows: '',
     // «Переплата» и «Итого выплат банку» в расчёте (overD) и столбец «Переплата» в таблице (overT) — скрыты, открываются значком-глазом
@@ -1085,7 +1096,7 @@
   }
 
   function setupControls(keep) {
-    var project = keep ? el.project.value : CONFIG.defaults.project;
+    var project = keep ? el.project.value : (QS.project && D.projects.indexOf(QS.project) >= 0 ? QS.project : CONFIG.defaults.project);
     if (D.projects.indexOf(project) < 0) project = D.projects[0];
     fillSelect(el.project, D.projects, project);
 
@@ -1102,7 +1113,10 @@
     }).join('');
 
     if (!keep) {
-      el.price.value = CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
+      var qp = qMoney(QS.price), qf = qMoney(QS.finish);
+      el.price.value = qp ? nf0.format(qp) : CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
+      if (qf) el.finish.value = nf0.format(qf);
+      if (QS.flat) el.flat.value = QS.flat;
       el.term.value = CONFIG.defaults.term || '';
     }
   }
@@ -1171,6 +1185,8 @@
     syncCoupon();
     var inp = readInputs();
     // «Все программы»: мин. ПВ там считается от скидки (и цены) из калькулятора
+    // «Калькулятор рассрочки» и «Добавим на ПВ»: переносим проект, номер квартиры, стоимость и отделку
+    if (CONFIG.installmentUrl) $('ipc-nav').href = carryUrl(CONFIG.installmentUrl, inp.project, el.flat.value.trim(), inp.base, inp.finish);
     if (CONFIG.programsUrl) $('ipc-all').href = CONFIG.programsUrl + '?project=' + encodeURIComponent(inp.project) +
       '&disc=' + p15(inp.disc * 100) + '&price=' + inp.base + '&finish=' + inp.finish + '&kids=' + encodeURIComponent(inp.kids);
     el.kids.disabled = !byKids(inp.type);
