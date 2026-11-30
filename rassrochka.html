@@ -573,7 +573,7 @@
   function syncNav() {
     var fl = el.flat.value.trim(), pb = parseMoney(el.price.value) || 0, pf = parseMoney(el.finish.value) || 0;
     if (CONFIG.mortgageUrl) $('rc-nav').href = carryUrl(CONFIG.mortgageUrl, state.project, fl, pb, pf);
-    $('rc-addpv').href = carryUrl('dobavim-pv.html', state.project, fl, pb, pf);
+    $('rc-addpv').href = carryUrl('dobavim-pv.html', state.project, fl, 0, pf); // стоимость на «Добавим на ПВ» не переносим
   }
   function render() {
     syncNav();
