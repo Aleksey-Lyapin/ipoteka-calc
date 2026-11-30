@@ -1273,8 +1273,9 @@
     }).join('');
 
     if (!keep) {
-      var qp = qMoney(QS.price), qf = qMoney(QS.finish);
-      el.price.value = qp ? nf0.format(qp) : CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
+      // стоимость из ипотечного калькулятора / рассрочки не переносим (здесь вводится цена со скидкой) — всегда по умолчанию (30.11.2026)
+      var qf = qMoney(QS.finish);
+      el.price.value = CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
       if (qf) el.finish.value = nf0.format(qf);
       if (QS.flat) el.flat.value = QS.flat;
       el.term.value = CONFIG.defaults.term || '';
