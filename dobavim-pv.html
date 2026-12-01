@@ -1145,8 +1145,15 @@
         clIn = Math.min(Math.max(inp.addPvCl, lo), hi);
         if (inp.addPvCl < lo) clNote = 'ПВ клиента увеличен до минимального — ' + rub(lo);
         else if (inp.addPvCl > hi) clNote = 'ПВ клиента уменьшен до ' + pct1(T) + ' итоговой цены — ' + rub(hi);
-        var dv = variant === 2 ? Math.max(core.roundup0((T * a.price - clIn) / (1 - T) - 1e-6), 0) : clIn; // −1e-6: без лишнего рубля от дробей
-        s = { dev: dv, cl: clIn, tot: clIn + dv, price: a.price + dv, cl0: clIn };
+        // На минимуме — в точности схема «ПВ клиента не растёт» (итоговая цена P + half, застройщик = итоговый ПВ − клиент);
+        // к 20,1% итоговая цена равномерно снижается до P (застройщик — 0). Итоговый ПВ всегда 20,1% итоговой цены, застройщик = итоговый ПВ − клиент (02.12.2026)
+        var s2 = addPvSplit(a.price, 2);
+        if (clIn <= s2.cl) s = Object.assign({}, s2, { cl0: s2.cl });
+        else {
+          var half = s2.price - a.price, pr = a.price + core.round0(half * (hi - clIn) / Math.max(hi - lo, 1));
+          var tt = Math.max(core.roundup0(T * pr - 1e-6), clIn);
+          s = { dev: tt - clIn, cl: clIn, tot: tt, price: pr, cl0: clIn };
+        }
       }
       // шаг 2 — кредит и платёж по цене P' (скидка и субсидия уже в P; своя скидка программы второй раз не применяется)
       var one = Object.assign({}, p, { sub: 0, disc: null, projects: [inp.project] });
@@ -1426,7 +1433,7 @@
     el.pv.placeholder = on ? 'по «Добавим на ПВ»' : 'минимальный';
     var CRh = clRange(inp);
     el.pvHint.textContent = on ? 'ПВ клиента: от минимального до ' + pct1(CONFIG.addPv.pv) + ' итоговой цены' +
-      (inp.base > 0 ? ' (' + rub(CRh.lo) + ' – ' + rub(CRh.hi) + ')' : '') + '. Пусто — стандартное 10% от цены со скидкой'
+      (inp.base > 0 ? ' (' + rub(CRh.lo) + ' – ' + rub(CRh.hi) + ')' : '') + '. Пусто — стандартное 10%'
       : 'Пусто — минимальный. Меньше минимума — увеличится автоматически';
   }
 
