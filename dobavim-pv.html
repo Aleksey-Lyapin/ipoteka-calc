@@ -1114,7 +1114,8 @@
   // от round100(P × 20,1% / 2) (как «ПВ клиента не растёт») до ⌈P × 20,1%⌉ (20,1% итоговой цены, застройщик — 0)
   function clRange(inp) {
     var P = inp.base + inp.finish, T = CONFIG.addPv.pv;
-    var lo = round100(P * T / 2), hi = core.roundup0(P * T);
+    // минимум — ПВ клиента по выбранному варианту (02.12.2026): «поровну» — половина итогового ПВ схемы, «не растёт» — P × 20,1% / 2
+    var lo = P > 0 ? addPvSplit(P, inp.addPv === 2 ? 2 : 1).cl : 0, hi = core.roundup0(P * T);
     return { lo: lo, hi: hi, set: inp.addPvCl != null && inp.base > 0, inRange: inp.addPvCl != null && inp.base > 0 && inp.addPvCl >= lo && inp.addPvCl <= hi };
   }
   function computeAddPv(D, inp, variant) {
@@ -1139,7 +1140,7 @@
       var CR = clRange(inp);
       // ПВ клиента в диапазоне (01.12.2026): вариант не выбирается (поле «Добавим на ПВ» скрыто) — застройщик доливает до 20,1% итоговой стоимости:
       // ПВ застройщика = итоговый ПВ − ПВ клиента. Вне диапазона — граница диапазона и выбранный вариант
-      if (CR.set) variant = 2; // введён ПВ клиента (вне диапазона — до границы) — всегда «застройщик = итоговый ПВ − ПВ клиента»
+      // введён ПВ клиента (вне диапазона — до границы): на минимуме — схема выбранного варианта, к 20,1% итоговая цена снижается до P
       if (CR.set) {
         var lo = CR.lo, hi = CR.hi;
         clIn = Math.min(Math.max(inp.addPvCl, lo), hi);
@@ -1147,7 +1148,7 @@
         else if (inp.addPvCl > hi) clNote = 'ПВ клиента уменьшен до ' + pct1(T) + ' итоговой цены — ' + rub(hi);
         // На минимуме — в точности схема «ПВ клиента не растёт» (итоговая цена P + half, застройщик = итоговый ПВ − клиент);
         // к 20,1% итоговая цена равномерно снижается до P (застройщик — 0). Итоговый ПВ всегда 20,1% итоговой цены, застройщик = итоговый ПВ − клиент (02.12.2026)
-        var s2 = addPvSplit(a.price, 2);
+        var s2 = addPvSplit(a.price, variant);
         if (clIn <= s2.cl) s = Object.assign({}, s2, { cl0: s2.cl });
         else {
           var half = s2.price - a.price, pr = a.price + core.round0(half * (hi - clIn) / Math.max(hi - lo, 1));
@@ -1170,7 +1171,8 @@
          итоговая цена = P + d0 (оба варианта одинаково). ПВ клиента вручную — от (P − лимит) до (P − лимит + d0): застройщик = (P − лимит + d0) − клиент,
          итоговая цена = P + застройщик, кредит = P − клиент ≤ лимит. «Упирается»: при цене P + d0 ПВ из-за лимита больше 20,1% */
       var d0 = round100(a.price * T / 2);
-      if (inp.type === FAMILY && isFinite(p.lim) && a.price + d0 - p.lim > T * (a.price + d0) + 0.5) {
+      // так же — IT ипотека (у неё тоже лимит кредита), 02.12.2026
+      if ((inp.type === FAMILY || inp.type === 'IT ипотека') && isFinite(p.lim) && a.price + d0 - p.lim > T * (a.price + d0) + 0.5) {
         var flo = a.price - p.lim, fhi = flo + d0, fcl = flo, fNote = '';
         if (inp.addPvCl != null) {
           fcl = Math.min(Math.max(inp.addPvCl, flo), fhi);
@@ -1435,7 +1437,7 @@
     var res = compute(D, inp);
     var selR = res.sel ? res.rows[res.sel - 1] : null;
     if (inp.addPv && selR && selR.addPv && selR.addPv.famLimit)
-      el.pvHint.textContent = 'ПВ клиента с учётом лимита кредита: от ' + rub(selR.addPv.lo) + ' до ' + rub(selR.addPv.hi) + '. Пусто — ' + rub(selR.addPv.lo);
+      el.pvHint.textContent = 'ПВ клиента с учётом лимита кредита: от ' + rub(selR.addPv.lo) + ' до ' + rub(selR.addPv.hi) + '. Пусто — минимальный ПВ клиента';
     if (!fillBanks(res)) { render(); return; } // выбранного банка нет в новом проекте/типе — фильтр по банку снят
     if (res.progReset) state.prog = null;
     el.alert.innerHTML = res.alerts.map(esc).join('<br>');
@@ -1463,7 +1465,7 @@
     el.pv.placeholder = on ? 'по «Добавим на ПВ»' : 'минимальный';
     var CRh = clRange(inp);
     el.pvHint.textContent = on ? 'ПВ клиента: от минимального до ' + pct1(CONFIG.addPv.pv) + ' итоговой цены' +
-      (inp.base > 0 ? ' (' + rub(CRh.lo) + ' – ' + rub(CRh.hi) + ')' : '') + '. Пусто — стандартное 10%'
+      (inp.base > 0 ? ' (' + rub(CRh.lo) + ' – ' + rub(CRh.hi) + ')' : '') + '. Пусто — минимальный ПВ клиента'
       : 'Пусто — минимальный. Меньше минимума — увеличится автоматически';
   }
 
