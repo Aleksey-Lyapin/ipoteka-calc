@@ -946,8 +946,9 @@
     // вариант 2 — итоговая стоимость как в варианте 1, ПВ клиента не растёт (P × h), застройщик добавляет остальное до pv итоговой стоимости.
     // on — флажок включён при открытии, variant — вариант по умолчанию
     // step — округление ПВ клиента до сотен рублей (разница — в ПВ застройщика)
-    // clMin/clMax — ПВ клиента, введённый вручную: от 10% до 20% стоимости квартиры со скидкой (01.12.2026)
-    addPv: { pv: 0.201, on: true, variant: 1, step: 100, clMin: 0.10, clMax: 0.20 },
+    // ПВ клиента, введённый вручную (01.12.2026): от минимального — как при «ПВ клиента не растёт» (цена со скидкой × pv/2, до сотен ₽) —
+    // до pv (20,1%) итоговой цены: при нём застройщик ничего не добавляет, итоговая цена = цена со скидкой
+    addPv: { pv: 0.201, on: true, variant: 1, step: 100 },
     // Стоимость в поле — уже цена с максимальной скидкой: скидки на квартиру нет (поле скрыто), свои скидки программ не применяются
     noDiscount: true,
     // Программы, которых нет на этом сайте (часть названия, льготная ставка, тип)
@@ -1109,9 +1110,11 @@
     return { dev: tot - cl, cl: cl, tot: tot, price: P + half, cl0: cl0 };
   }
   var PV_NOTE = /^(Взят минимальный ПВ|ПВ увеличен до минимума)$/;
-  // ПВ клиента, введённый вручную: границы clMin–clMax стоимости со скидкой (поле «Стоимость») и попадает ли он в них
+  // ПВ клиента, введённый вручную: границы и попадает ли он в них. P = цена со скидкой + отделка;
+  // от round100(P × 20,1% / 2) (как «ПВ клиента не растёт») до ⌈P × 20,1%⌉ (20,1% итоговой цены, застройщик — 0)
   function clRange(inp) {
-    var lo = core.roundup0(inp.base * CONFIG.addPv.clMin), hi = Math.floor(inp.base * CONFIG.addPv.clMax);
+    var P = inp.base + inp.finish, T = CONFIG.addPv.pv;
+    var lo = round100(P * T / 2), hi = core.roundup0(P * T);
     return { lo: lo, hi: hi, set: inp.addPvCl != null && inp.base > 0, inRange: inp.addPvCl != null && inp.base > 0 && inp.addPvCl >= lo && inp.addPvCl <= hi };
   }
   function computeAddPv(D, inp, variant) {
@@ -1136,13 +1139,13 @@
       var CR = clRange(inp);
       // ПВ клиента в диапазоне (01.12.2026): вариант не выбирается (поле «Добавим на ПВ» скрыто) — застройщик доливает до 20,1% итоговой стоимости:
       // ПВ застройщика = итоговый ПВ − ПВ клиента. Вне диапазона — граница диапазона и выбранный вариант
-      if (CR.inRange) variant = 2;
+      if (CR.set) variant = 2; // введён ПВ клиента (вне диапазона — до границы) — всегда «застройщик = итоговый ПВ − ПВ клиента»
       if (CR.set) {
         var lo = CR.lo, hi = CR.hi;
         clIn = Math.min(Math.max(inp.addPvCl, lo), hi);
-        if (inp.addPvCl < lo) clNote = 'ПВ клиента увеличен до ' + pct1(CONFIG.addPv.clMin) + ' стоимости';
-        else if (inp.addPvCl > hi) clNote = 'ПВ клиента уменьшен до ' + pct1(CONFIG.addPv.clMax) + ' стоимости';
-        var dv = variant === 2 ? Math.max(core.roundup0((T * a.price - clIn) / (1 - T)), 0) : clIn;
+        if (inp.addPvCl < lo) clNote = 'ПВ клиента увеличен до минимального — ' + rub(lo);
+        else if (inp.addPvCl > hi) clNote = 'ПВ клиента уменьшен до ' + pct1(T) + ' итоговой цены — ' + rub(hi);
+        var dv = variant === 2 ? Math.max(core.roundup0((T * a.price - clIn) / (1 - T) - 1e-6), 0) : clIn; // −1e-6: без лишнего рубля от дробей
         s = { dev: dv, cl: clIn, tot: clIn + dv, price: a.price + dv, cl0: clIn };
       }
       // шаг 2 — кредит и платёж по цене P' (скидка и субсидия уже в P; своя скидка программы второй раз не применяется)
@@ -1385,7 +1388,7 @@
     var noDiscF = CONFIG.noDiscount || inp.type === TRANCHE;
     $('ipc-disc-f').hidden = noDiscF;
     el.disc.closest('.ipc-row2').style.display = noDiscF && !couponsOf(inp.project) ? 'none' : '';
-    el.title.textContent = 'Все программы: ' + inp.project + ', ' + inp.type.toLowerCase() + (inp.addPv ? ' · «Добавим на ПВ»: ' + (clRange(inp).inRange ? 'ПВ клиента ' + rub(inp.addPvCl) : ADDPV_NAMES[inp.addPv]) : '');
+    el.title.textContent = 'Все программы: ' + inp.project + ', ' + inp.type.toLowerCase() + (inp.addPv ? ' · «Добавим на ПВ»: ' + (clRange(inp).set ? 'ПВ клиента вручную' : ADDPV_NAMES[inp.addPv]) : '');
     syncAddPv(inp);
 
     if (!inp.base) {
@@ -1410,7 +1413,7 @@
   // «Добавим на ПВ»: варианты видны при включённом флажке; поле ПВ в этом режиме не используется
   function syncAddPv(inp) {
     // ПВ клиента введён в пределах 10–20% — поле «Добавим на ПВ» (выбор варианта) не нужно
-    $('ipc-addpv-f').hidden = !!(inp.addPv && clRange(inp).inRange);
+    $('ipc-addpv-f').hidden = !!(inp.addPv && clRange(inp).set);
     var on = !!inp.addPv, T = CONFIG.addPv.pv, h = T / 2;
     el.addPvV.hidden = !on;
     el.addPvV.value = String(state.addPvV);
@@ -1421,8 +1424,9 @@
         : 'Итоговый ПВ ' + pct1(T) + ' — поровну: половину добавляет застройщик, половину вносит клиент. Итоговая стоимость = цена со скидкой + ПВ застройщика, поэтому ПВ клиента немного больше ' + pct(h) + ' цены со скидкой';
     el.pv.disabled = false;
     el.pv.placeholder = on ? 'по «Добавим на ПВ»' : 'минимальный';
-    el.pvHint.textContent = on ? 'ПВ клиента: от ' + pct1(CONFIG.addPv.clMin) + ' до ' + pct1(CONFIG.addPv.clMax) + ' стоимости' +
-      (inp.base > 0 ? ' (' + rub(core.roundup0(inp.base * CONFIG.addPv.clMin)) + ' – ' + rub(Math.floor(inp.base * CONFIG.addPv.clMax)) + ')' : '') + '. Пусто — стандартное 10% от цены со скидкой'
+    var CRh = clRange(inp);
+    el.pvHint.textContent = on ? 'ПВ клиента: от минимального до ' + pct1(CONFIG.addPv.pv) + ' итоговой цены' +
+      (inp.base > 0 ? ' (' + rub(CRh.lo) + ' – ' + rub(CRh.hi) + ')' : '') + '. Пусто — стандартное 10% от цены со скидкой'
       : 'Пусто — минимальный. Меньше минимума — увеличится автоматически';
   }
 
