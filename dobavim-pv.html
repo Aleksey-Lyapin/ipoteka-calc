@@ -1157,14 +1157,41 @@
       }
       // шаг 2 — кредит и платёж по цене P' (скидка и субсидия уже в P; своя скидка программы второй раз не применяется)
       var one = Object.assign({}, p, { sub: 0, disc: null, projects: [inp.project] });
-      var calc = function (pv) {
+      var calc = function (pv, pr) {
         var saved = core.RULES.programDiscounts;
         core.RULES.programDiscounts = [];
         try {
           return core.compute({ programs: [one], threshold: D.threshold, tolerance: D.tolerance },
-            { project: inp.project, type: inp.type, kids: inp.kids, base: s.price, finish: 0, disc: 0, coupon: 0, pv: pv, term: inp.term, prog: null, flt: null }, {}).rows[0];
+            { project: inp.project, type: inp.type, kids: inp.kids, base: pr != null ? pr : s.price, finish: 0, disc: 0, coupon: 0, pv: pv, term: inp.term, prog: null, flt: null }, {}).rows[0];
         } finally { core.RULES.programDiscounts = saved; }
       };
+      /* Семейная ипотека, кредит упирается в лимит программы (02.12.2026): застройщик добавляет до 10,05% цены со скидкой (d0 = P × 20,1% / 2,
+         до сотен ₽), лимит кредита на его долю не влияет; весь остальной ПВ — клиент. Без ввода: ПВ клиента = P − лимит, застройщик = d0,
+         итоговая цена = P + d0 (оба варианта одинаково). ПВ клиента вручную — от (P − лимит) до (P − лимит + d0): застройщик = (P − лимит + d0) − клиент,
+         итоговая цена = P + застройщик, кредит = P − клиент ≤ лимит. «Упирается»: при цене P + d0 ПВ из-за лимита больше 20,1% */
+      var d0 = round100(a.price * T / 2);
+      if (inp.type === FAMILY && isFinite(p.lim) && a.price + d0 - p.lim > T * (a.price + d0) + 0.5) {
+        var flo = a.price - p.lim, fhi = flo + d0, fcl = flo, fNote = '';
+        if (inp.addPvCl != null) {
+          fcl = Math.min(Math.max(inp.addPvCl, flo), fhi);
+          if (inp.addPvCl < flo) fNote = 'ПВ клиента увеличен до ' + rub(flo) + ' из-за лимита кредита';
+          else if (inp.addPvCl > fhi) fNote = 'ПВ клиента уменьшен до ' + rub(fhi);
+        }
+        var fdv = fhi - fcl, fb = calc(fhi, a.price + fdv);
+        var fcl2 = Math.max(fb.pv - fdv, 0); // если банк потребует больше — доплачивает клиент
+        var fn = [];
+        if (a.note && !PV_NOTE.test(a.note)) fn.push(a.note);
+        if (fb.note && !PV_NOTE.test(fb.note) && fn.indexOf(fb.note) < 0) fn.push(fb.note);
+        if (fNote) fn.push(fNote);
+        fn.push('Лимит кредита: застройщик добавляет ' + (fdv < d0 ? rub(fdv) : 'до ' + pct(T / 2) + ' цены со скидкой') + ', остальной ПВ — клиент');
+        return Object.assign({}, fb, {
+          n: a.n, name: a.name, bank: a.bank, title: a.title, sub: a.sub, subp: a.subp, subr: fb.loan * a.sub,
+          disc: a.disc, coupon: a.coupon, pdisc: a.pdisc, note: fn.join('. '),
+          addPv: { variant: variant, P: a.price, dev: fdv, cl: fcl2, cl0: fcl2, tot: fb.pv, devShare: fb.pv > 0 ? fdv / fb.pv : 0, manual: inp.addPvCl != null,
+            famLimit: true, lo: flo, hi: fhi },
+          pvUp: false
+        });
+      }
       var b = calc(s.tot);
       // Лимит кредита поднял ПВ: итоговая стоимость не меняется, разница делится по правилу варианта —
       // вариант 1: ПВ клиента и застройщика равны (итоговый ПВ — до чётной суммы, +1 ₽); вариант 2: ПВ клиента не растёт, разницу добавляет застройщик
@@ -1406,6 +1433,9 @@
       return;
     }
     var res = compute(D, inp);
+    var selR = res.sel ? res.rows[res.sel - 1] : null;
+    if (inp.addPv && selR && selR.addPv && selR.addPv.famLimit)
+      el.pvHint.textContent = 'ПВ клиента с учётом лимита кредита: от ' + rub(selR.addPv.lo) + ' до ' + rub(selR.addPv.hi) + '. Пусто — ' + rub(selR.addPv.lo);
     if (!fillBanks(res)) { render(); return; } // выбранного банка нет в новом проекте/типе — фильтр по банку снят
     if (res.progReset) state.prog = null;
     el.alert.innerHTML = res.alerts.map(esc).join('<br>');
