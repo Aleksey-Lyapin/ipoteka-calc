@@ -356,10 +356,11 @@
           <label for="ipc-disc">Скидка на квартиру</label>
           <div class="ipc-suffix"><input id="ipc-disc" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span aria-hidden="true">%</span></div>
         </div>
-        <div class="ipc-field" id="ipc-coupon-f" hidden>
-          <label for="ipc-coupon">Агентская скидка (купон)</label>
-          <select id="ipc-coupon"></select>
-          <span class="ipc-hint">Вычитается из итоговой цены</span>
+        <!-- Траншевая ипотека: доп. скидка прибавляется к скидке программы из листа (21.12.2026). Агентская скидка (купон) убрана -->
+        <div class="ipc-field" id="ipc-xdisc-f" hidden>
+          <label for="ipc-xdisc">Доп. скидка, %</label>
+          <div class="ipc-suffix"><input id="ipc-xdisc" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span aria-hidden="true">%</span></div>
+          <span class="ipc-hint">Прибавляется к скидке траншевой программы</span>
         </div>
       </div>
       <div class="ipc-field">
@@ -910,12 +911,6 @@
     programsUrl: 'programmy.html',
     // Страница «Добавим на ПВ» (кнопка в шапке левее «Все программы»; собирается из ..\ipoteka-dobavim-pv\src.html). Пусто — кнопка скрыта
     addPvUrl: 'dobavim-pv.html',
-    // Агентская скидка (купон) по проектам: варианты списка, ₽ (по умолчанию — «нет»). Вычитается из итоговой цены в конце
-    coupons: {
-      'ДНК 2 оч.': [[50000, 'студия'], [80000, '1-комн'], [100000, '2-комн'], [130000, '3/4 комн']],
-      'ДМД 2 оч.': [[60000, 'студия'], [90000, '1-комн'], [120000, '2-комн'], [160000, '3/4 комн']],
-      'Алиса 1 оч.': [[60000, 'студия'], [90000, '1-комн'], [120000, '2-комн'], [160000, '3/4 комн']]
-    },
     // Накопление ПВ в период строительства — только на этом сайте (ekb-msk и calc_… не затрагивает): Совком 4,4% —
     // сразу ПВ 5%, остаток до мин. ПВ программы (20,1%) — равными платежами по целым месяцам до даты проекта (вместе с платежом по ипотеке);
     // льготная ставка — до этой даты, потом основная. Кредит — как при ПВ 20,1%
@@ -1027,7 +1022,14 @@
   }
 
   /* ================== РАСЧЁТ — calc-core.js ================== */
-  function compute(D, inp) { return core.compute(D, inp, { pvSaving: CONFIG.pvSaving, programDiscounts: splitDiscounts() }); }
+  // Траншевая ипотека: доп. скидка (inp.xdisc) прибавляется к скидке каждой траншевой программы из листа (7% + 3% = 10%)
+  function withXdisc(D, x) {
+    if (!x) return D;
+    return Object.assign({}, D, { programs: D.programs.map(function (p) {
+      return p.type === TRANCHE && p.disc != null ? Object.assign({}, p, { disc: Math.min(p15(p.disc + x), 1) }) : p;
+    }) });
+  }
+  function compute(D, inp) { return core.compute(withXdisc(D, inp.xdisc), inp, { pvSaving: CONFIG.pvSaving, programDiscounts: splitDiscounts() }); }
   /* ================== ФОРМАТИРОВАНИЕ ================== */
   var nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   var nfp = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
@@ -1061,7 +1063,7 @@
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
   var el = {
-    project: $('ipc-project'), flat: $('ipc-flat'), price: $('ipc-price'), finish: $('ipc-finish'), disc: $('ipc-disc'), coupon: $('ipc-coupon'),
+    project: $('ipc-project'), flat: $('ipc-flat'), price: $('ipc-price'), finish: $('ipc-finish'), disc: $('ipc-disc'), xdisc: $('ipc-xdisc'),
     type: $('ipc-type'), kids: $('ipc-kids'), pv: $('ipc-pv'), term: $('ipc-term'),
     alert: $('ipc-alert'), detail: $('ipc-detail'), thead: $('ipc-thead'), tbody: $('ipc-tbody'), title: $('ipc-table-title'),
     pickinfo: $('ipc-pickinfo'), notes: $('ipc-notes'), save: $('ipc-save'), savemsg: $('ipc-savemsg'),
@@ -1126,7 +1128,7 @@
     return {
       project: el.project.value, type: state.type, kids: el.kids.value,
       base: parseMoney(el.price.value) || 0, finish: parseMoney(el.finish.value) || 0,
-      disc: parseDisc(el.disc.value), coupon: couponsOf(el.project.value) ? +el.coupon.value || 0 : 0, pv: parseMoney(el.pv.value),
+      disc: parseDisc(el.disc.value), xdisc: state.type === TRANCHE ? parseDisc(el.xdisc.value) : 0, pv: parseMoney(el.pv.value),
       term: isFinite(term) && term > 0 ? term : null, prog: state.prog, flt: filterFn()
     };
   }
@@ -1166,23 +1168,11 @@
     return keepCur;
   }
 
-  // Агентская скидка (купон): список — только у проектов из CONFIG.coupons; при смене проекта — снова «нет»
-  function couponsOf(project) { return (CONFIG.coupons || {})[project] || null; }
-  function syncCoupon() {
-    var project = el.project.value;
-    if (state.couponProject === project) return;
-    state.couponProject = project;
-    var list = couponsOf(project);
-    $('ipc-coupon-f').hidden = !list;
-    el.coupon.innerHTML = '<option value="0">нет</option>' + (list || []).map(function (c) {
-      return '<option value="' + c[0] + '">' + nf0.format(c[0]) + ' руб. (' + esc(c[1]) + ')</option>';
-    }).join('');
-  }
-  // Подпись скидки: «скидка 14%» или «скидка 14%+купон на 50 000 руб.»
-  function discLabel(r) { return 'скидка ' + pct1(r.disc) + (r.coupon ? '+купон на ' + nf0.format(r.coupon) + ' руб.' : ''); }
+
+  // Подпись скидки под итоговой ценой: «скидка 14%»
+  function discLabel(r) { return 'скидка ' + pct1(r.disc); }
 
   function render() {
-    syncCoupon();
     var inp = readInputs();
     // «Все программы»: мин. ПВ там считается от скидки (и цены) из калькулятора
     // «Калькулятор рассрочки» и «Добавим на ПВ»: переносим проект, номер квартиры, стоимость и отделку
@@ -1192,8 +1182,9 @@
       '&disc=' + p15(inp.disc * 100) + '&price=' + inp.base + '&finish=' + inp.finish + '&kids=' + encodeURIComponent(inp.kids);
     el.kids.disabled = !byKids(inp.type);
     // Траншевая: скидка берётся из листа по каждой программе — поле «Скидка на квартиру» скрываем
+    // вместо него — «Доп. скидка, %», которая прибавляется к скидке программы
     $('ipc-disc-f').hidden = inp.type === TRANCHE;
-    el.disc.closest('.ipc-row2').style.display = inp.type === TRANCHE && !couponsOf(inp.project) ? 'none' : '';
+    $('ipc-xdisc-f').hidden = inp.type !== TRANCHE;
     el.title.textContent = 'Все программы: ' + inp.project + ', ' + inp.type.toLowerCase();
 
     if (!inp.base) {
@@ -1237,7 +1228,7 @@
     if (!step && grace) { add('Ставка после льготного периода', pct(r.r2)); add('Льготный период', save ? period(r.gm) + ', до ' + endRu : graceEnd ? period(r.gm) + ', до ' + graceEnd : period(r.gm)); }
     add('Срок ипотеки', years(r.term));
     add('Итоговая цена квартиры', rub(r.price), true);
-    add('Итоговая скидка', (r.coupon ? discLabel(r).replace(/^скидка /, '') : pct1(r.disc)) + ' · ' + rub(inp.base + inp.finish - r.price));
+    add('Итоговая скидка', pct1(r.disc) + ' · ' + rub(inp.base + inp.finish - r.price));
     add('Минимальный ПВ', rub(r.mpvr));
     add('Первоначальный взнос в расчёте', rub(r.pv) + ' · ' + pct1(r.price ? r.pv / r.price : 0), true);
     add('Сумма кредита', rub(r.loan), true);
@@ -1483,7 +1474,7 @@
     add('Стоимость квартиры', rub(inp.base), true);
     if (inp.finish) add('Отделка', rub(inp.finish));
     if (inp.type !== TRANCHE) add('Скидка на квартиру', pct(inp.disc)); // у траншевой скидка своя у каждой программы
-    if (inp.coupon) add('Агентская скидка (купон)', nf0.format(inp.coupon) + ' руб.');
+    if (inp.type === TRANCHE && inp.xdisc) add('Доп. скидка', pct(inp.xdisc));
     add('Тип ипотеки', esc(inp.type));
     if (byKids(inp.type)) add('Количество детей', esc(inp.kids));
     add('Первоначальный взнос', inp.pv ? rub(inp.pv) : 'минимальный');
@@ -1546,15 +1537,16 @@
       render();
     });
     el.fBank.addEventListener('change', render);
-    el.coupon.addEventListener('change', render);
     $('ipc-f-reset').addEventListener('click', function () {
       [el.fBank, el.fRate, el.fPmin, el.fPmax, el.fPv, el.fPaymin, el.fPaymax].forEach(function (x) { x.value = ''; });
       render();
     });
-    el.disc.addEventListener('input', function () {
-      var v = cleanDisc(el.disc.value);
-      if (v !== el.disc.value) el.disc.value = v;
-      render();
+    [el.disc, el.xdisc].forEach(function (x) {
+      x.addEventListener('input', function () {
+        var v = cleanDisc(x.value);
+        if (v !== x.value) x.value = v;
+        render();
+      });
     });
     [el.project, el.kids].forEach(function (s) { s.addEventListener('change', function () { if (s === el.project) state.prog = null; render(); }); });
     el.term.addEventListener('input', render);
