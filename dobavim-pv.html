@@ -1469,6 +1469,19 @@
     var selR = res.sel ? res.rows[res.sel - 1] : null;
     if (inp.addPv && selR && selR.addPv && selR.addPv.famLimit)
       el.pvHint.textContent = 'ПВ клиента с учётом лимита кредита: от ' + rub(selR.addPv.lo) + ' до ' + rub(selR.addPv.hi) + '. Пусто — минимальный ПВ клиента';
+    else if (inp.addPv && selR && selR.addPv) {
+      // 22.12.2026: лимит кредита поднял ПВ выбранной программы — минимум в подписи = фактический ПВ клиента без ручного ввода
+      var r0 = selR;
+      if (inp.addPvCl != null) {
+        var rows0 = compute(D, Object.assign({}, inp, { addPvCl: null })).rows, c0 = rows0[res.sel - 1];
+        r0 = c0 && c0.name === selR.name && c0.bank === selR.bank ? c0 : rows0.filter(function (x) { return x.name === selR.name && x.bank === selR.bank; })[0];
+      }
+      var CRu = clRange(inp);
+      if (r0 && r0.addPv && r0.pvUp && r0.addPv.cl > CRu.lo) {
+        var lo0 = r0.addPv.cl;
+        el.pvHint.textContent = 'ПВ клиента: от минимального с учётом лимита кредита до ' + pct1(CONFIG.addPv.pv) + ' итоговой цены (' + rub(lo0) + ' – ' + rub(Math.max(CRu.hi, lo0)) + '). Пусто — минимальный ПВ клиента';
+      }
+    }
     if (!fillBanks(res)) { render(); return; } // выбранного банка нет в новом проекте/типе — фильтр по банку снят
     if (res.progReset) state.prog = null;
     el.alert.innerHTML = res.alerts.map(esc).join('<br>');
