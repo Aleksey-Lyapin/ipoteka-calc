@@ -215,15 +215,16 @@
 
   // Своя скидка программы в проекте (RULES.programDiscounts, затем дополнительные правила страницы extra):
   // совпадает часть названия (exact — всё название) и льготная ставка; нет правила — null
-  function progDiscount(p, project, extra) {
+  function progRule(p, project, extra) {
     var rules = RULES.programDiscounts.concat(extra || []);
     for (var i = 0; i < rules.length; i++) {
       var m = rules[i], pn = p.name.toLowerCase(), mn = m.name.toLowerCase();
       if ((m.exact ? pn === mn : pn.indexOf(mn) >= 0) && (m.r1 == null || Math.abs(p.r1 - m.r1) < 1e-9) && m.disc[project] != null)
-        return m.disc[project];
+        return m;
     }
     return null;
   }
+  function progDiscount(p, project, extra) { var m = progRule(p, project, extra); return m ? m.disc[project] : null; }
 
   /* Накопление ПВ в период строительства (настройка страницы opt.pvSaving, общие RULES не трогает):
      [{ name: часть названия, r1: льготная ставка, projects: { 'Проект': 'ГГГГ-ММ-ДД' — конец периода }, minPv: 0.05 }].
@@ -282,7 +283,9 @@
       var subp = base > 0 ? sub0 / base : 0;
       // шаг 2 — итоговая цена с порогом скидки
       // программы из programDiscounts — своя скидка проекта; траншевая — скидка из листа; остальные — из поля (скидка проекта)
-      var pdOwn = progDiscount(p, inp.project, opt.programDiscounts);
+      var pRule = progRule(p, inp.project, opt.programDiscounts), pdOwn = pRule ? pRule.disc[inp.project] : null;
+      // правило с subByDev: субсидию банку платит застройщик сверх скидки — в цену она не добавляется, программа применяется при любой субсидии
+      var subByDev = !!(pRule && pRule.subByDev);
       var pdisc = pdOwn != null ? pdOwn : p.disc != null ? p.disc : inp.disc;
       // программы с субсидией в проектах из RULES.subsidyDiscountCap — скидка не больше макс. (ДНК 2 оч.: 15%)
       var cap = sub > 0 && pdOwn == null && p.disc == null ? (RULES.subsidyDiscountCap || {})[inp.project] : null;
@@ -291,7 +294,7 @@
       // Субсидированная программа в проектах subsidyNoDiscountProjects (Бестселлер) — без скидки на квартиру
       var noDisc = noDiscProjects.indexOf(inp.project) >= 0 && sub > 0;
       var discIn = noDisc ? 0 : pdisc;
-      var praw = Math.min(round0(base * (1 - discIn) + sub0 + inp.finish), BT);
+      var praw = Math.min(round0(base * (1 - discIn) + (subByDev ? 0 : sub0) + inp.finish), BT);
       var price0 = round6(1 - praw / BT) < D.threshold ? BT : praw;
       var disc = BT > 0 ? 1 - price0 / BT : 0; // скидка без купона
       // Агентская скидка (купон, ₽) — вычитается в самом конце из итоговой цены
@@ -317,7 +320,7 @@
         : (p.restr != null && base < p.restr) ? 'Не подходит для квартиры'
         : pvShare > p.maxPv + 1e-12 ? 'ПВ больше максимального'          // J — макс. ПВ
         : loan < p.minLoan ? 'Кредит меньше минимального'                 // K — мин. размер кредита
-        : sub === 0 ? OK
+        : sub === 0 || subByDev ? OK
         // Без скидки (Бестселлер): показываем, только если субсидия в ₽ (кредит × M) не больше скидки в ₽ (база × скидка)
         : noDisc ? (subr <= base * pdisc + 0.5 ? OK : 'Не применяется')
         : subp <= pdisc + D.tolerance + 1e-12 ? OK : 'Не применяется';
