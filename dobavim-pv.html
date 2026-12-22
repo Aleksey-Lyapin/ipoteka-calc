@@ -765,19 +765,29 @@
       var subp = base > 0 ? sub0 / base : 0;
       // шаг 2 — итоговая цена с порогом скидки
       // программы из programDiscounts — своя скидка проекта; траншевая — скидка из листа; остальные — из поля (скидка проекта)
-      var pRule = progRule(p, inp.project, opt.programDiscounts), pdOwn = pRule ? pRule.disc[inp.project] : null;
-      // правило с subByDev: субсидию банку платит застройщик сверх скидки — в цену она не добавляется, программа применяется при любой субсидии
-      var subByDev = !!(pRule && pRule.subByDev);
-      var pdisc = pdOwn != null ? pdOwn : p.disc != null ? p.disc : inp.disc;
-      // программы с субсидией в проектах из RULES.subsidyDiscountCap — скидка не больше макс. (ДНК 2 оч.: 15%)
-      var cap = sub > 0 && pdOwn == null && p.disc == null ? (RULES.subsidyDiscountCap || {})[inp.project] : null;
-      var capped = cap != null && pdisc > cap + 1e-12;
-      if (capped) pdisc = cap;
+      var pRule = progRule(p, inp.project, opt.programDiscounts);
       // Субсидированная программа в проектах subsidyNoDiscountProjects (Бестселлер) — без скидки на квартиру
       var noDisc = noDiscProjects.indexOf(inp.project) >= 0 && sub > 0;
-      var discIn = noDisc ? 0 : pdisc;
-      var praw = Math.min(round0(base * (1 - discIn) + (subByDev ? 0 : sub0) + inp.finish), BT);
-      var price0 = round6(1 - praw / BT) < D.threshold ? BT : praw;
+      // Цена по скидке own (своя скидка программы; null — из листа у траншевой или из поля) и правилу dev
+      // (dev — субсидию банку сверх скидки платит застройщик: в цену она не добавляется)
+      var priceBy = function (own, dev) {
+        var pd = own != null ? own : p.disc != null ? p.disc : inp.disc;
+        // программы с субсидией в проектах из RULES.subsidyDiscountCap — скидка не больше макс. (ДНК 2 оч.: 15%)
+        var cp = sub > 0 && own == null && p.disc == null ? (RULES.subsidyDiscountCap || {})[inp.project] : null;
+        var cpd = cp != null && pd > cp + 1e-12;
+        if (cpd) pd = cp;
+        var raw = Math.min(round0(base * (1 - (noDisc ? 0 : pd)) + (dev ? 0 : sub0) + inp.finish), BT);
+        return { pdisc: pd, capped: cpd, dev: dev, own: own, price0: round6(1 - raw / BT) < D.threshold ? BT : raw };
+      };
+      var V = priceBy(pRule ? pRule.disc[inp.project] : null, !!(pRule && pRule.subByDev));
+      // правило с subByDev (22.12.2026): если по обычному расчёту (скидка из поля, субсидия в цене) программа применяется
+      // и цена ниже — считаем по обычному расчёту; иначе — своя скидка правила, субсидию платит застройщик
+      if (V.dev) {
+        var V0 = priceBy(null, false);
+        if (subp <= V0.pdisc + D.tolerance + 1e-12 && V0.price0 < V.price0) V = V0;
+      }
+      var pdOwn = V.own, subByDev = V.dev, pdisc = V.pdisc, capped = V.capped, price0 = V.price0;
+      var cap = (RULES.subsidyDiscountCap || {})[inp.project], discIn = noDisc ? 0 : pdisc;
       var disc = BT > 0 ? 1 - price0 / BT : 0; // скидка без купона
       // Агентская скидка (купон, ₽) — вычитается в самом конце из итоговой цены
       var coupon = Math.min(inp.coupon || 0, price0);
