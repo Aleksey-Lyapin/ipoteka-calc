@@ -1211,23 +1211,25 @@
          итоговая цена = P + d0 (оба варианта одинаково). ПВ клиента вручную — от (P − лимит) до (P − лимит + d0): застройщик = (P − лимит + d0) − клиент,
          итоговая цена = P + застройщик, кредит = P − клиент ≤ лимит. «Упирается»: при цене P + d0 ПВ из-за лимита больше 20,1% */
       var d0 = round100(a.price * T / 2);
-      // вариант 3: доля застройщика — не больше 14% итоговой стоимости (итоговая × 0,86 ≥ цена со скидкой), 22.12.2026
-      if (variant === 3) d0 = Math.min(d0, Math.floor(p15(a.price * CONFIG.addPv.maxDev / (1 - CONFIG.addPv.maxDev)) + 1e-6));
+      // вариант 3 (22.12.2026): застройщик добавляет максимум — 14% итоговой стоимости, как без лимита: цена растёт на incF = ⌊P × 14% / 86%⌋,
+      // ПВ застройщика d0 = incF до тысяч ₽; без ввода ПВ клиента = P + incF − лимит − d0 (кредит = лимит)
+      var incF = d0;
+      if (variant === 3) { incF = Math.floor(p15(a.price * CONFIG.addPv.maxDev / (1 - CONFIG.addPv.maxDev)) + 1e-6); d0 = core.round0(incF / 1000) * 1000; }
       // так же — IT ипотека (у неё тоже лимит кредита), 02.12.2026
-      if ((inp.type === FAMILY || inp.type === 'IT ипотека') && isFinite(p.lim) && a.price + d0 - p.lim > T * (a.price + d0) + 0.5) {
-        var flo = a.price - p.lim, fhi = flo + d0, fcl = flo, fNote = '';
+      if ((inp.type === FAMILY || inp.type === 'IT ипотека') && isFinite(p.lim) && a.price + incF - p.lim > T * (a.price + incF) + 0.5) {
+        var flo = a.price - p.lim - (d0 - incF), fhi = flo + d0, fcl = flo, fNote = '';
         if (inp.addPvCl != null) {
           fcl = Math.min(Math.max(inp.addPvCl, flo), fhi);
           if (inp.addPvCl < flo) fNote = 'ПВ клиента увеличен до ' + rub(flo) + ' из-за лимита кредита';
           else if (inp.addPvCl > fhi) fNote = 'ПВ клиента уменьшен до ' + rub(fhi);
         }
-        var fdv = fhi - fcl, fb = calc(fhi, a.price + fdv);
+        var fdv = fhi - fcl, fb = calc(fhi, a.price + Math.max(incF - (d0 - fdv), 0)); // ПВ клиента сверх минимума снижает цену рубль в рубль
         var fcl2 = Math.max(fb.pv - fdv, 0); // если банк потребует больше — доплачивает клиент
         var fn = [];
         if (a.note && !PV_NOTE.test(a.note)) fn.push(a.note);
         if (fb.note && !PV_NOTE.test(fb.note) && fn.indexOf(fb.note) < 0) fn.push(fb.note);
         if (fNote) fn.push(fNote);
-        fn.push('Лимит кредита: застройщик добавляет ' + (fdv < d0 ? rub(fdv) : 'до ' + pct(T / 2) + ' цены со скидкой') + ', остальной ПВ — клиент');
+        fn.push('Лимит кредита: застройщик добавляет ' + (fdv < d0 ? rub(fdv) : variant === 3 ? 'до ' + pct(CONFIG.addPv.maxDev) + ' итоговой стоимости' : 'до ' + pct(T / 2) + ' цены со скидкой') + ', остальной ПВ — клиент');
         return Object.assign({}, fb, {
           n: a.n, name: a.name, bank: a.bank, title: a.title, sub: a.sub, subp: a.subp, subr: fb.loan * a.sub,
           disc: a.disc, coupon: a.coupon, pdisc: a.pdisc, note: fn.join('. '),
