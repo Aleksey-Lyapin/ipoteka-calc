@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-<script>window.IPOTEKA_CALC_CONFIG = { calcUrl: './', installmentUrl: 'rassrochka.html', title: 'Добавим на ПВ', addPvOnly: 3 };</script>
+<script>window.IPOTEKA_CALC_CONFIG = { calcUrl: './', installmentUrl: 'rassrochka.html', title: 'Добавим на ПВ', addPvOnly: 3, bankPvOptions: [0.201, 0.3] };</script>
 
 <!-- ===== ВСТАВКА НА САЙТ: НАЧАЛО (скопируйте всё до метки «КОНЕЦ» в HTML-блок сайта) ===== -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&display=swap">
@@ -368,6 +368,13 @@
           <label for="ipc-finish">Отделка, ₽</label>
           <input id="ipc-finish" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           <span class="ipc-hint">Добавляется к цене и входит в кредит</span>
+        </div>
+      </div>
+      <div class="ipc-row2" id="ipc-bankpv-row" style="display:none">
+        <div class="ipc-field">
+          <label for="ipc-bankpv">Мин. ПВ банка</label>
+          <select id="ipc-bankpv"></select>
+          <span class="ipc-hint">Минимальный итоговый ПВ (клиент + застройщик)</span>
         </div>
       </div>
       <div class="ipc-row2">
@@ -967,6 +974,8 @@
     // Только одна схема «Добавим на ПВ» (1 — ПВ поровну, 2 — ПВ клиента не растёт, 3 — минимум для клиента): поле выбора и подпись скрыты.
     // 0 — выбор схемы виден. Вкладка ipoteka-calc задаёт 3 (21.12.2026)
     addPvOnly: 0,
+    // поле «Мин. ПВ банка» (22.12.2026): варианты итогового ПВ, первый — по умолчанию (вкладка ipoteka-calc: [0.201, 0.3]); null — поля нет, ПВ = addPv.pv
+    bankPvOptions: null,
     // текст про «Добавим на ПВ» в подзаголовке для схемы 3 (при addPvOnly: 3)
     addPvSub3: 'Опция «Добавим на ПВ»: застройщик добавляет к первоначальному взносу до 14% итоговой стоимости, клиент вносит остальное до 20,1%.',
     // Стоимость в поле — уже цена с максимальной скидкой: скидки на квартиру нет (поле скрыто), свои скидки программ не применяются
@@ -1109,7 +1118,10 @@
     finally { core.RULES.programDiscounts = saved; }
   }
   function computeStd(D, inp) { return coreCompute(D, inp, { pvSaving: CONFIG.pvSaving, programDiscounts: splitDiscounts() }); }
-  function compute(D, inp) { return inp.addPv ? computeAddPv(D, inp, inp.addPv) : computeStd(D, inp); }
+  // «Мин. ПВ банка» (22.12.2026): выбранный итоговый ПВ подставляется в CONFIG.addPv.pv — все расчёты «Добавим на ПВ» берут T оттуда
+  var PV0 = CONFIG.addPv.pv;
+  function setBankPv(v) { CONFIG.addPv.pv = v > 0 ? v : PV0; }
+  function compute(D, inp) { setBankPv(inp.bankPv); return inp.addPv ? computeAddPv(D, inp, inp.addPv) : computeStd(D, inp); }
 
   /* ================== «ДОБАВИМ НА ПВ» ==================
      P — цена квартиры со скидкой по программе (как в обычном расчёте при ПВ 20,1%: скидка, своя скидка программы,
@@ -1199,6 +1211,8 @@
          итоговая цена = P + d0 (оба варианта одинаково). ПВ клиента вручную — от (P − лимит) до (P − лимит + d0): застройщик = (P − лимит + d0) − клиент,
          итоговая цена = P + застройщик, кредит = P − клиент ≤ лимит. «Упирается»: при цене P + d0 ПВ из-за лимита больше 20,1% */
       var d0 = round100(a.price * T / 2);
+      // вариант 3: доля застройщика — не больше 14% итоговой стоимости (итоговая × 0,86 ≥ цена со скидкой), 22.12.2026
+      if (variant === 3) d0 = Math.min(d0, Math.floor(p15(a.price * CONFIG.addPv.maxDev / (1 - CONFIG.addPv.maxDev)) + 1e-6));
       // так же — IT ипотека (у неё тоже лимит кредита), 02.12.2026
       if ((inp.type === FAMILY || inp.type === 'IT ипотека') && isFinite(p.lim) && a.price + d0 - p.lim > T * (a.price + d0) + 0.5) {
         var flo = a.price - p.lim, fhi = flo + d0, fcl = flo, fNote = '';
@@ -1314,8 +1328,14 @@
     pickinfo: $('ipc-pickinfo'), notes: $('ipc-notes'), save: $('ipc-save'), savemsg: $('ipc-savemsg'),
     fBank: $('ipc-f-bank'), fRate: $('ipc-f-rate'), fPmin: $('ipc-f-pmin'), fPmax: $('ipc-f-pmax'), fPv: $('ipc-f-pv'),
     fPaymin: $('ipc-f-paymin'), fPaymax: $('ipc-f-paymax'),
-    addPv: $('ipc-addpv'), addPvV: $('ipc-addpv-v'), addPvHint: $('ipc-addpv-hint'), pvHint: $('ipc-pv-hint')
+    addPv: $('ipc-addpv'), addPvV: $('ipc-addpv-v'), addPvHint: $('ipc-addpv-hint'), pvHint: $('ipc-pv-hint'), bankPv: $('ipc-bankpv')
   };
+  // «Мин. ПВ банка»: поле есть, только если заданы CONFIG.bankPvOptions (22.12.2026)
+  var BPV = CONFIG.bankPvOptions && CONFIG.bankPvOptions.length ? CONFIG.bankPvOptions : null;
+  if (BPV) {
+    el.bankPv.innerHTML = BPV.map(function (v, i) { return '<option value="' + v + '"' + (i ? '' : ' selected') + '>' + pct(v) + '</option>'; }).join('');
+    $('ipc-bankpv-row').style.display = '';
+  }
   el.addPv.checked = true; // опция «Добавим на ПВ» всегда включена
   var ADDPV_NAMES = { 1: 'ПВ поровну', 2: 'ПВ клиента не растёт', 3: 'Минимум для клиента' };
   if (CONFIG.addPvOnly === 3 && $('ipc-sub-addpv')) $('ipc-sub-addpv').textContent = CONFIG.addPvSub3;
@@ -1384,6 +1404,7 @@
       disc: parseDisc(el.disc.value), coupon: couponsOf(el.project.value) ? +el.coupon.value || 0 : 0, pv: el.addPv.checked ? null : parseMoney(el.pv.value),
       term: isFinite(term) && term > 0 ? term : null, prog: state.prog, flt: filterFn(),
       addPv: el.addPv.checked ? state.addPvV : 0,
+      bankPv: BPV ? +el.bankPv.value || BPV[0] : PV0,
       // «Добавим на ПВ»: ПВ клиента из поля «Первоначальный взнос» (пусто — по варианту)
       addPvCl: el.addPv.checked ? parseMoney(el.pv.value) : null
     };
@@ -1442,6 +1463,8 @@
   function render() {
     syncCoupon();
     var inp = readInputs();
+    setBankPv(inp.bankPv);
+    if (CONFIG.addPvOnly === 3 && $('ipc-sub-addpv')) $('ipc-sub-addpv').textContent = CONFIG.addPvSub3.replace('20,1%', pct(CONFIG.addPv.pv));
     // «Ипотечный калькулятор» и «Калькулятор рассрочки» (вкладка ipoteka-calc): переносим проект, номер квартиры и отделку;
     // стоимость не переносим (здесь цена со скидкой, там — без скидки), 30.11.2026
     var fl = el.flat.value.trim();
@@ -1804,6 +1827,7 @@
     add('Тип ипотеки', esc(inp.type));
     if (byKids(inp.type)) add('Количество детей', esc(inp.kids));
     // при одной схеме (CONFIG.addPvOnly) её название не пишем — ПВ клиента есть в расчёте ниже
+    if (BPV) add('Мин. ПВ банка', pct(inp.bankPv));
     if (inp.addPv) { if (!CONFIG.addPvOnly) add('Добавим на ПВ', ADDPV_NAMES[inp.addPv]); }
     else add('Первоначальный взнос', inp.pv ? rub(inp.pv) : 'минимальный');
     add('Срок', inp.term ? years(inp.term) : 'максимальный');
@@ -1865,6 +1889,7 @@
       render();
     });
     el.fBank.addEventListener('change', render);
+    el.bankPv.addEventListener('change', render);
     el.coupon.addEventListener('change', render);
     el.addPv.addEventListener('change', function () { state.prog = null; render(); });
     el.addPvV.addEventListener('change', function () { var v = +el.addPvV.value; state.addPvV = v === 2 || v === 3 ? v : 1; render(); });
