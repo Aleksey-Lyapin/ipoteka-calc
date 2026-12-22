@@ -398,7 +398,7 @@
     out.noPv = {
       title: 'Рассрочка без ПВ', disc: a.disc || 0, total: tA, term: round0(days(T, a.final) / 30),
       desc: (a.p1 ? Math.round(a.p1 * 100) + '% сразу, ' : 'Без первого взноса, ') + Math.round(a.p2 * 100) + '% до ' + dfmt(date2A) +
-        ', далее по ' + rub(a.monthly) + ' в месяц' + (pA ? ', ' + pct(a.pmid) + ' до ' + dfmt(a.dateMid) : '') + ', остаток до ' + dfmt(a.final),
+        ', ежемесячно по ' + rub(a.monthly) + ' в месяц' + (pA ? ', ' + pct(a.pmid) + ' до ' + dfmt(a.dateMid) : '') + ', остаток до ' + dfmt(a.final),
       rows: [].concat(
         fA ? [[dfmt(T), 'Первый платёж', pct(a.p1), fA]] : [],
         [[dfmt(date2A), 'Второй платёж', pct(a.p2) + ' стоимости', sA]],
@@ -426,7 +426,7 @@
     var fC = round0(tC * c.p1), mC = round0(c.monthly * nC), pC = c.pmid ? round0(tC * c.pmid) : 0;
     out.t2020 = {
       title: 'Рассрочка 20/20', disc: dC || 0, total: tC, term: round0(days(T, c.final) / 30),
-      desc: Math.round(c.p1 * 100) + '% сразу, далее по ' + rub(c.monthly) + ' в месяц' + (pC ? ', ' + pct(c.pmid) + ' до ' + dfmt(c.dateMid) : '') +
+      desc: Math.round(c.p1 * 100) + '% сразу, ежемесячно по ' + rub(c.monthly) + ' в месяц' + (pC ? ', ' + pct(c.pmid) + ' до ' + dfmt(c.dateMid) : '') +
         ', остаток до ' + dfmt(c.final),
       rows: [].concat(
         [[dfmt(T), 'Первый платёж', pct(c.p1) + ' стоимости', fC]],
