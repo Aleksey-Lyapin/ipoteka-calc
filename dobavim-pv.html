@@ -1132,6 +1132,7 @@
      Участвуют программы с мин. ПВ ≤ 20,1% и макс. ПВ ≥ 20,1%; «с накоплением на ПВ» — не участвует. */
   // ПВ клиента — до сотен рублей по правилам округления (CONFIG.addPv.step; 2 312 400 ₽). Итоговый ПВ и итоговая стоимость
   // не округляются — разница округления уходит в ПВ застройщика (он = итоговый ПВ − ПВ клиента)
+  function round1000(x) { return core.round0(x / 1000) * 1000; }
   function round100(x) { var s = CONFIG.addPv.step || 1; return core.round0(x / s) * s; }
   function addPvSplit(P, variant) {
     // Итоговая стоимость в обоих вариантах одна: P' = P + половина итогового ПВ (half = ⌈P × h / (1 − h)⌉), итоговый ПВ = 2 × half ≥ 20,1% × P'.
@@ -1193,7 +1194,9 @@
         else {
           var half = s2.price - a.price, pr = a.price + core.round0(half * (hi - clIn) / Math.max(hi - lo, 1));
           var tt = Math.max(core.roundup0(T * pr - 1e-6), clIn);
-          s = { dev: tt - clIn, cl: clIn, tot: tt, price: pr, cl0: clIn };
+          // вариант 3 (22.12.2026): ПВ застройщика и при ручном ПВ клиента — до тысяч ₽, ПВ клиента = итоговый ПВ − застройщик (немного отличается от введённого)
+          var dvm = variant === 3 ? Math.min(round1000(tt - clIn), tt) : tt - clIn;
+          s = { dev: dvm, cl: tt - dvm, tot: tt, price: pr, cl0: tt - dvm };
         }
       }
       // шаг 2 — кредит и платёж по цене P' (скидка и субсидия уже в P; своя скидка программы второй раз не применяется)
@@ -1223,7 +1226,7 @@
           if (inp.addPvCl < flo) fNote = 'ПВ клиента увеличен до ' + rub(flo) + ' из-за лимита кредита';
           else if (inp.addPvCl > fhi) fNote = 'ПВ клиента уменьшен до ' + rub(fhi);
         }
-        var fdv = fhi - fcl, fb = calc(fhi, a.price + Math.max(incF - (d0 - fdv), 0)); // ПВ клиента сверх минимума снижает цену рубль в рубль
+        var fdv = variant === 3 ? round1000(fhi - fcl) : fhi - fcl, fb = calc(fhi, a.price + Math.max(incF - (d0 - fdv), 0)); // ПВ клиента сверх минимума снижает цену рубль в рубль
         var fcl2 = Math.max(fb.pv - fdv, 0); // если банк потребует больше — доплачивает клиент
         var fn = [];
         if (a.note && !PV_NOTE.test(a.note)) fn.push(a.note);
@@ -1246,7 +1249,7 @@
       // ПВ клиента = (P − сумма кредита) / 2, остальное — застройщик
       var famLim = clIn == null && variant === 2 && inp.type === FAMILY && a.price - p.lim > core.roundup0(a.price * T);
       // вариант 3: рост цены (доля застройщика) не меняется — если банк поднял ПВ, разницу доплачивает клиент
-      var cl = variant === 3 ? (up ? Math.max(b.pv - (s.inc != null ? s.dev : s.price - a.price), 0) : Math.min(s.cl, b.pv))
+      var cl = variant === 3 ? (up ? Math.max(b.pv - (s.inc != null ? s.dev : round1000(s.price - a.price)), 0) : Math.min(s.cl, b.pv))
         : clIn != null ? (variant === 2 || !up ? Math.min(clIn, b.pv) : Math.min(round100(b.pv / 2), b.pv))
         : variant === 2 ? (famLim ? Math.min(round100((a.price - b.loan) / 2), b.pv) : Math.min(s.cl0, b.pv)) : Math.min(round100(b.pv / 2), b.pv), dev = b.pv - cl;
       var notes = [];
