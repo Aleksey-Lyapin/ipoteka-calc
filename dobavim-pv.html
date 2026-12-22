@@ -1130,7 +1130,8 @@
     // не больше 14% итоговой), итоговый ПВ = 20,1% × P', ПВ клиента = итоговый ПВ − рост цены (≈ 7,1% цены со скидкой)
     if (variant === 3) {
       var md = CONFIG.addPv.maxDev, inc = Math.floor(p15(P * md / (1 - md)) + 1e-6), pr3 = P + inc;
-      var tot3 = core.roundup0(T * pr3 - 1e-6), cl3 = Math.max(round100(tot3 - inc), 0);
+      // ПВ застройщика — рост цены, округлённый до тысяч ₽ (22.12.2026: 1 627 906 → 1 628 000), остальной итоговый ПВ — клиент (без округления)
+      var tot3 = core.roundup0(T * pr3 - 1e-6), dev3 = Math.min(core.round0(inc / 1000) * 1000, tot3), cl3 = Math.max(tot3 - dev3, 0);
       return { dev: tot3 - cl3, cl: cl3, tot: tot3, price: pr3, cl0: cl3, inc: inc };
     }
     var cl = variant === 2 ? cl0 : round100(half);
@@ -1229,7 +1230,7 @@
       // ПВ клиента = (P − сумма кредита) / 2, остальное — застройщик
       var famLim = clIn == null && variant === 2 && inp.type === FAMILY && a.price - p.lim > core.roundup0(a.price * T);
       // вариант 3: рост цены (доля застройщика) не меняется — если банк поднял ПВ, разницу доплачивает клиент
-      var cl = variant === 3 ? (up ? Math.max(b.pv - (s.price - a.price), 0) : Math.min(s.cl, b.pv))
+      var cl = variant === 3 ? (up ? Math.max(b.pv - (s.inc != null ? s.dev : s.price - a.price), 0) : Math.min(s.cl, b.pv))
         : clIn != null ? (variant === 2 || !up ? Math.min(clIn, b.pv) : Math.min(round100(b.pv / 2), b.pv))
         : variant === 2 ? (famLim ? Math.min(round100((a.price - b.loan) / 2), b.pv) : Math.min(s.cl0, b.pv)) : Math.min(round100(b.pv / 2), b.pv), dev = b.pv - cl;
       var notes = [];
@@ -1488,7 +1489,7 @@
     el.addPvV.value = String(state.addPvV);
     el.addPvHint.textContent = !on ? 'Застройщик добавит половину первоначального взноса ' + pct1(T)
       : inp.addPv === 3
-        ? 'Застройщик добавляет к ПВ до ' + pct(CONFIG.addPv.maxDev) + ' итоговой стоимости, на эту сумму растёт цена (итоговая стоимость × ' + nfp.format(p15((1 - CONFIG.addPv.maxDev) * 100) / 100) + ' = цена со скидкой). ПВ клиента — остальное до ' + pct1(T) + ' итоговой стоимости, около ' + pct1((T - CONFIG.addPv.maxDev) / (1 - CONFIG.addPv.maxDev)) + ' цены со скидкой'
+        ? 'Застройщик добавляет к ПВ до ' + pct(CONFIG.addPv.maxDev) + ' итоговой стоимости (до тысяч ₽), на эту сумму растёт цена (итоговая стоимость × ' + nfp.format(p15((1 - CONFIG.addPv.maxDev) * 100) / 100) + ' = цена со скидкой). ПВ клиента — остальное до ' + pct1(T) + ' итоговой стоимости, около ' + pct1((T - CONFIG.addPv.maxDev) / (1 - CONFIG.addPv.maxDev)) + ' цены со скидкой'
       : inp.addPv === 2
         ? 'Итоговая стоимость — как при «ПВ поровну». ПВ клиента — ' + pct(h) + ' цены квартиры со скидкой, как без увеличения цены. Застройщик добавляет остальное до ' + pct1(T) + ' итоговой стоимости — больше половины ПВ' +
           (inp.type === FAMILY ? '. Если ПВ больше ' + pct1(T) + ' из-за лимита кредита — ПВ клиента = (цена со скидкой − кредит) / 2' : '')
