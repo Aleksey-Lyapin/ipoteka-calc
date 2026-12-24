@@ -218,6 +218,16 @@
 #rassrochka-calc details.rc-sched { margin-top: 12px; }
 #rassrochka-calc details.rc-sched summary { cursor: pointer; font-size: 13px; color: var(--rc-text); }
 #rassrochka-calc details.rc-sched table { margin-top: 8px; }
+#rassrochka-calc .rc-mx { margin-top: 14px; }
+#rassrochka-calc .rc-mx h4 { margin: 0 0 6px; font-size: 13px; font-weight: 400; color: var(--rc-muted); }
+.rc-report .rc-mx { margin-top: 10px; }
+.rc-report .rc-mx h4 { margin: 0 0 4px; font-size: 11px; font-weight: 400; color: #5f7690; }
+.rc-mx table th:not(:first-child), .rc-mx table td:not(:first-child) { text-align: center !important; }
+.rc-mx table th:first-child, .rc-mx table td:first-child { width: 22%; }
+#rassrochka-calc .rc-mx td[data-mx] { cursor: pointer; }
+#rassrochka-calc .rc-mx td[data-mx]:not(.rc-on):hover { background: var(--rc-page); }
+#rassrochka-calc .rc-mx td.rc-on, .rc-report .rc-mx td.rc-on { background: #002346; color: #fff; font-weight: 600; }
+#rassrochka-calc .rc-mx-hint { margin: 6px 0; font-size: 12px; color: var(--rc-faint); }
 #rassrochka-calc .rc-note { margin-top: 10px; font-size: 13px; color: var(--rc-red); }
 .rc-report .rr-sched { margin-top: 8px; }
 .rc-report .rc-note { margin-top: 6px; color: #E20617; font-size: 11px; }
@@ -305,8 +315,13 @@
     end: '2028-06-30',
     // Вариант 1: минимальный ПВ по типу объекта
     minPv: { parking: 0.20, storage: 0.30 },
-    // Вариант 2: ПВ и остаток
+    // Вариант 2: ПВ от 50%, остаток одним платежом. Скидка — по матрице (ПВ × дата финального платежа),
+    // при открытии читается из таблицы: лист «Матрица рассрочки» (gid 873631543), A50:D50 — даты, A51:D53 — строки ПВ.
+    // Здесь — запасная копия на случай, если таблица недоступна.
     halfPv: 0.50,
+    matrix: { dates: ['2027-03-31', '2027-12-31', '2028-06-30'], rows: [[0.5, [0.04, 0.02, 0]], [0.6, [0.06, 0.04, 0.02]], [0.7, [0.08, 0.06, 0.04]]] },
+    sheetId: '13obtdqMiDQv0a_7CC7b0LsY2UZJA_xFZd6JtBN3uDRk', matrixGid: '873631543', matrixHead: 'A50:H50', matrixRows: 'A51:H60',
+    liveData: true,
     mortgageUrl: './',
     installmentUrl: 'rassrochka.html',
     showLogo: true,
@@ -332,7 +347,7 @@
   /* inp: { type: 'parking'|'storage', base, pv (₽ или null — минимальный), period: 1 (ежемесячно) | 3 (ежеквартально) }, T — дата расчёта.
      Вариант 1 (eq): ПВ от 20% / 30% (не меньше минимума и не больше стоимости), остаток — равными платежами раз в period месяцев
      в тот же день месяца, последний платёж — не позже даты end; разница округления до рубля — в последнем платеже. Скидка 0%.
-     Вариант 2 (half): ПВ 50%, остаток 50% — одним платежом в дату end. Скидка 0% */
+     Вариант 2 (half) — calcHalf: ПВ от 50%, остаток одним платежом, скидка по матрице */
   function calc(inp, T) {
     T = T || today();
     // Доп. скидка (24.12.2026): итоговая стоимость = стоимость × (1 − скидка %) − скидка ₽ (до рубля, не меньше 0); ПВ и платежи — от неё
@@ -366,17 +381,76 @@
         (step === 3 ? 'ежеквартальными' : 'ежемесячными') + ' платежами до ' + dfmt(E),
       rows: rows, sched: sched, term: monthsBetween(T, sched.length ? sched[sched.length - 1][0] : T)
     };
-    var hp = round0(base * CONFIG.halfPv);
-    out.half = {
-      key: 'half', title: 'Рассрочка 50/50', total: base, price0: price0, discRub: discRub, pv: hp, note: '',
-      desc: 'ПВ ' + pct(CONFIG.halfPv) + ', остаток ' + pct(1 - CONFIG.halfPv) + ' до ' + dfmt(E) + ', без промежуточных платежей',
-      rows: [
-        [dfmt(T), 'Первоначальный взнос', pct(CONFIG.halfPv) + ' стоимости', hp],
-        [dfmt(E), 'Остаток', pct(base ? (base - hp) / base : 0) + ' стоимости', base - hp, true]
-      ],
-      sched: [[E, base - hp]], term: monthsBetween(T, E)
-    };
+    out.half = calcHalf(inp, T);
     return out;
+  }
+
+  /* Вариант 2 (25.12.2026): ПВ от 50%, остаток одним платежом в выбранную дату матрицы («Финальный платёж до»).
+     Скидка по рассрочке — из матрицы: строка — наибольший порог ПВ, который клиент вносит (50% / 60% / 70%; между порогами — нижний),
+     столбец — дата финального платежа. Скидка по рассрочке и доп. скидка складываются, обе — от базовой цены:
+     итоговая = стоимость × (1 − скидка матрицы − доп. %) − доп. ₽ (до рубля). Доля ПВ — от итоговой стоимости этой строки. */
+  function halfDates(T) {
+    var M = MATRIX, list = [];
+    M.dates.forEach(function (d, j) { if (d >= T) list.push(j); });
+    return list.length ? list : [M.dates.length - 1];
+  }
+  function calcHalf(inp, T) {
+    T = T || today();
+    var M = MATRIX, price0 = inp.base, ok = halfDates(T);
+    var j = ok.indexOf(inp.hd) >= 0 ? inp.hd : ok[ok.length - 1], D = M.dates[j];
+    var x = Math.min(inp.xPct || 0, 1), xr = inp.xRub || 0;
+    var tiers = M.rows.map(function (r) {
+      var d = r[1][j] || 0, total = Math.max(round0(price0 * (1 - Math.min(d + x, 1))) - xr, 0);
+      return { share: r[0], disc: d, total: total, minPv: ceil0(total * r[0]) };
+    });
+    var i = 0, note = '', pv;
+    if (inp.pv == null) pv = tiers[0].minPv;
+    else {
+      for (var k = tiers.length - 1; k >= 0; k--) if (inp.pv >= tiers[k].minPv) { i = k; break; }
+      pv = inp.pv;
+      if (pv < tiers[0].minPv) { pv = tiers[0].minPv; note = 'ПВ увеличен до минимального — ' + pct(tiers[0].share) + ' (' + rub(pv) + ')'; }
+    }
+    var t = tiers[i], base = t.total;
+    if (pv > base) { pv = base; note = 'ПВ не может быть больше стоимости — ' + rub(base); }
+    var mRub = price0 - round0(price0 * (1 - t.disc)), discRub = price0 - base;
+    var nx = tiers[i + 1], hint = nx && nx.disc > t.disc ? 'ПВ от ' + pct(nx.share) + ' (' + rub(nx.minPv) + ') — скидка ' + pct(nx.disc) : '';
+    return {
+      key: 'half', title: 'Рассрочка с ПВ от ' + pct(tiers[0].share), total: base, price0: price0, discRub: discRub,
+      mDisc: t.disc, mRub: mRub, xDisc: discRub - mRub, pv: pv, note: note, hint: hint, hd: j, final: D, tier: i, tiers: tiers,
+      desc: 'ПВ от ' + pct(tiers[0].share) + ', остаток — одним платежом до ' + dfmt(D) + ', без промежуточных платежей. Чем больше ПВ и раньше финальный платёж — тем больше скидка',
+      rows: [
+        [dfmt(T), 'Первоначальный взнос', pct(base ? pv / base : 0) + ' стоимости', pv],
+        [dfmt(D), 'Остаток', pct(base ? (base - pv) / base : 0) + ' стоимости', base - pv, true]
+      ],
+      sched: [[D, base - pv]], term: monthsBetween(T, D)
+    };
+  }
+
+  /* Матрица скидок: { dates: [Date], rows: [[доля ПВ, [скидка по датам]]] } */
+  function mkMatrix(m) {
+    return { dates: m.dates.map(function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }), rows: m.rows };
+  }
+  var MATRIX = mkMatrix(CONFIG.matrix);
+  function gviz(range) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + CONFIG.sheetId + '/gviz/tq?tqx=out:json&headers=0&gid=' + CONFIG.matrixGid + '&range=' + range;
+    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (t) {
+      var j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      if (j.status !== 'ok') throw new Error('gviz');
+      return j.table.rows.map(function (row) { return (row.c || []).map(function (c) { return c ? c.v : null; }); });
+    });
+  }
+  // Даты — строкой «31.03.2027» (строка заголовка отдельным запросом: в общем диапазоне gviz теряет даты среди чисел)
+  function parseMatrix(head, rows) {
+    var cols = [], dates = [];
+    (head[0] || []).forEach(function (v, c) {
+      var m = c > 0 && /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(v == null ? '' : v).trim());
+      if (m) { cols.push(c); dates.push(m[3] + '-' + m[2] + '-' + m[1]); }
+    });
+    var out = rows.filter(function (r) { return typeof r[0] === 'number' && r[0] > 0 && r[0] <= 1; }).map(function (r) {
+      return [r[0], cols.map(function (c) { return typeof r[c] === 'number' ? r[c] : NaN; })];
+    }).filter(function (r) { return r[1].every(isFinite); }).sort(function (a, b) { return a[0] - b[0]; });
+    if (!dates.length || !out.length) throw new Error('matrix');
+    return { dates: dates, rows: out };
   }
 
   /* ================== ФОРМАТИРОВАНИЕ ================== */
@@ -398,7 +472,16 @@
   }
   function parseDisc(s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? Math.min(Math.max(v, 0), 100) / 100 : 0; }
   // Доп. скидка — одна: поля «%» и «руб.» связаны, считается от последнего изменённого (state.xSrc)
-  function discLabel(c) { return c.discRub > 0 ? 'доп. скидка ' + fmtPct(c.discRub / c.price0) + '% · ' + rub(c.discRub) : 'без скидки'; }
+  function discLabel(c) {
+    if (!(c.discRub > 0)) return 'без скидки';
+    if (c.mDisc > 0) return 'скидка ' + pct(c.mDisc) + (c.xDisc > 0 ? ' + доп. ' + fmtPct(c.xDisc / c.price0) + '%' : '') + ' · ' + rub(c.discRub);
+    return 'доп. скидка ' + fmtPct(c.discRub / c.price0) + '% · ' + rub(c.discRub);
+  }
+  function maxHalfDisc() {
+    var ok = halfDates(today()), m = 0;
+    MATRIX.rows.forEach(function (r) { ok.forEach(function (j) { if (r[1][j] > m) m = r[1][j]; }); });
+    return m;
+  }
   function fmtPct(v) { return v ? String(Math.round(v * 10000) / 100).replace('.', ',') : ''; }
   function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
 
@@ -413,7 +496,7 @@
   });
   var state = {
     project: CONFIG.projects.indexOf(QS.project) >= 0 ? QS.project : CONFIG.defaults.project,
-    type: CONFIG.defaults.type, kind: CONFIG.defaults.kind, period: CONFIG.defaults.period, xSrc: 'pct'
+    type: CONFIG.defaults.type, kind: CONFIG.defaults.kind, period: CONFIG.defaults.period, xSrc: 'pct', hd: -1
   };
   if (CONFIG.mortgageUrl) $('rc-nav').href = CONFIG.mortgageUrl; else $('rc-nav').hidden = true;
   if (CONFIG.installmentUrl) $('rc-inst').href = CONFIG.installmentUrl; else $('rc-inst').hidden = true;
@@ -431,13 +514,13 @@
     $('rc-flat-l').textContent = 'Номер ' + t.gen;
     $('rc-price-l').textContent = 'Стоимость ' + t.gen + ', ₽';
     el.kind.innerHTML = [['eq', 'ПВ от ' + pct(CONFIG.minPv[state.type]) + ', остаток равными платежами до ' + dfmt(endDate())],
-      ['half', 'Рассрочка 50/50: ПВ ' + pct(CONFIG.halfPv) + ', остаток до ' + dfmt(endDate())]].map(function (k) {
+      ['half', 'ПВ от ' + pct(MATRIX.rows[0][0]) + ', остаток одним платежом — скидка до ' + pct(maxHalfDisc())]].map(function (k) {
       return '<option value="' + k[0] + '"' + (k[0] === state.kind ? ' selected' : '') + '>' + esc(k[1]) + '</option>';
     }).join('');
   }
   function readInputs() {
     var base = parseMoney(el.price.value) || 0;
-    return { type: state.type, base: base, pv: parseMoney(el.pv.value), period: state.period,
+    return { type: state.type, base: base, pv: parseMoney(el.pv.value), period: state.period, hd: state.hd,
       xPct: state.xSrc === 'pct' ? parseDisc(el.xpct.value) : 0, xRub: state.xSrc === 'rub' ? Math.min(parseMoney(el.xrub.value) || 0, base) : 0 };
   }
   // Второе поле доп. скидки — из того, что ввели (и при смене стоимости)
@@ -465,6 +548,18 @@
         return '<tr' + (i === c.sched.length - 1 ? ' class="rc-final"' : '') + '><td>' + dfmt(s[0]) + '</td><td>' + (i + 1) + '-й платёж</td><td>' + rub(s[1]) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
+  // Матрица скидок 2-го варианта: текущая клетка выделена; на экране клик по клетке ставит ПВ этой строки и дату
+  function matrixTable(c, forPdf) {
+    var ok = halfDates(today());
+    return '<div class="rc-mx"><h4>Скидка по рассрочке: первый взнос × финальный платёж до</h4>' + (forPdf || !c.hint ? '' : '<p class="rc-mx-hint">' + esc(c.hint) + '</p>') +
+      '<table><thead><tr><th>ПВ</th>' + ok.map(function (j) { return '<th>' + dfmt(MATRIX.dates[j]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      MATRIX.rows.map(function (r, i) {
+        return '<tr><td>от ' + pct(r[0]) + '</td>' + ok.map(function (j) {
+          var on = i === c.tier && j === c.hd;
+          return '<td' + (on ? ' class="rc-on"' : '') + (forPdf ? '' : ' data-mx="' + i + ',' + j + '" title="ПВ от ' + pct(r[0]) + ', финальный платёж до ' + dfmt(MATRIX.dates[j]) + '"') + '>' + pct(r[1][j]) + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table>' + (forPdf ? '' : '<p class="rc-mx-hint">Нажмите на клетку — подставим ПВ и дату</p>') + '</div>';
+  }
   // forPdf — версия для отчёта: без переключателя периодичности, полный график — таблицей
   function card(c, forPdf) {
     var t = TYPES[state.type];
@@ -478,17 +573,26 @@
           return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (o[0] === state.period) + '">' + o[1] + '</button>';
         }).join('') + '</div></div>';
     }
+    if (c.key === 'half') {
+      var ok = halfDates(today());
+      if (forPdf) html += '<p class="rc-desc"><b>Финальный платёж до ' + dfmt(c.final) + '</b></p>';
+      else html += '<div class="rc-period"><span class="rc-label">Финальный платёж до</span><div class="rc-pills rc-sm" data-hd>' +
+        ok.map(function (j) {
+          return '<button type="button" data-v="' + j + '" aria-pressed="' + (j === c.hd) + '">' + dfmt(MATRIX.dates[j]) + '</button>';
+        }).join('') + '</div></div>';
+    }
     html += '<div class="rc-total"><div><div class="rc-k">' + (c.discRub > 0 ? 'Итоговая стоимость' : 'Стоимость ' + esc(t.gen)) + '</div><div class="rc-v">' + rub(c.total) + '</div></div>' +
-      (c.discRub > 0 ? '<div><div class="rc-k">Скидка</div><div class="rc-v rc-sm">' + rub(c.discRub) + '</div></div>' : '') +
+      (c.discRub > 0 ? '<div><div class="rc-k">Скидка' + (c.mDisc > 0 ? ' ' + esc(c.xDisc > 0 ? pct(c.mDisc) + ' + ' + fmtPct(c.xDisc / c.price0) + '%' : pct(c.mDisc)) : '') + '</div><div class="rc-v rc-sm">' + rub(c.discRub) + '</div></div>' : '') +
       '<div><div class="rc-k">Первоначальный взнос</div><div class="rc-v rc-sm">' + rub(c.pv) + '</div></div>' +
       (c.key === 'eq' && c.count > 1 ? '<div><div class="rc-k">' + (c.step === 3 ? 'Ежеквартальный' : 'Ежемесячный') + ' платёж</div><div class="rc-v rc-sm">' + rub(c.pay) + '</div></div>' : '') +
-      (c.key === 'half' ? '<div><div class="rc-k">Остаток до ' + dfmt(endDate()) + '</div><div class="rc-v rc-sm">' + rub(c.total - c.pv) + '</div></div>' : '') + '</div>';
+      (c.key === 'half' ? '<div><div class="rc-k">Остаток до ' + dfmt(c.final) + '</div><div class="rc-v rc-sm">' + rub(c.total - c.pv) + '</div></div>' : '') + '</div>';
     html += '<table><thead><tr><th>Дата</th><th>Платёж</th><th>Сумма</th></tr></thead><tbody>' +
       c.rows.map(function (r) {
         return '<tr' + (r[4] ? ' class="rc-final"' : '') + '><td>' + esc(r[0]).replace('\n', '<br>') + '</td><td>' + esc(r[1]) + '<span class="rc-s2">' + esc(r[2]) + '</span></td><td>' + rub(r[3]) + '</td></tr>';
       }).join('') + '</tbody></table>';
-    html += '<div class="rc-meta"><span>Срок рассрочки</span><b>до ' + dfmt(endDate()) + (c.term > 0 ? ' · ' + c.term + ' ' + plural(c.term, 'месяц', 'месяца', 'месяцев') : '') + '</b></div>';
+    html += '<div class="rc-meta"><span>Срок рассрочки</span><b>до ' + dfmt(c.final || endDate()) + (c.term > 0 ? ' · ' + c.term + ' ' + plural(c.term, 'месяц', 'месяца', 'месяцев') : '') + '</b></div>';
     if (c.note) html += '<div class="rc-note">' + esc(c.note) + '</div>';
+    if (c.key === 'half') html += matrixTable(c, forPdf);
     if (c.key === 'eq' && c.sched.length > 1) {
       html += forPdf ? '<div class="rr-sched"><h4>График платежей после ПВ</h4>' + schedTable(c) + '</div>'
         : '<details class="rc-sched"><summary>График платежей (' + c.sched.length + ')</summary>' + schedTable(c) + '</details>';
@@ -500,12 +604,12 @@
     syncNav();
     syncDisc();
     var inp = readInputs(), t = TYPES[state.type];
-    var minShare = state.kind === 'half' ? CONFIG.halfPv : CONFIG.minPv[state.type];
+    var minShare = CONFIG.minPv[state.type];
     var tot = inp.base ? calc(inp).eq.total : 0;
-    el.pv.disabled = state.kind === 'half';
-    el.pv.placeholder = state.kind === 'half' ? pct(CONFIG.halfPv) + (inp.base ? ' — ' + rub(round0(tot * CONFIG.halfPv)) : '') : 'минимальный';
+    var h0 = inp.base ? calcHalf(Object.assign({}, inp, { pv: null })) : null;
+    el.pv.placeholder = state.kind === 'half' ? 'от ' + pct(MATRIX.rows[0][0]) : 'минимальный';
     el.pvHint.textContent = state.kind === 'half'
-      ? 'В рассрочке 50/50 ПВ — ' + pct(CONFIG.halfPv)
+      ? 'От ' + pct(MATRIX.rows[0][0]) + (h0 ? ' — от ' + rub(h0.pv) : '') + '. Больше ПВ — больше скидка. Пусто — минимальный'
       : 'От ' + pct(minShare) + (tot < inp.base ? ' итоговой стоимости' : '') + (inp.base ? ' — от ' + rub(ceil0(tot * minShare)) : '') + '. Пусто — минимальный';
     if (!inp.base) { el.grid.innerHTML = '<div class="rc-card rc-empty">Укажите стоимость ' + esc(t.gen) + '.</div>'; postHeight(); return; }
     var r = calc(inp);
@@ -585,7 +689,8 @@
         '<div class="rr-meta">' + esc(state.project) + (flat ? ' · № ' + esc(flat) : '') + ' · ' + ds + '</div></div>' +
         (png ? '<img class="rr-logo" src="' + png + '" width="55" height="40" alt="BAZA Development">' : '') + '</div>' +
       '<div class="rr-inputs">' + item('Проект', esc(state.project)) + item('Объект', esc(t.name)) + (flat ? item('Номер ' + t.gen, esc(flat)) : '') +
-        item('Стоимость ' + t.gen, rub(inp.base)) + (c.discRub > 0 ? item('Доп. скидка', fmtPct(c.discRub / c.price0) + '% · ' + rub(c.discRub)) : '') +
+        item('Стоимость ' + t.gen, rub(inp.base)) + (c.mDisc > 0 ? item('Скидка по рассрочке', pct(c.mDisc) + ' · ' + rub(c.mRub)) : '') +
+        ((c.mDisc > 0 ? c.xDisc : c.discRub) > 0 ? item('Доп. скидка', fmtPct((c.mDisc > 0 ? c.xDisc : c.discRub) / c.price0) + '% · ' + rub(c.mDisc > 0 ? c.xDisc : c.discRub)) : '') +
         (c.discRub > 0 ? item('Итоговая стоимость', rub(c.total)) : '') + item('Первоначальный взнос', rub(c.pv)) + '</div>' +
       '<div class="rr-grid">' + card(c, true) + '</div>';
     var file = ('Рассрочка ' + t.gen + ' ' + state.project + (flat ? ' № ' + flat : '') + ' ' + now.toLocaleDateString('ru-RU'))
@@ -626,7 +731,7 @@
     }).then(function () { btn.disabled = false; btn.textContent = label; });
   }
 
-  window.ParkingCalc = { calc: calc, createPdf: createPdf, config: CONFIG };
+  window.ParkingCalc = { calc: calc, calcHalf: calcHalf, createPdf: createPdf, config: CONFIG, matrix: function () { return MATRIX; } };
 
   el.xrub.addEventListener('input', function () { state.xSrc = 'rub'; });
   [el.price, el.pv, el.xrub].forEach(moneyInput);
@@ -646,8 +751,18 @@
   });
   el.kind.addEventListener('change', function () { state.kind = this.value; render(); });
   el.grid.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-period] button[data-v]'); if (!b) return;
-    state.period = +b.getAttribute('data-v'); render();
+    var b = e.target.closest('[data-period] button[data-v]');
+    if (b) { state.period = +b.getAttribute('data-v'); render(); return; }
+    b = e.target.closest('[data-hd] button[data-v]');
+    if (b) { state.hd = +b.getAttribute('data-v'); render(); return; }
+    var cell = e.target.closest('td[data-mx]'); if (!cell) return;
+    var ij = cell.getAttribute('data-mx').split(','), inp = readInputs();
+    state.hd = +ij[1];
+    if (inp.base) {
+      var tr = calcHalf(Object.assign(inp, { pv: null, hd: state.hd })).tiers[+ij[0]];
+      el.pv.value = +ij[0] === 0 ? '' : nf0.format(tr.minPv);
+    }
+    render();
   });
   el.flat.addEventListener('input', syncNav);
   $('rc-print').addEventListener('click', function () { window.print(); });
@@ -657,6 +772,13 @@
   el.price.value = CONFIG.defaults.price ? nf0.format(CONFIG.defaults.price) : '';
   renderControls();
   render();
+
+  if (CONFIG.liveData && window.fetch && CONFIG.sheetId) {
+    Promise.all([gviz(CONFIG.matrixHead), gviz(CONFIG.matrixRows)]).then(function (r) {
+      MATRIX = mkMatrix(parseMatrix(r[0], r[1]));
+      renderControls(); render();
+    }).catch(function () {});
+  }
 })();
 </script>
 <!-- ===== ВСТАВКА НА САЙТ: КОНЕЦ ===== -->
