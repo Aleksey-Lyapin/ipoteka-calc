@@ -66,6 +66,8 @@
 #ipoteka-calc .ipc-navcol { display: flex; flex-direction: column; gap: 6px; }
 #ipoteka-calc .ipc-navcol .ipc-nav { justify-content: center; }
 @media (max-width: 960px) { #ipoteka-calc .ipc-navcol { display: contents; } }
+/* широкий экран: заголовок, кнопки первой строки и логотип — по верхнему краю, «Паркинги и кладовые» — строкой ниже */
+@media screen and (min-width: 961px) { #ipoteka-calc .ipc-brand, #ipoteka-calc .ipc-brand-r { align-items: flex-start; } }
 @media print { #ipoteka-calc .ipc-navcol { display: none; } }
 #ipoteka-calc .ipc-nav:hover { box-shadow: inset 0 0 0 1px var(--ipc-red); color: var(--ipc-red); }
 #ipoteka-calc .ipc-nav:focus-visible { outline: 2px solid var(--ipc-red); outline-offset: 3px; }#ipoteka-calc .ipc-logo:focus-visible { outline: 2px solid var(--ipc-red); outline-offset: 3px; border-radius: 6px; }
