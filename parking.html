@@ -208,7 +208,8 @@
   #rassrochka-calc td { padding: 4px 6px 4px 0; }
 }
 /* Калькулятор паркингов и кладовых (24.12.2026): свои поля и карточки поверх стилей калькулятора рассрочки */
-#rassrochka-calc .rc-inputs { grid-template-columns: auto auto repeat(3, minmax(0, 1fr)); align-items: start; }
+#rassrochka-calc .rc-inputs { grid-template-columns: auto auto minmax(0, 1fr); align-items: start; }
+#rassrochka-calc .rc-inputs.rc-row2 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
 #rassrochka-calc .rc-kinds label, #rassrochka-calc .rc-kinds select { max-width: 560px; }
 #rassrochka-calc .rc-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--rc-faint); line-height: 1.35; min-height: 16px; }
 #rassrochka-calc .rc-hint.rc-hl { color: var(--rc-red); }
@@ -224,9 +225,10 @@
 @media (max-width: 960px) {
   #rassrochka-calc .rc-inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   #rassrochka-calc .rc-inputs .rc-f-project, #rassrochka-calc .rc-inputs .rc-f-type { grid-column: 1 / -1; }
+  #rassrochka-calc .rc-inputs.rc-row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
-@media (max-width: 640px) { #rassrochka-calc .rc-inputs { grid-template-columns: minmax(0, 1fr); } }
-@media print { #rassrochka-calc .rc-inputs { grid-template-columns: auto auto 1fr 1fr 1fr; } #rassrochka-calc details.rc-sched { display: none; } }
+@media (max-width: 640px) { #rassrochka-calc .rc-inputs, #rassrochka-calc .rc-inputs.rc-row2 { grid-template-columns: minmax(0, 1fr); } }
+@media print { #rassrochka-calc .rc-inputs { grid-template-columns: auto auto 1fr; } #rassrochka-calc .rc-inputs.rc-row2 { grid-template-columns: 1fr 1fr 1fr 1fr; } #rassrochka-calc details.rc-sched { display: none; } }
 </style>
 
 <div id="rassrochka-calc">
@@ -253,12 +255,23 @@
       <div>
         <label for="rc-flat" id="rc-flat-l">Номер паркинга</label>
         <input id="rc-flat" type="text" autocomplete="off" placeholder="указать">
-        <span class="rc-hint">&nbsp;</span>
       </div>
+    </div>
+    <div class="rc-inputs rc-row2">
       <div>
         <label for="rc-price" id="rc-price-l">Стоимость паркинга, ₽</label>
         <input id="rc-price" type="text" inputmode="numeric" autocomplete="off">
         <span class="rc-hint rc-hl">Базовая цена без скидки</span>
+      </div>
+      <div>
+        <label for="rc-xpct">Доп. скидка, %</label>
+        <div class="rc-suffix"><input id="rc-xpct" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span aria-hidden="true">%</span></div>
+        <span class="rc-hint">От стоимости</span>
+      </div>
+      <div>
+        <label for="rc-xrub">Доп. скидка, руб.</label>
+        <input id="rc-xrub" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <span class="rc-hint">Вычитается после скидки в %</span>
       </div>
       <div>
         <label for="rc-pv">Первоначальный взнос, ₽</label>
@@ -322,7 +335,9 @@
      Вариант 2 (half): ПВ 50%, остаток 50% — одним платежом в дату end. Скидка 0% */
   function calc(inp, T) {
     T = T || today();
-    var E = endDate(), base = inp.base, out = {};
+    // Доп. скидка (24.12.2026): итоговая стоимость = стоимость × (1 − скидка %) − скидка ₽ (до рубля, не меньше 0); ПВ и платежи — от неё
+    var E = endDate(), price0 = inp.base, out = {};
+    var base = Math.max(round0(price0 * (1 - Math.min(inp.xPct || 0, 1))) - (inp.xRub || 0), 0), discRub = price0 - base;
     var minShare = CONFIG.minPv[inp.type], minPv = ceil0(base * minShare), note = '';
     var pv = inp.pv == null ? minPv : inp.pv;
     if (inp.pv != null && inp.pv < minPv) { pv = minPv; note = 'ПВ увеличен до минимального — ' + pct(minShare) + ' (' + rub(minPv) + ')'; }
@@ -345,16 +360,16 @@
       }
     }
     out.eq = {
-      key: 'eq', title: 'Рассрочка с ПВ от ' + pct(minShare), total: base, pv: pv, minPv: minPv, note: note, step: step,
+      key: 'eq', title: 'Рассрочка с ПВ от ' + pct(minShare), total: base, price0: price0, discRub: discRub, pv: pv, minPv: minPv, note: note, step: step,
       pay: sched.length ? sched[0][1] : 0, count: sched.length, last: sched.length ? sched[sched.length - 1][0] : T,
       desc: 'ПВ от ' + pct(CONFIG.minPv.parking) + ' (паркинги), от ' + pct(CONFIG.minPv.storage) + ' (кладовые), остаток — равными ' +
-        (step === 3 ? 'ежеквартальными' : 'ежемесячными') + ' платежами до ' + dfmt(E) + '. Скидка 0%',
+        (step === 3 ? 'ежеквартальными' : 'ежемесячными') + ' платежами до ' + dfmt(E),
       rows: rows, sched: sched, term: monthsBetween(T, sched.length ? sched[sched.length - 1][0] : T)
     };
     var hp = round0(base * CONFIG.halfPv);
     out.half = {
-      key: 'half', title: 'Рассрочка 50/50', total: base, pv: hp, note: '',
-      desc: 'ПВ ' + pct(CONFIG.halfPv) + ', остаток ' + pct(1 - CONFIG.halfPv) + ' до ' + dfmt(E) + ', без промежуточных платежей. Скидка 0%',
+      key: 'half', title: 'Рассрочка 50/50', total: base, price0: price0, discRub: discRub, pv: hp, note: '',
+      desc: 'ПВ ' + pct(CONFIG.halfPv) + ', остаток ' + pct(1 - CONFIG.halfPv) + ' до ' + dfmt(E) + ', без промежуточных платежей',
       rows: [
         [dfmt(T), 'Первоначальный взнос', pct(CONFIG.halfPv) + ' стоимости', hp],
         [dfmt(E), 'Остаток', pct(base ? (base - hp) / base : 0) + ' стоимости', base - hp, true]
@@ -372,13 +387,29 @@
   function dfmt(d) { return d ? d.toLocaleDateString('ru-RU') : '—'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function parseMoney(s) { var d = String(s).replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : null; }
+  // Доп. скидка в процентах: «2», «1,5», «1.5» — запятая, до 2 знаков, не больше 100
+  function cleanDisc(s) {
+    var t = String(s).replace(/\./g, ',').replace(/[^\d,]/g, '');
+    var i = t.indexOf(',');
+    if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/,/g, '').slice(0, 2);
+    if (i === 0) t = '0' + t;
+    if (parseFloat(t.replace(',', '.')) > 100) t = '100';
+    return t;
+  }
+  function parseDisc(s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? Math.min(Math.max(v, 0), 100) / 100 : 0; }
+  function discLabel(inp) {
+    var a = [];
+    if (inp.xPct) a.push(pct(inp.xPct));
+    if (inp.xRub) a.push(rub(inp.xRub));
+    return a.length ? 'доп. скидка ' + a.join(' + ') : 'без скидки';
+  }
   function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
 
   /* ================== ИНТЕРФЕЙС ================== */
   var root = document.getElementById('rassrochka-calc');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
-  var el = { project: $('rc-project'), type: $('rc-type'), flat: $('rc-flat'), price: $('rc-price'), pv: $('rc-pv'), pvHint: $('rc-pv-hint'), kind: $('rc-kind'), grid: $('rc-grid') };
+  var el = { project: $('rc-project'), type: $('rc-type'), flat: $('rc-flat'), price: $('rc-price'), pv: $('rc-pv'), xpct: $('rc-xpct'), xrub: $('rc-xrub'), pvHint: $('rc-pv-hint'), kind: $('rc-kind'), grid: $('rc-grid') };
   var QS = {};
   String(location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
     var i = kv.indexOf('='); if (i > 0) try { QS[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
@@ -408,7 +439,8 @@
     }).join('');
   }
   function readInputs() {
-    return { type: state.type, base: parseMoney(el.price.value) || 0, pv: parseMoney(el.pv.value), period: state.period };
+    return { type: state.type, base: parseMoney(el.price.value) || 0, pv: parseMoney(el.pv.value), period: state.period,
+      xPct: parseDisc(el.xpct.value), xRub: parseMoney(el.xrub.value) || 0 };
   }
   function carryUrl(url) {
     return url + '?project=' + encodeURIComponent(state.project);
@@ -428,7 +460,7 @@
   function card(c, forPdf) {
     var t = TYPES[state.type];
     var html = '<div class="rc-card" data-k="' + c.key + '">' +
-      '<div class="rc-head"><h3>' + esc(c.title) + '</h3><span class="rc-badge rc-zero">без скидки</span></div>' +
+      '<div class="rc-head"><h3>' + esc(c.title) + '</h3><span class="rc-badge' + (c.discRub > 0 ? '' : ' rc-zero') + '">' + esc(discLabel(readInputs())) + '</span></div>' +
       '<p class="rc-desc">' + esc(c.desc) + '</p>';
     if (c.key === 'eq') {
       if (forPdf) html += '<p class="rc-desc"><b>Платежи: ' + (c.step === 3 ? 'ежеквартально' : 'ежемесячно') + '</b></p>';
@@ -437,7 +469,8 @@
           return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (o[0] === state.period) + '">' + o[1] + '</button>';
         }).join('') + '</div></div>';
     }
-    html += '<div class="rc-total"><div><div class="rc-k">Стоимость ' + esc(t.gen) + '</div><div class="rc-v">' + rub(c.total) + '</div></div>' +
+    html += '<div class="rc-total"><div><div class="rc-k">' + (c.discRub > 0 ? 'Итоговая стоимость' : 'Стоимость ' + esc(t.gen)) + '</div><div class="rc-v">' + rub(c.total) + '</div></div>' +
+      (c.discRub > 0 ? '<div><div class="rc-k">Скидка</div><div class="rc-v rc-sm">' + rub(c.discRub) + '</div></div>' : '') +
       '<div><div class="rc-k">Первоначальный взнос</div><div class="rc-v rc-sm">' + rub(c.pv) + '</div></div>' +
       (c.key === 'eq' && c.count > 1 ? '<div><div class="rc-k">' + (c.step === 3 ? 'Ежеквартальный' : 'Ежемесячный') + ' платёж</div><div class="rc-v rc-sm">' + rub(c.pay) + '</div></div>' : '') +
       (c.key === 'half' ? '<div><div class="rc-k">Остаток до ' + dfmt(endDate()) + '</div><div class="rc-v rc-sm">' + rub(c.total - c.pv) + '</div></div>' : '') + '</div>';
@@ -458,11 +491,12 @@
     syncNav();
     var inp = readInputs(), t = TYPES[state.type];
     var minShare = state.kind === 'half' ? CONFIG.halfPv : CONFIG.minPv[state.type];
+    var tot = inp.base ? calc(inp).eq.total : 0;
     el.pv.disabled = state.kind === 'half';
-    el.pv.placeholder = state.kind === 'half' ? pct(CONFIG.halfPv) + (inp.base ? ' — ' + rub(round0(inp.base * CONFIG.halfPv)) : '') : 'минимальный';
+    el.pv.placeholder = state.kind === 'half' ? pct(CONFIG.halfPv) + (inp.base ? ' — ' + rub(round0(tot * CONFIG.halfPv)) : '') : 'минимальный';
     el.pvHint.textContent = state.kind === 'half'
       ? 'В рассрочке 50/50 ПВ — ' + pct(CONFIG.halfPv)
-      : 'От ' + pct(minShare) + (inp.base ? ' — от ' + rub(ceil0(inp.base * minShare)) : '') + '. Пусто — минимальный';
+      : 'От ' + pct(minShare) + (tot < inp.base ? ' итоговой стоимости' : '') + (inp.base ? ' — от ' + rub(ceil0(tot * minShare)) : '') + '. Пусто — минимальный';
     if (!inp.base) { el.grid.innerHTML = '<div class="rc-card rc-empty">Укажите стоимость ' + esc(t.gen) + '.</div>'; postHeight(); return; }
     var r = calc(inp);
     var open = el.grid.querySelector('details.rc-sched[open]');
@@ -541,7 +575,8 @@
         '<div class="rr-meta">' + esc(state.project) + (flat ? ' · № ' + esc(flat) : '') + ' · ' + ds + '</div></div>' +
         (png ? '<img class="rr-logo" src="' + png + '" width="55" height="40" alt="BAZA Development">' : '') + '</div>' +
       '<div class="rr-inputs">' + item('Проект', esc(state.project)) + item('Объект', esc(t.name)) + (flat ? item('Номер ' + t.gen, esc(flat)) : '') +
-        item('Стоимость ' + t.gen, rub(inp.base)) + item('Первоначальный взнос', rub(c.pv)) + '</div>' +
+        item('Стоимость ' + t.gen, rub(inp.base)) + (inp.xPct ? item('Доп. скидка, %', pct(inp.xPct)) : '') + (inp.xRub ? item('Доп. скидка, руб.', rub(inp.xRub)) : '') +
+        (c.discRub > 0 ? item('Итоговая стоимость', rub(c.total)) : '') + item('Первоначальный взнос', rub(c.pv)) + '</div>' +
       '<div class="rr-grid">' + card(c, true) + '</div>';
     var file = ('Рассрочка ' + t.gen + ' ' + state.project + (flat ? ' № ' + flat : '') + ' ' + now.toLocaleDateString('ru-RU'))
       .replace(/[\\/:*?"<>|]+/g, '-') + '.pdf';
@@ -583,7 +618,12 @@
 
   window.ParkingCalc = { calc: calc, createPdf: createPdf, config: CONFIG };
 
-  [el.price, el.pv].forEach(moneyInput);
+  [el.price, el.pv, el.xrub].forEach(moneyInput);
+  el.xpct.addEventListener('input', function () {
+    var v = cleanDisc(el.xpct.value);
+    if (v !== el.xpct.value) el.xpct.value = v;
+    render();
+  });
   el.project.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-p]'); if (!b) return;
     state.project = b.getAttribute('data-p'); renderControls(); render();
