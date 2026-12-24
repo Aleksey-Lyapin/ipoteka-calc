@@ -55,6 +55,8 @@
 #rassrochka-calc .rc-navcol { display: flex; flex-direction: column; gap: 6px; }
 #rassrochka-calc .rc-navcol .rc-nav { justify-content: center; }
 @media (max-width: 960px) { #rassrochka-calc .rc-navcol { display: contents; } }
+/* широкий экран: заголовок, кнопки первой строки и логотип — по верхнему краю, «Паркинги и кладовые» — строкой ниже */
+@media screen and (min-width: 961px) { #rassrochka-calc .rc-brand, #rassrochka-calc .rc-brand-r { align-items: flex-start; } }
 #rassrochka-calc .rc-nav:hover { box-shadow: inset 0 0 0 1px var(--rc-red); color: var(--rc-red); }
 #rassrochka-calc .rc-logo { display: block; line-height: 0; }
 #rassrochka-calc .ipc-logo-svg { display: block; height: 52px; width: auto; }
