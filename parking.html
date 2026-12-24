@@ -266,12 +266,12 @@
       <div>
         <label for="rc-xpct">Доп. скидка, %</label>
         <div class="rc-suffix"><input id="rc-xpct" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span aria-hidden="true">%</span></div>
-        <span class="rc-hint">От стоимости</span>
+        <span class="rc-hint">От стоимости — руб. посчитаются сами</span>
       </div>
       <div>
         <label for="rc-xrub">Доп. скидка, руб.</label>
         <input id="rc-xrub" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
-        <span class="rc-hint">Вычитается после скидки в %</span>
+        <span class="rc-hint">Или сумма — % посчитается сам</span>
       </div>
       <div>
         <label for="rc-pv">Первоначальный взнос, ₽</label>
@@ -397,12 +397,9 @@
     return t;
   }
   function parseDisc(s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? Math.min(Math.max(v, 0), 100) / 100 : 0; }
-  function discLabel(inp) {
-    var a = [];
-    if (inp.xPct) a.push(pct(inp.xPct));
-    if (inp.xRub) a.push(rub(inp.xRub));
-    return a.length ? 'доп. скидка ' + a.join(' + ') : 'без скидки';
-  }
+  // Доп. скидка — одна: поля «%» и «руб.» связаны, считается от последнего изменённого (state.xSrc)
+  function discLabel(c) { return c.discRub > 0 ? 'доп. скидка ' + fmtPct(c.discRub / c.price0) + '% · ' + rub(c.discRub) : 'без скидки'; }
+  function fmtPct(v) { return v ? String(Math.round(v * 10000) / 100).replace('.', ',') : ''; }
   function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
 
   /* ================== ИНТЕРФЕЙС ================== */
@@ -416,7 +413,7 @@
   });
   var state = {
     project: CONFIG.projects.indexOf(QS.project) >= 0 ? QS.project : CONFIG.defaults.project,
-    type: CONFIG.defaults.type, kind: CONFIG.defaults.kind, period: CONFIG.defaults.period
+    type: CONFIG.defaults.type, kind: CONFIG.defaults.kind, period: CONFIG.defaults.period, xSrc: 'pct'
   };
   if (CONFIG.mortgageUrl) $('rc-nav').href = CONFIG.mortgageUrl; else $('rc-nav').hidden = true;
   if (CONFIG.installmentUrl) $('rc-inst').href = CONFIG.installmentUrl; else $('rc-inst').hidden = true;
@@ -439,8 +436,20 @@
     }).join('');
   }
   function readInputs() {
-    return { type: state.type, base: parseMoney(el.price.value) || 0, pv: parseMoney(el.pv.value), period: state.period,
-      xPct: parseDisc(el.xpct.value), xRub: parseMoney(el.xrub.value) || 0 };
+    var base = parseMoney(el.price.value) || 0;
+    return { type: state.type, base: base, pv: parseMoney(el.pv.value), period: state.period,
+      xPct: state.xSrc === 'pct' ? parseDisc(el.xpct.value) : 0, xRub: state.xSrc === 'rub' ? Math.min(parseMoney(el.xrub.value) || 0, base) : 0 };
+  }
+  // Второе поле доп. скидки — из того, что ввели (и при смене стоимости)
+  function syncDisc() {
+    var base = parseMoney(el.price.value) || 0;
+    if (state.xSrc === 'pct') {
+      var d = parseDisc(el.xpct.value), r = el.xpct.value.trim() === '' ? null : base - round0(base * (1 - d));
+      el.xrub.value = r == null || !base ? '' : nf0.format(r);
+    } else {
+      var v = parseMoney(el.xrub.value);
+      el.xpct.value = v == null || !base ? '' : fmtPct(Math.min(v, base) / base);
+    }
   }
   function carryUrl(url) {
     return url + '?project=' + encodeURIComponent(state.project);
@@ -460,7 +469,7 @@
   function card(c, forPdf) {
     var t = TYPES[state.type];
     var html = '<div class="rc-card" data-k="' + c.key + '">' +
-      '<div class="rc-head"><h3>' + esc(c.title) + '</h3><span class="rc-badge' + (c.discRub > 0 ? '' : ' rc-zero') + '">' + esc(discLabel(readInputs())) + '</span></div>' +
+      '<div class="rc-head"><h3>' + esc(c.title) + '</h3><span class="rc-badge' + (c.discRub > 0 ? '' : ' rc-zero') + '">' + esc(discLabel(c)) + '</span></div>' +
       '<p class="rc-desc">' + esc(c.desc) + '</p>';
     if (c.key === 'eq') {
       if (forPdf) html += '<p class="rc-desc"><b>Платежи: ' + (c.step === 3 ? 'ежеквартально' : 'ежемесячно') + '</b></p>';
@@ -489,6 +498,7 @@
 
   function render() {
     syncNav();
+    syncDisc();
     var inp = readInputs(), t = TYPES[state.type];
     var minShare = state.kind === 'half' ? CONFIG.halfPv : CONFIG.minPv[state.type];
     var tot = inp.base ? calc(inp).eq.total : 0;
@@ -575,7 +585,7 @@
         '<div class="rr-meta">' + esc(state.project) + (flat ? ' · № ' + esc(flat) : '') + ' · ' + ds + '</div></div>' +
         (png ? '<img class="rr-logo" src="' + png + '" width="55" height="40" alt="BAZA Development">' : '') + '</div>' +
       '<div class="rr-inputs">' + item('Проект', esc(state.project)) + item('Объект', esc(t.name)) + (flat ? item('Номер ' + t.gen, esc(flat)) : '') +
-        item('Стоимость ' + t.gen, rub(inp.base)) + (inp.xPct ? item('Доп. скидка, %', pct(inp.xPct)) : '') + (inp.xRub ? item('Доп. скидка, руб.', rub(inp.xRub)) : '') +
+        item('Стоимость ' + t.gen, rub(inp.base)) + (c.discRub > 0 ? item('Доп. скидка', fmtPct(c.discRub / c.price0) + '% · ' + rub(c.discRub)) : '') +
         (c.discRub > 0 ? item('Итоговая стоимость', rub(c.total)) : '') + item('Первоначальный взнос', rub(c.pv)) + '</div>' +
       '<div class="rr-grid">' + card(c, true) + '</div>';
     var file = ('Рассрочка ' + t.gen + ' ' + state.project + (flat ? ' № ' + flat : '') + ' ' + now.toLocaleDateString('ru-RU'))
@@ -618,8 +628,10 @@
 
   window.ParkingCalc = { calc: calc, createPdf: createPdf, config: CONFIG };
 
+  el.xrub.addEventListener('input', function () { state.xSrc = 'rub'; });
   [el.price, el.pv, el.xrub].forEach(moneyInput);
   el.xpct.addEventListener('input', function () {
+    state.xSrc = 'pct';
     var v = cleanDisc(el.xpct.value);
     if (v !== el.xpct.value) el.xpct.value = v;
     render();
